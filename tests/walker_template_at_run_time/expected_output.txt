@@ -5,3 +5,4 @@ function roar
 function rest
 function roar
 function rest
+function equals

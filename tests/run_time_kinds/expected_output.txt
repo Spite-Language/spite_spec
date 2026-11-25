@@ -9,9 +9,13 @@ Gadget stateful true list false
   remember
    0 amount mutated false
   to_debug
+  equals
+   0 other mutated false
 Rock stateful false list false
   0 weight false false false false
   1 shade false true false false
   2 resting_on false false true false
   heavy
   to_debug
+  equals
+   0 other mutated false

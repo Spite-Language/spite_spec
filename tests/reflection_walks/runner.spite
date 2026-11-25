@@ -13,3 +13,7 @@ func render_each(scale: Float) {
 func reset() {
     total = 0
 }
+
+func to_string(): String {
+    return "runner {total}"
+}
