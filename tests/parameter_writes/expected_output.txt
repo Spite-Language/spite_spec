@@ -6,5 +6,6 @@ lent: true reads: false false renames: false
 stores: true calls a value: true missing: false
 writes a singleton it holds: false directly: false
 a supplied function off the known lists: true
+each with a reader: false with a writer: true
 a system that only reads can run on a snapshot
 the check holds, so nothing is left at run time

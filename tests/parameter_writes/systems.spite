@@ -136,3 +136,15 @@ func clears(attribute: Spite.Attribute<Integer>) {
     var cleared = attribute.assign_null()
     console.print(cleared)
 }
+
+func hands_a_reader(row: Row) {
+    row.flags.each(show_a_flag)
+}
+
+func show_a_flag(flag: Integer) {
+    console.print(flag)
+}
+
+func hands_a_writer(row: Row) {
+    row.requests.each(stamp)
+}

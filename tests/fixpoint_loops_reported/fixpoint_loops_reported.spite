@@ -2,7 +2,6 @@ var console = Console()
 var build = Build()
 
 func FixpointLoopsReported() {
-    load "../../../spite_standard_library/windows"
     var owned = OwnFacts()
     owned.study("main")
     var owned_count = owned.written.count()
@@ -22,6 +21,10 @@ func FixpointLoopsReported() {
     var counted = CountedRounds()
     var rounds = counted.study("main")
     console.print("counted rounds:", rounds)
+    var walks = TwoWalks()
+    walks.study("main")
+    var walks_count = walks.count()
+    console.print("two walks:", walks_count)
     print_report()
 }
 
