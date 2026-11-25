@@ -30,6 +30,10 @@ func FixpointLoopsReported() {
     var helped_count = helped.written.count()
     var calls_main = helped.has("main", "calls")
     console.print("quiet helper:", helped_count, calls_main)
+    var switched = SwitchWalk()
+    switched.study("main")
+    var switched_count = switched.count()
+    console.print("switch walk:", switched_count)
     print_report()
 }
 
