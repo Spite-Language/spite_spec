@@ -65,10 +65,12 @@ func read_callee(callee: String) {
     if not studied.contains(callee) and links.contains(callee) {
         pending.append(callee)
     }
-    if has(current_key, "calls") {
+    if written.contains("{current_key}|calls") {
         note("again")
     }
-    note("calls")
+    if is_named("calls") {
+        note("calls")
+    }
 }
 
 func note(slot: String) {
@@ -79,7 +81,6 @@ func note(slot: String) {
     }
 }
 
-func has(key: String, slot: String): Boolean {
-    var entry = "{key}|{slot}"
-    return written.contains(entry) and joiner.is_named(slot)
+func is_named(slot: String): Boolean {
+    return joiner.is_named(slot) and not slot.contains("|")
 }
