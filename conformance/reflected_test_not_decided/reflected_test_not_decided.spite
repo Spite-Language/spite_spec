@@ -1,0 +1,23 @@
+type Sized {
+    size: Integer
+}
+
+var console = Console()
+var wanted = "Wide"
+
+func ReflectedTestNotDecided() {
+    Spite.Class.instances.each(read_if_wanted)
+}
+
+func read_if_wanted(part: Spite.Class) {
+    if is_wanted(part) {
+        var reader = Reader<part>()
+        var answer = reader.read()
+        console.print(part.name, answer)
+    }
+}
+
+func is_wanted(part: Spite.Class): Boolean {
+    var named = part.name
+    return named == wanted
+}
