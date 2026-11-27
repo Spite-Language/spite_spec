@@ -1,2 +1,2 @@
 true red copied red copied
-allocations: 27 frees: 27
+allocations: 26 frees: 26

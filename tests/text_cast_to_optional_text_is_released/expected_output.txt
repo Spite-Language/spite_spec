@@ -1,3 +1,3 @@
 1234567890123456789
 0.5
-allocations: 14 frees: 14
+allocations: 30 frees: 30

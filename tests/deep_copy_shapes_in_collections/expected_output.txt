@@ -6,4 +6,4 @@ lonely
 crate
 7 changed
 lonely 3
-allocations: 106 frees: 106
+allocations: 103 frees: 103

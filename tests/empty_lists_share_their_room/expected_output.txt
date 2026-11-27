@@ -1,4 +1,4 @@
-lists 3000 items 13000 sum 19582500
+lists 3000 items 13429 sum 19582500
 0 1 after a copy
 zeroth,first
-allocations: 5038 frees: 5038
+allocations: 14038 frees: 14038

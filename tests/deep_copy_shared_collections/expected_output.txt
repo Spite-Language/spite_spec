@@ -1,3 +1,3 @@
 one list: true false 2 true
 stations: true true true false
-allocations: 150 frees: 150
+allocations: 142 frees: 142
