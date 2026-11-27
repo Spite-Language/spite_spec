@@ -1,5 +1,6 @@
 /* The foreign library tests/routine_fault_in_a_callback calls: it makes the program's
-   own HeapAlloc fault, the way a broken heap faults inside the system's heap functions. */
+   own VirtualAlloc fault (where its small blocks' chunks come from), the way a broken heap faults inside the
+   system's memory functions. */
 #include <windows.h>
 #include <string.h>
 #define EXPORTED __declspec(dllexport)
@@ -14,11 +15,12 @@ static void put_back(ULONGLONG function) {
     VirtualProtect(broken_slot, sizeof(*broken_slot), old, &old);
 }
 
-/* Faults once: the report the program prints then allocates through the real HeapAlloc again. */
-static LPVOID WINAPI faulting_alloc(HANDLE heap, DWORD flags, SIZE_T size) {
-    (void)heap;
-    (void)flags;
+/* Faults once: the report the program prints then allocates through the real VirtualAlloc again. */
+static LPVOID WINAPI faulting_alloc(LPVOID address, SIZE_T size, DWORD type, DWORD protection) {
+    (void)address;
     (void)size;
+    (void)type;
+    (void)protection;
     put_back(kept_function);
     return *(LPVOID volatile*)0;
 }
@@ -35,7 +37,7 @@ static void break_the_heap_functions(void) {
         for (; names->u1.AddressOfData; names = names + 1, slots = slots + 1) {
             if (names->u1.Ordinal & IMAGE_ORDINAL_FLAG64) continue;
             IMAGE_IMPORT_BY_NAME* named = (IMAGE_IMPORT_BY_NAME*)(image + names->u1.AddressOfData);
-            if (strcmp((const char*)named->Name, "HeapAlloc") != 0) continue;
+            if (strcmp((const char*)named->Name, "VirtualAlloc") != 0) continue;
             broken_slot = &slots->u1.Function;
             kept_function = *broken_slot;
             put_back((ULONGLONG)faulting_alloc);
