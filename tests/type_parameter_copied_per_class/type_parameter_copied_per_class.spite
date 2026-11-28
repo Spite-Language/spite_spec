@@ -52,7 +52,7 @@ func class_tests_in(function_name: String): Integer {
         var line = lines[index]
         if line.starts_with("function ") {
             inside = line.starts_with(header)
-        } else if inside and line.contains(" at r1 + 0,") {
+        } else if inside and line.contains(" at r1 + 0, signed true |") {
             found = found + 1
         }
         index = index + 1
