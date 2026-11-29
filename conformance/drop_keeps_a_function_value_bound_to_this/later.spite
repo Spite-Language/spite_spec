@@ -1,0 +1,4 @@
+singleton
+
+var calls = List<Spite.Function<Nothing>>()
+var count = 0
