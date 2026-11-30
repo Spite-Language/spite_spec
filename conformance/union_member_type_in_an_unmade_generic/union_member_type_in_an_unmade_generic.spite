@@ -1,5 +1,6 @@
 var console = Console()
 
 func UnionMemberTypeInAnUnmadeGeneric() {
-    console.print("nothing makes a shelf")
+    var classes = Spite.Class.instances.count()
+    console.print("nothing makes a shelf, among", classes, "classes")
 }

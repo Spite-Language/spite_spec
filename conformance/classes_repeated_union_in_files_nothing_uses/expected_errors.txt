@@ -1,3 +1,0 @@
-conformance/classes_repeated_union_in_files_nothing_uses/classes_repeated_union_in_files_nothing_uses.spite:1: fixed: the union 'Pet' repeats in 2 classes inside this class, so it lives here (in ClassesRepeatedUnionInFilesNothingUses)
-conformance/classes_repeated_union_in_files_nothing_uses/alone.spite:1: fixed: the union 'Pet' repeats in 2 classes inside 'ClassesRepeatedUnionInFilesNothingUses'; moved it there, and this class names it 'Pet' (in ClassesRepeatedUnionInFilesNothingUses.Alone)
-conformance/classes_repeated_union_in_files_nothing_uses/lonely.spite:1: fixed: the union 'Pet' repeats in 2 classes inside 'ClassesRepeatedUnionInFilesNothingUses'; moved it there, and this class names it 'Pet' (in ClassesRepeatedUnionInFilesNothingUses.Lonely)
