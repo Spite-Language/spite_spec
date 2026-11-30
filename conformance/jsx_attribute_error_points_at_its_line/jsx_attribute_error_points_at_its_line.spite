@@ -16,7 +16,7 @@ func built(): View {
     </View>
 }
 
-func render_health_bar(title: String, filled: Integer): View {
+func health_bar(title: String, filled: Integer): View {
     var made = View()
     made.title = title
     made.padding = filled

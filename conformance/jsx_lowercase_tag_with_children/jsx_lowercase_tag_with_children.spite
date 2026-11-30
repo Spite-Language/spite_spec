@@ -14,7 +14,7 @@ func built(): View {
     </View>
 }
 
-func render_framed(title: String): View {
+func framed(title: String): View {
     var frame = View()
     frame.title = title
     return frame

@@ -15,7 +15,7 @@ func built(): View {
     return <View title="children">
         {single}
         <Label content="tag" />
-        {render_badge()}
+        {badge()}
     </View>
 }
 
@@ -27,8 +27,8 @@ func listed(): View {
     return <View title="handed" children={extras} />
 }
 
-func render_badge(): Label {
-    var badge = Label()
-    badge.content = "badge"
-    return badge
+func badge(): Label {
+    var made = Label()
+    made.content = "badge"
+    return made
 }
