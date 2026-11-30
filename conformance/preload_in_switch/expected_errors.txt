@@ -1,1 +1,1 @@
-conformance/preload_in_switch/preload_in_switch.spite:11: error: a 'preload' inside an 'if', a 'while' or a 'switch' is not built yet: write it on its own line in the function (in PreloadInSwitch)
+conformance/preload_in_switch/preload_in_switch.spite:11: error: a 'preload' goes on a line of its own in the function, or under an 'if' the build decides, never inside a 'while' or a 'switch' (in PreloadInSwitch)
