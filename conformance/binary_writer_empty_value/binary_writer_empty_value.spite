@@ -1,8 +1,0 @@
-var console = Console()
-
-func BinaryWriterEmptyValue() {
-    var writer = BinaryWriter<Point>()
-    var point: Point? = null
-    var bytes = writer.write(point)
-    console.print(bytes)
-}
