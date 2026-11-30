@@ -89,3 +89,24 @@ One program by hand (the compiler builds it and runs it, or only builds it with 
     ../../../spite_compiler/.spite/spite.exe
     ../../../spite_compiler/.spite/spite.exe --build
     .spite/build/exit_code.exe
+
+## The documentation's programs
+
+The runner also builds the titled programs of [spite_documentation](https://github.com/Spite-Language/spite_documentation),
+cloned beside this repository (`--documentation=<folder>` names another). A run with no `--tests` runs them with the rest,
+`--documentation=<folder>` alone runs only them, and each is `docs/<name>` in `--tests`, `--failed` and the failures. The
+rules are the documentation's:
+
+- A fenced `gdscript` or `spite` block with `title=<name>/<file>` is a file of the program `<name>`; the block marked
+  `entry` is its entry file, and the blocks that follow it with the same name are more of its files. An untitled
+  block is a fragment and is skipped.
+- Its `entry` block may say `error` (it must be refused), `build=key:value,...` (the flags `--key=value` it is
+  compiled with) and `vars=key:value,...` (the settings `KEY=value` it is compiled and run with).
+- An `output` or `diagnostic` block right below the program's last file, with nothing but blank lines between, is
+  what it prints when run, or what the compiler prints for it: every line of a `diagnostic` must be among what the
+  compiler prints, spaces aside.
+
+Each program is written out into `.spite/docs/<name>/` of this repository, so `../../..` from it is this
+repository, and built there with `--build` and this folder's standard library. One marked `error` must fail;
+any other must build, and one with an `output` is run in its folder and must print it exactly, apart from spaces at
+the ends of lines. Two programs with one name both fail, since each needs a folder of its own.
