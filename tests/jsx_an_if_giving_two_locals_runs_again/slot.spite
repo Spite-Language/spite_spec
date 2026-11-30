@@ -1,6 +1,5 @@
 var close = false
 var children = List<Panel>()
-var parent: Slot? = null
 
 func Slot() {
     var title = "far"
