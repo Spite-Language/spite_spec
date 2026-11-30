@@ -1,0 +1,10 @@
+parent inside/deeper opens inside/deeper
+  file note.txt
+its parent inside opens inside
+  folder deeper
+the note reads kept
+joined inside/deeper opens inside/deeper
+  file note.txt
+climbed inside/deeper opens inside/deeper
+joined under the root is written /folder
+the parent of C:/folder is C: written C:/
