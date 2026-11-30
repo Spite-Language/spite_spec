@@ -1,0 +1,13 @@
+var close = false
+var children = List<Panel>()
+var parent: Slot? = null
+
+func Slot() {
+    var title = "far"
+    var subtitle = "wide"
+    if close {
+        title = "near"
+        subtitle = "narrow"
+    }
+    <Panel title={title} subtitle={subtitle} />
+}
