@@ -1,6 +1,6 @@
 var console = Console()
 
-func JsxLowercaseTagCallsRenderFunction() {
+func JsxLowercaseTagCallsItsFunction() {
     var made = built()
     var shown = made.describe()
     console.print(shown)
@@ -15,14 +15,14 @@ func built(): View {
     </View>
 }
 
-func render_health_bar(filled: Integer, missing: Integer): Label {
+func health_bar(filled: Integer, missing: Integer): Label {
     var whole = filled + missing
     var bar = Label()
     bar.content = "{filled} of {whole}"
     return bar
 }
 
-func render_framed(title: String): View {
+func framed(title: String): View {
     return <View title={title}>
         <Label content="inside" />
     </View>

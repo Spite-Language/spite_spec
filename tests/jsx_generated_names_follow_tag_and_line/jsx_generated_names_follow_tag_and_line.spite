@@ -26,15 +26,15 @@ func built(): View {
     var view_28 = "taken"
     return <View title={view_28}>
         <Label content="one" />
-        {render_badge()}
+        {badge()}
         <View title="inner">
             <Label content="three" />
         </View>
     </View>
 }
 
-func render_badge(): Label {
-    var badge = Label()
-    badge.content = "badge"
-    return badge
+func badge(): Label {
+    var made = Label()
+    made.content = "badge"
+    return made
 }
