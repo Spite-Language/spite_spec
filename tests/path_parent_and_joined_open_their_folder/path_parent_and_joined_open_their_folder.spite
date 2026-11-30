@@ -7,7 +7,7 @@ func PathParentAndJoinedOpenTheirFolder() {
 }
 
 func parents() {
-    var note: Path = "inside/deeper/note.txt"
+    var note: Path = "tests/path_parent_and_joined_open_their_folder/inside/deeper/note.txt"
     var deeper = note.parent
     var deeper_folder = Directory(deeper)
     console.print("parent", deeper, "opens", deeper_folder.path)
@@ -24,7 +24,7 @@ func parents() {
 }
 
 func joins() {
-    var inside: Path = "inside"
+    var inside: Path = "tests/path_parent_and_joined_open_their_folder/inside"
     var deeper: Path = "deeper"
     var climbing: Path = "../inside/deeper"
     var joined = inside.joined(deeper)

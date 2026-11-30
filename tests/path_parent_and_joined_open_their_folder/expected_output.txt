@@ -1,10 +1,10 @@
-parent inside/deeper opens inside/deeper
+parent tests/path_parent_and_joined_open_their_folder/inside/deeper opens tests/path_parent_and_joined_open_their_folder/inside/deeper
   file note.txt
-its parent inside opens inside
+its parent tests/path_parent_and_joined_open_their_folder/inside opens tests/path_parent_and_joined_open_their_folder/inside
   folder deeper
 the note reads kept
-joined inside/deeper opens inside/deeper
+joined tests/path_parent_and_joined_open_their_folder/inside/deeper opens tests/path_parent_and_joined_open_their_folder/inside/deeper
   file note.txt
-climbed inside/deeper opens inside/deeper
+climbed tests/path_parent_and_joined_open_their_folder/inside/deeper opens tests/path_parent_and_joined_open_their_folder/inside/deeper
 joined under the root is written /folder
 the parent of C:/folder is C: written C:/
