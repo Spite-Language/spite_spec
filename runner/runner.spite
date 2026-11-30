@@ -12,6 +12,9 @@ var kernel = DynamicLibrary(
 )
 var compiler = "..\\spite_compiler\\.spite\\spite.exe"
 var library = "../spite_standard_library"
+var documentation_folder = "../spite_documentation"
+var documentation = Documentation()
+var documentation_is_read = false
 var passed = 0
 var failed = 0
 var found_folders = List<String>()
@@ -34,9 +37,14 @@ func Runner() {
     }
     make_the_runner_folder()
     var named = named_folders()
+    var only_the_documentation = not environment.documentation.is_empty() and environment.tests.is_empty()
+    if only_the_documentation and not environment.failed {
+        named = documentation_names()
+    }
     if named.is_empty() {
         named = every_folder()
     }
+    write_the_documentation(named)
     waiting = named
     run_in_parallel()
     remove_the_runner_folder()
@@ -262,7 +270,44 @@ func every_folder(): List<String> {
     found_folders = List<String>()
     keep_folders_in("tests")
     keep_folders_in("conformance")
+    var documented = documentation_names()
+    documented.each(found_folders.append)
     return found_folders
+}
+
+# ../README.md#the-documentations-programs
+func documentation_names(): List<String> {
+    read_the_documentation()
+    return documentation.names()
+}
+
+func read_the_documentation() {
+    fallback not documentation_is_read
+    documentation_is_read = true
+    if not environment.documentation.is_empty() {
+        documentation_folder = environment.documentation
+    }
+    documentation.read_pages(documentation_folder)
+    fallback not documentation.missing_folder.is_empty()
+    fail(
+        "docs",
+        "{documentation_folder} is not a folder: clone spite_documentation beside this repository, or name it with --documentation=<folder>",
+    )
+}
+
+func write_the_documentation(named: List<String>) {
+    var index = 0
+    var asks = false
+    while index < named.count() {
+        var folder = named[index]
+        if folder.starts_with("docs/") {
+            asks = true
+        }
+        index = index + 1
+    }
+    fallback asks
+    read_the_documentation()
+    documentation.write_out()
 }
 
 func keep_folders_in(parent: String) {
@@ -300,7 +345,154 @@ func run_one(folder: String) {
         run_conformance(folder)
         return
     }
-    fail(folder, "a test is tests/<name> or conformance/<name>")
+    if folder.starts_with("docs/") {
+        run_documentation(folder)
+        return
+    }
+    fail(folder, "a test is tests/<name>, conformance/<name> or docs/<name>")
+}
+
+# ../README.md#the-documentations-programs
+func run_documentation(folder: String) {
+    var parts = folder.split("/")
+    var name = parts.last()
+    crash name
+    var expected = "{documentation.expected_folder}/{name}"
+    var program_folder = "{documentation.programs_folder}/{name}"
+    var where_file = file_at("{expected}/where.txt")
+    if not where_file.exists() {
+        fail(folder, "no page holds a titled program named {name}")
+        return
+    }
+    var where = optional_text(expected, "where.txt")
+    var shown = "{folder} ({where})"
+    var clash = optional_text(expected, "clash.txt")
+    if not clash.is_empty() {
+        fail(shown, "the program at {clash} has the same name, and each program needs a folder of its own")
+        return
+    }
+    var entry = optional_text(expected, "entry.txt")
+    if entry.is_empty() {
+        fail(shown, "none of its files is marked entry")
+        return
+    }
+    var flags = optional_text(expected, "flags.txt")
+    var settings = settings_from(expected)
+    var no_arguments = List<String>()
+    var compiling = compiling_in(program_folder, flags)
+    var compile = Process("{settings}{compiling} {flags} --build 2>&1 1>nul", no_arguments)
+    var compiled = compile.run()
+    var compile_output = compile.read_output_as_string()
+    crash compile_output
+    var printed = cleaned(compile_output)
+    var error_file = file_at("{expected}/error.txt")
+    var is_error = error_file.exists()
+    if is_error and compiled == 0 {
+        fail(shown, "it compiled, and the page says it is refused")
+        return
+    }
+    if not is_error and compiled != 0 {
+        fail(shown, "it did not compile: {printed}")
+        return
+    }
+    fallback documentation_words_are_there(shown, expected, printed)
+    var output_file = file_at("{expected}/expected_output.txt")
+    if output_file.exists() {
+        fallback documentation_output_matches(shown, expected, program_folder, name, settings)
+    }
+    passed = passed + 1
+}
+
+func settings_from(expected: String): String {
+    var variables = optional_text(expected, "variables.txt")
+    fallback not variables.is_empty()
+    var lines = variables.split("\n")
+    var settings = List<String>()
+    var index = 0
+    while index < lines.count() {
+        var line = lines[index]
+        settings.append("set \"{line}\" && ")
+        index = index + 1
+    }
+    return settings.join("")
+}
+
+func documentation_words_are_there(shown: String, expected: String, printed: String): Boolean {
+    var wanted_file = file_at("{expected}/expected_diagnostic.txt")
+    if not wanted_file.exists() {
+        return true
+    }
+    var wanted = optional_text(expected, "expected_diagnostic.txt")
+    var flat_printed = flattened(printed)
+    var lines = wanted.split("\n")
+    var index = 0
+    while index < lines.count() {
+        var line = lines[index]
+        var flat_line = flattened(line)
+        if not flat_line.is_empty() and not flat_printed.contains(flat_line) {
+            fail(shown, "the compiler did not print what the page shows\n  expected: {line}\n  got:      {printed}")
+            return false
+        }
+        index = index + 1
+    }
+    return true
+}
+
+func documentation_output_matches(
+    shown: String,
+    expected: String,
+    program_folder: String,
+    name: String,
+    settings: String,
+): Boolean {
+    var working = absolute_working()
+    var windows_folder = program_folder.replace("/", "\\")
+    var at = "{working}\\{windows_folder}"
+    var command = "{settings}cd /d \"{at}\" && \"{at}\\.spite\\build\\{name}.exe\" <nul 2>&1"
+    var no_arguments = List<String>()
+    var running = Process(command, no_arguments)
+    var answered = running.run()
+    crash answered
+    var printed = running.read_output_as_string()
+    crash printed
+    var got = without_trailing_spaces(printed)
+    var wanted_text = optional_text(expected, "expected_output.txt")
+    var wanted = without_trailing_spaces(wanted_text)
+    if got != wanted {
+        fail(shown, "the output differs from the page\n  expected: {wanted}\n  got:      {got}")
+        return false
+    }
+    return true
+}
+
+func flattened(text: String): String {
+    var tabs = text.replace("\t", " ")
+    var returns = tabs.replace("\r", " ")
+    var flat = returns.replace("\n", " ")
+    while flat.contains("  ") {
+        flat = flat.replace("  ", " ")
+    }
+    return flat.trim()
+}
+
+func without_trailing_spaces(text: String): String {
+    var lines = text.lines()
+    var kept = List<String>()
+    var index = 0
+    while index < lines.count() {
+        var line = lines[index]
+        var trimmed = line
+        while trimmed.ends_with(" ") or trimmed.ends_with("\t") {
+            var trimmed_length = trimmed.length()
+            var shorter = trimmed.slice(0, trimmed_length - 1)
+            crash shorter
+            trimmed = shorter
+        }
+        kept.append(trimmed)
+        index = index + 1
+    }
+    var joined = kept.join("\n")
+    return joined.trim()
 }
 
 func run_test(folder: String) {
