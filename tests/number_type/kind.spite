@@ -1,7 +1,7 @@
 generic $kind_type
 
 func name(): String {
-    if $kind_type.is_number {
+    if $kind_type.satisfies_type(Number) {
         return "a number"
     }
     return "not a number"
