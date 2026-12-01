@@ -115,6 +115,25 @@ func stores(row: Row) {
     kept.append(row.counter)
 }
 
+func writes_what_it_kept(row: Row) {
+    var held_here = List<Counter>()
+    held_here.append(row.counter)
+    var first = held_here.first()
+    fallback first
+    first.count = 1
+}
+
+func keeps_then_bumps(row: Row) {
+    kept.append(row.counter)
+    bump_the_kept()
+}
+
+func bump_the_kept() {
+    var first = kept.first()
+    fallback first
+    first.bump()
+}
+
 func calls_value(row: Row) {
     var shout = announce
     shout(row.label)
@@ -135,4 +154,16 @@ func queues_directly(row: Row) {
 func clears(attribute: Spite.Attribute<Integer>) {
     var cleared = attribute.assign_null()
     console.print(cleared)
+}
+
+func hands_a_reader(row: Row) {
+    row.flags.each(show_a_flag)
+}
+
+func show_a_flag(flag: Integer) {
+    console.print(flag)
+}
+
+func hands_a_writer(row: Row) {
+    row.requests.each(stamp)
 }
