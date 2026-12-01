@@ -1,6 +1,6 @@
 var console = Console()
 
-func JsxTextWithoutContent() {
+func JsxTextChildDoesNotFit() {
     var made = built()
     var shown = made.describe()
     console.print(shown)
