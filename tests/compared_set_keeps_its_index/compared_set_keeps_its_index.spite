@@ -48,6 +48,6 @@ func searched_plainly(): Integer {
         }
         index = index + 1
     }
-    plain.remove_last()
+    crash plain.remove_last()
     return found
 }
