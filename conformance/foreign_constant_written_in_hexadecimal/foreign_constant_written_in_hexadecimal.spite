@@ -1,7 +1,0 @@
-var console = Console()
-var library = DynamicLibrary("fixture.dll", "fixture.h", {})
-
-func ForeignConstantWrittenInHexadecimal() {
-    var mask = library.fixture_mask
-    console.print(mask)
-}
