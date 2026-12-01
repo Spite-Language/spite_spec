@@ -1,0 +1,10 @@
+var console = Console()
+var numbers = 0
+
+func show_text(attribute: Spite.Attribute<String>) {
+    console.print(attribute.name, attribute.value)
+}
+
+func count_numbers(attribute: Spite.Attribute<Integer>) {
+    numbers = numbers + attribute.value
+}
