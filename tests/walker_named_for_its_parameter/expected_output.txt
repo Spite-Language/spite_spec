@@ -1,5 +1,8 @@
 function roar
 function rest
+function equals
 roar takes 1
   argument volume
 rest takes 0
+equals takes 1
+  argument other
