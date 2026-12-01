@@ -19,6 +19,6 @@ func built(): Panel {
         <Panel title="inner">
             <Note content="second" />
         </Panel>
-        <Note>third</Note>
+        <Note content="third" />
     </Panel>
 }

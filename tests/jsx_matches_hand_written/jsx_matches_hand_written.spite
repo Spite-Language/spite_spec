@@ -37,7 +37,7 @@ func by_hand(count: Integer): View {
     var label_30 = Label()
     label_30.content = "first"
     var label_31 = Label()
-    label_31.content = "{count} items"
+    label_31.children = ["{count} items"]
     view_29.children = [label_30, label_31]
     return view_29
 }

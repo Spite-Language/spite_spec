@@ -1,5 +1,10 @@
 var content = ""
+var children = List<String>()
 
 func describe(): String {
-    return "Label '{content}'"
+    var shown = content
+    if not children.is_empty() {
+        shown = children.join("")
+    }
+    return "Label '{shown}'"
 }
