@@ -4,7 +4,7 @@ func ReflectionClassObjectPassed() {
     var health = Health()
     var armor = Armor()
     console.print(health.points, armor.plates)
-    var kind: Spite.Class = Health
+    var kind: Class = Health
     console.print(kind)
     kind = Armor
     console.print(kind.name)
@@ -14,10 +14,10 @@ func ReflectionClassObjectPassed() {
     console.print(chosen)
 }
 
-func name_of(described: Spite.Class): String {
+func name_of(described: Class): String {
     return described.name
 }
 
-func chosen_class(): Spite.Class {
+func chosen_class(): Class {
     return Armor
 }

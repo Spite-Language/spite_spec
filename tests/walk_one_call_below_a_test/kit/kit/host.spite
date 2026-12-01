@@ -7,10 +7,10 @@ var root: $root_type
 func Host(new_title: String, new_root: $root_type) {
     title = new_title
     root = new_root
-    Spite.Class.instances.each(bind)
+    Class.instances.each(bind)
 }
 
-func bind(part: Spite.Class) {
+func bind(part: Class) {
     if part.has_function("render") {
         var binding = Binding<part>()
         binding.mount()

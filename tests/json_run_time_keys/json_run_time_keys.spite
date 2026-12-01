@@ -1,7 +1,7 @@
 var console = Console()
 
 func JsonRunTimeKeys() {
-    var keys = Dictionary<Spite.AttributeDeclaration, String>()
+    var keys = Dictionary<AttributeDeclaration, String>()
     var declarations = ShelfItem.attributes.values()
     var index = 0
     while index < declarations.count() {
@@ -30,8 +30,8 @@ func JsonRunTimeKeys() {
     console.print(back.stock_count, back.label, by_name.stock_count)
 }
 
-func keys_from_a_function(): Dictionary<Spite.AttributeDeclaration, String> {
-    var made = Dictionary<Spite.AttributeDeclaration, String>()
+func keys_from_a_function(): Dictionary<AttributeDeclaration, String> {
+    var made = Dictionary<AttributeDeclaration, String>()
     var short = "count"
     var counted = ShelfItem.attributes["stock_count"]
     made[counted] = short

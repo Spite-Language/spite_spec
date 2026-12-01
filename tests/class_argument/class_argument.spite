@@ -10,7 +10,7 @@ func ClassArgument() {
     entity.remove_component(Ui.Component.Pressed)
     var after = entity.components.count()
     console.print("components", before, after)
-    var kind: Spite.Class = Ui.Component.Pressed
+    var kind: Class = Ui.Component.Pressed
     var has_pressed = entity.has_component(kind)
     kind = Health
     var has_health = entity.has_component(kind)
@@ -24,6 +24,6 @@ func ClassArgument() {
     console.print("generic", kept_kind, kept_kind == kind)
 }
 
-func first_kind(): Spite.Class {
+func first_kind(): Class {
     return Health
 }

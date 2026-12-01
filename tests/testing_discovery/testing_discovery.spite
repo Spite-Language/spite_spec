@@ -1,7 +1,7 @@
 var console = Console()
 
 func TestingDiscovery() {
-    var classes = Spite.Class.instances
+    var classes = Class.instances
     var index = 0
     while index < classes.count() {
         var tested = classes[index]
@@ -13,7 +13,7 @@ func TestingDiscovery() {
     console.print("done")
 }
 
-func run_class(tested: Spite.Class) {
+func run_class(tested: Class) {
     var instance = tested()
     var functions = tested.functions.values()
     var index = 0
@@ -21,7 +21,7 @@ func run_class(tested: Spite.Class) {
         var declaration = functions[index]
         if declaration.name.starts_with("test_") {
             console.print("running", declaration.name)
-            var call = Spite.Call(declaration, instance)
+            var call = Call(declaration, instance)
             call.call()
         }
         index = index + 1

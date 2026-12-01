@@ -7,6 +7,6 @@ func NestedClassesListGenericCopies() {
     NestedClassesListGenericCopies.nested_classes.each(show)
 }
 
-func show(described: Spite.Class) {
+func show(described: Class) {
     console.print(described.name, described.name_with_outer_classes)
 }

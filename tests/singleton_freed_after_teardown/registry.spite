@@ -1,7 +1,7 @@
 singleton
 
 type Named {
-    name: Spite.Function<Nothing>
+    name: Function<Nothing>
 }
 
 var holders = Dictionary<String, Named>()

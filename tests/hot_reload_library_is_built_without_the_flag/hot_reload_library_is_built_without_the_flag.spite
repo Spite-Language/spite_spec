@@ -1,5 +1,5 @@
 var console = Console()
-var reloader = Spite.HotReload()
+var reloader = HotReload()
 
 func HotReloadLibraryIsBuiltWithoutTheFlag() {
     var starting = [reloader.start]

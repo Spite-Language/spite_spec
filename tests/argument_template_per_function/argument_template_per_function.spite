@@ -7,7 +7,7 @@ func ArgumentTemplatePerFunction() {
     jumper.jump(made_arguments())
 }
 
-func made_argument(argument: Spite.Argument): argument.class {
+func made_argument(argument: Argument): argument.class {
     console.print("making", argument.name, "as", argument.class)
     return argument.class()
 }

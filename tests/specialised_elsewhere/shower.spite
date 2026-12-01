@@ -9,7 +9,7 @@ func show_all(value: $value_type) {
     crash _values.remove_last()
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     var value = _values.last()
     crash value
     var debug = Shown<attribute.class>()

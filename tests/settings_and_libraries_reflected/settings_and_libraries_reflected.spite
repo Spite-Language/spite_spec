@@ -17,7 +17,7 @@ func SettingsAndLibrariesReflected() {
     console.print("shelf", shelf_count, held, function_count > 0)
 }
 
-func text_of(attribute: Spite.Attribute<Boolean>): String {
+func text_of(attribute: Attribute<Boolean>): String {
     var shown = attribute.value.to_debug()
     return "{attribute.name} {shown}"
 }

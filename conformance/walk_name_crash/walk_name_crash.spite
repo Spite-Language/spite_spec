@@ -7,6 +7,6 @@ func WalkNameCrash() {
     Part.nested_classes.each(visit)
 }
 
-func visit(item: Spite.Class) {
+func visit(item: Class) {
     crash item.name == "Alpha"
 }

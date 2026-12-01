@@ -9,6 +9,6 @@ func EnumWalkerKind() {
     Diet.values.each(show_value)
 }
 
-func show_value(value: Spite.EnumValue) {
+func show_value(value: EnumValue) {
     console.print("value", value.name, value.number)
 }

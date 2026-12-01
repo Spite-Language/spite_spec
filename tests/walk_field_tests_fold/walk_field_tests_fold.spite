@@ -14,7 +14,7 @@ func WalkFieldTestsFold() {
     console.print("tests left to the run:", tests)
 }
 
-func describe(attribute: Spite.AttributeDeclaration) {
+func describe(attribute: AttributeDeclaration) {
     if attribute.class == List<Integer> {
         console.print(attribute.name, "is a list of numbers")
     } else if attribute.class == List<String> {
@@ -27,7 +27,7 @@ func describe(attribute: Spite.AttributeDeclaration) {
     }
 }
 
-func show_kind(field: Spite.AttributeDeclaration) {
+func show_kind(field: AttributeDeclaration) {
     var kind = Kind<field.class>()
     var kind_name = kind.name()
     if field.name != "label" and field.class != List<String> {

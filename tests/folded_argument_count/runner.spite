@@ -12,7 +12,7 @@ func run() {
     run_phases_each()
 }
 
-func run_phase_each(phase: Spite.FunctionDeclaration) {
+func run_phase_each(phase: FunctionDeclaration) {
     var count = $system_type.argument_count("<phase>_each")
     if $system_type.argument_count("<phase>_each") == 1 {
         stream_arguments()
@@ -21,7 +21,7 @@ func run_phase_each(phase: Spite.FunctionDeclaration) {
     }
 }
 
-func stream_argument(argument: Spite.Argument) {
+func stream_argument(argument: Argument) {
     var stream = Stream<$system_type, argument.class>()
     stream.run(system)
 }

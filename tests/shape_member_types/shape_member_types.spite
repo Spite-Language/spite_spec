@@ -5,7 +5,7 @@ union Pet {
 
 type Kept {
     pet: Pet
-    on_open: Spite.Function<Integer, Integer>
+    on_open: Function<Integer, Integer>
 }
 
 var console = Console()

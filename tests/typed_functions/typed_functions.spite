@@ -18,7 +18,7 @@ func TypedFunctions() {
     button.on_press = ring
     button.press()
     button.press()
-    var every = List<Spite.Function<String, String>>()
+    var every = List<Function<String, String>>()
     every.append(shouter.shout)
     every.append(shouter.whisper)
     var every_count = every.count()
@@ -26,7 +26,7 @@ func TypedFunctions() {
     console.print(every_count, run_every)
 }
 
-func apply(change: Spite.Function<String, String>, text: String): String {
+func apply(change: Function<String, String>, text: String): String {
     return change(text)
 }
 
@@ -38,7 +38,7 @@ func ring() {
     console.print("ring")
 }
 
-func run_all(changes: List<Spite.Function<String, String>>, text: String): String {
+func run_all(changes: List<Function<String, String>>, text: String): String {
     var results = List<String>()
     var index = 0
     while index < changes.count() {

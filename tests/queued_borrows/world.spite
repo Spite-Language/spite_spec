@@ -1,7 +1,7 @@
 singleton
 
 type Command {
-    apply: Spite.Function<Nothing>
+    apply: Function<Nothing>
 }
 
 var buffers = List<List<Command>>()

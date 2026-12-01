@@ -11,7 +11,7 @@ func FilesBesideAClass() {
     var shelf = Shelf<Sauces.Sauce>()
     var labelled = shelf.label()
     console.print(labelled)
-    var kind: Spite.Class = Recipe
+    var kind: Class = Recipe
     var asked = kind.source_files.first()
     var folded = Recipe.source_files.first()
     crash asked and folded

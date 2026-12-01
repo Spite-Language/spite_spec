@@ -1,13 +1,13 @@
 generic $value_type
 
-var listeners = List<Spite.Function<$value_type, Nothing>>()
+var listeners = List<Function<$value_type, Nothing>>()
 
-func subscribe(listener: Spite.Function<$value_type, Nothing>) {
+func subscribe(listener: Function<$value_type, Nothing>) {
     fallback not listeners.contains(listener)
     listeners.append(listener)
 }
 
-func unsubscribe(listener: Spite.Function<$value_type, Nothing>) {
+func unsubscribe(listener: Function<$value_type, Nothing>) {
     listeners.remove(listener)
 }
 

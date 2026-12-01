@@ -1,5 +1,5 @@
 var pet: ShapeMemberTypes.Pet = Cat()
-var on_open: Spite.Function<Integer, Integer> = double
+var on_open: Function<Integer, Integer> = double
 
 func double(number: Integer): Integer {
     return number + number

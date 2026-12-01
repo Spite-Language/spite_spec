@@ -4,7 +4,7 @@ func DroppedFunctionValueAnswer() {
     apply(doubled)
 }
 
-func apply(change: Spite.Function<Integer, Integer>) {
+func apply(change: Function<Integer, Integer>) {
     change(4)
     console.print("applied")
 }

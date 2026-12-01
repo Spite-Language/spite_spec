@@ -4,7 +4,7 @@ func ReflectionCallOtherClass() {
     var rock = Rock()
     var hurt = Monster.functions["hurt"]
     crash hurt
-    var call = Spite.Call(hurt, rock)
+    var call = Call(hurt, rock)
     call.arguments["amount"] = 3
     call.call()
     console.print(rock.weight)

@@ -1,6 +1,6 @@
 type Labelled {
-    to_string: Spite.Function<String>
-    to_debug: Spite.Function<String>
+    to_string: Function<String>
+    to_debug: Function<String>
 }
 
 var _held: Labelled

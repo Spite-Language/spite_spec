@@ -3,8 +3,8 @@ var names = List<String>()
 
 func ClassInstancesBeside() {
     load "../class_instances_beside/side"
-    Spite.Class.instances.each(note)
-    Spite.Class.instances.each(walk)
+    Class.instances.each(note)
+    Class.instances.each(walk)
     var front = Front()
     var shown = front.render()
     crash not shown
@@ -12,11 +12,11 @@ func ClassInstancesBeside() {
     console.print(joined)
 }
 
-func note(part: Spite.Class) {
+func note(part: Class) {
     names.append(part.name_with_outer_classes)
 }
 
-func walk(space: Spite.Class) {
+func walk(space: Class) {
     names.append(space.name)
     space.nested_classes.each(note)
 }

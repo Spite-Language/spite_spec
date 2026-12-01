@@ -1,4 +1,4 @@
-var on_load: Spite.Function<Integer?, Nothing>? = null
+var on_load: Function<Integer?, Nothing>? = null
 
 func finish(value: Integer) {
     fallback on_load

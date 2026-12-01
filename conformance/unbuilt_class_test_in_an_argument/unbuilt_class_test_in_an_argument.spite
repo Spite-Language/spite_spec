@@ -1,5 +1,5 @@
 type Component {
-    render: Spite.Function<Component?>
+    render: Function<Component?>
 }
 
 type AnyCustom {

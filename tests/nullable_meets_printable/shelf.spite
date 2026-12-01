@@ -1,7 +1,7 @@
 generic $item_type: Printable
 
 type Printable {
-    to_string: Spite.Function<String>
+    to_string: Function<String>
 }
 
 var console = Console()

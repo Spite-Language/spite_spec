@@ -9,6 +9,6 @@ func AWalkReadsOnlyWhatItsFilterKeeps() {
     console.print(also_first.name)
     var holds_none = Gear.nested_classes.is_empty()
     console.print("the gear holds no class:", holds_none)
-    var listed = Spite.Class.instances["Wheel"]
+    var listed = Class.instances["Wheel"]
     console.print(listed.name)
 }

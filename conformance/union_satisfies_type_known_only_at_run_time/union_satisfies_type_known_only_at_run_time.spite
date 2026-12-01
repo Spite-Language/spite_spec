@@ -13,7 +13,7 @@ func UnionSatisfiesTypeKnownOnlyAtRunTime() {
     UnionSatisfiesTypeKnownOnlyAtRunTime.unions.each(show)
 }
 
-func show(described: Spite.Union) {
+func show(described: Union) {
     var fits = described.satisfies_type(Named)
     console.print(described.name, fits)
 }

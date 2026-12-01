@@ -4,11 +4,11 @@ enum Mood {
 }
 
 type Printable {
-    to_string: Spite.Function<String>
+    to_string: Function<String>
 }
 
 type Counted {
-    count: Spite.Function<Integer>
+    count: Function<Integer>
 }
 
 var console = Console()

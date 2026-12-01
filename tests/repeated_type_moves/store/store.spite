@@ -1,5 +1,5 @@
 type Goods {
-    name: Spite.Function<String>
+    name: Function<String>
 }
 
 var title = "the store"

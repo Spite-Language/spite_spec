@@ -1,6 +1,6 @@
 type Addable {
-    sum: Spite.Function<Addable, Addable>
-    describe: Spite.Function<String>
+    sum: Function<Addable, Addable>
+    describe: Function<String>
 }
 
 var console = Console()

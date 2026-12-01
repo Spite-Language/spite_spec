@@ -8,7 +8,7 @@ func walk(): String {
     return shown
 }
 
-func gather(attribute: Spite.AttributeDeclaration) {
+func gather(attribute: AttributeDeclaration) {
     var counted = Label.attributes["count"]
     var more = attributes[counted].value + count
     shown = "{shown}[{attribute.name}:{attributes[attribute].value}/{more}]"

@@ -1,4 +1,4 @@
-var on_press: Spite.Function<Nothing>? = null
+var on_press: Function<Nothing>? = null
 var presses = 0
 
 func press() {

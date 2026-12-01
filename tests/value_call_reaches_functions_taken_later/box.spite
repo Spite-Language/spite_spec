@@ -3,7 +3,7 @@ enum Query {
     'height'
 }
 
-var measure: Spite.Function<Float, Query, Float>? = null
+var measure: Function<Float, Query, Float>? = null
 
 func height(): Float {
     if measure {

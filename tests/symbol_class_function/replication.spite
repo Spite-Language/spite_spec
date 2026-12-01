@@ -1,6 +1,6 @@
 var lines = List<String>()
 
-func encode_component(component: Spite.Class) {
+func encode_component(component: Class) {
     var codec = Codec<component>()
     if component.has_function("mirrored_from") {
         codec.mirror(lines)

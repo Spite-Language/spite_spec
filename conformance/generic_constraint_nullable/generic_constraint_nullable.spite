@@ -1,5 +1,5 @@
 type Labelled {
-    label: Spite.Function<String>
+    label: Function<String>
 }
 
 var console = Console()

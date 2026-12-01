@@ -8,11 +8,11 @@ func NamespaceWalkDecided() {
     rule.check_it()
     var stage_runs = stage.count()
     console.print(stage_runs, first.runs, second.runs, rule.runs)
-    Spite.Class.instances.each(check_a_folder)
+    Class.instances.each(check_a_folder)
     console.print("the layout holds")
 }
 
-func check_a_folder(folder: Spite.Class) {
+func check_a_folder(folder: Class) {
     var path = folder.name_with_outer_classes
     var depth = path.split(".").count()
     if depth == 2 and path.starts_with("Stages.") {
@@ -26,19 +26,19 @@ func check_a_folder(folder: Spite.Class) {
     check_a_named_folder(path, names, depth)
 }
 
-func check_a_rule_folder(folder: Spite.Class, path: String, depth: Integer) {
+func check_a_rule_folder(folder: Class, path: String, depth: Integer) {
     fallback path.starts_with("Rules.") and depth == 2
     folder.nested_classes.each(check_a_validator)
 }
 
-func check_a_validator(validator: Spite.Class) {
+func check_a_validator(validator: Class) {
     fallback validator.name == "Validator"
     var checks = validator.functions.count_name_starts_with("check")
     var has_a_check = checks > 0
     crash has_a_check
 }
 
-func check_a_proof_folder(folder: Spite.Class, path: String, names: List<String>, depth: Integer) {
+func check_a_proof_folder(folder: Class, path: String, names: List<String>, depth: Integer) {
     fallback depth == 2 and path.starts_with("Proofs.")
     var has_a_proof = names.contains("Proof")
     crash has_a_proof

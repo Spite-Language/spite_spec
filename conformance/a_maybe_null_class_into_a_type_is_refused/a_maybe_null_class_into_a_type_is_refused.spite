@@ -1,9 +1,9 @@
 type Component {
-    describe: Spite.Function<String>
+    describe: Function<String>
 }
 
 type Titled {
-    describe: Spite.Function<String>
+    describe: Function<String>
     title: String
 }
 

@@ -1,9 +1,9 @@
 type Worker {
-    add: Spite.Function<Integer, Integer>
-    label: Spite.Function<String>
-    ping: Spite.Function<Nothing>
-    picked: Spite.Function<List<Integer>, String?, Integer?>
-    held: Spite.Function<Integer>
+    add: Function<Integer, Integer>
+    label: Function<String>
+    ping: Function<Nothing>
+    picked: Function<List<Integer>, String?, Integer?>
+    held: Function<Integer>
 }
 
 func TypeMemberCallForm(): Integer {

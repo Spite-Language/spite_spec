@@ -3,9 +3,9 @@ generic $second_type
 
 var first = $first_type()
 var second = $second_type()
-var function: Spite.Function<$first_type, $second_type, Nothing>?
+var function: Function<$first_type, $second_type, Nothing>?
 
-func Each(new_function: Spite.Function<$first_type, $second_type, Nothing>) {
+func Each(new_function: Function<$first_type, $second_type, Nothing>) {
     function = new_function
 }
 

@@ -15,7 +15,7 @@ func TemplateIndexedByAnotherDeclaration() {
     Recipe.attributes.each(compare)
 }
 
-func compare(attribute: Spite.AttributeDeclaration) {
+func compare(attribute: AttributeDeclaration) {
     var other = Recipe.attributes["servings"]
     console.print(attribute.name, recipe.attributes[attribute].value, recipe.attributes[other].value)
 }

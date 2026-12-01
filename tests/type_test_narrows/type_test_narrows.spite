@@ -1,10 +1,10 @@
 type Component {
-    render: Spite.Function<Component?>
+    render: Function<Component?>
 }
 
 type AnyCustom {
     key: String
-    strength: Spite.Function<Float>
+    strength: Function<Float>
 }
 
 var console = Console()

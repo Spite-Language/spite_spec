@@ -9,7 +9,7 @@ func run(system: $system_type, entity_count: Integer) {
     run_phases_each(system, entity_count)
 }
 
-func run_phase_each(phase: Spite.FunctionDeclaration, system: $system_type, entity_count: Integer) {
+func run_phase_each(phase: FunctionDeclaration, system: $system_type, entity_count: Integer) {
     var entity = 0
     while entity < entity_count {
         system.phase_each(streamed_arguments(entity))
@@ -17,7 +17,7 @@ func run_phase_each(phase: Spite.FunctionDeclaration, system: $system_type, enti
     }
 }
 
-func streamed_argument(argument: Spite.Argument, entity: Integer): argument.class {
+func streamed_argument(argument: Argument, entity: Integer): argument.class {
     if argument.class == $row_type {
         var row = $row_type()
         fill_attributes(row, entity)
@@ -26,7 +26,7 @@ func streamed_argument(argument: Spite.Argument, entity: Integer): argument.clas
     return argument.class()
 }
 
-func fill_attribute(attribute: Spite.AttributeDeclaration, row: $row_type, entity: Integer) {
+func fill_attribute(attribute: AttributeDeclaration, row: $row_type, entity: Integer) {
     var column = Column<attribute.class>()
     var dense = column.dense_index(entity)
     crash column.values[dense]

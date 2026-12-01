@@ -1,5 +1,5 @@
 type Driver {
-    mount: Spite.Function<Nothing>
+    mount: Function<Nothing>
 }
 
 var console = Console()

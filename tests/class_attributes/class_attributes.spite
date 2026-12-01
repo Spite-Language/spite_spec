@@ -12,7 +12,7 @@ func ClassAttributes() {
     sticker.attributes.each(show_value)
 }
 
-func show_value(attribute: Spite.Attribute<Console.Printable>) {
+func show_value(attribute: Attribute<Console.Printable>) {
     var value_text = attribute.value.to_string()
     console.print(value_text)
 }

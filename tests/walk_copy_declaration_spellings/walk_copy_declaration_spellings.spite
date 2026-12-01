@@ -5,7 +5,7 @@ func WalkCopyDeclarationSpellings() {
     troll.attributes.each(describe)
 }
 
-func describe(attribute: Spite.Attribute<Console.Printable>) {
+func describe(attribute: Attribute<Console.Printable>) {
     var pascal = attribute.declaration.name.pascal_case()
     console.print(attribute.declaration.name, pascal, attribute.declaration.class, attribute.value)
 }

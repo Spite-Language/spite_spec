@@ -1,5 +1,5 @@
 type Runnable {
-    run: Spite.Function<Nothing>
+    run: Function<Nothing>
 }
 
 var runners = List<Runnable>()
@@ -10,7 +10,7 @@ func HoleFromAnotherRange() {
     runners.each_run()
 }
 
-func add_system(system: Spite.Class) {
+func add_system(system: Class) {
     var runner = Runner<system>()
     runners.append(runner)
     console.print("found", system.name)

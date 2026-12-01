@@ -1,5 +1,5 @@
 var console = Console()
-var kept: Spite.Function<Integer, Integer?> = halved
+var kept: Function<Integer, Integer?> = halved
 
 func FunctionValueNullableAnswer() {
     var local = halved
@@ -11,7 +11,7 @@ func FunctionValueNullableAnswer() {
     show("attribute", kept_even)
     var kept_odd = kept(3)
     show("attribute", kept_odd)
-    var listed = List<Spite.Function<Integer, Integer?>>()
+    var listed = List<Function<Integer, Integer?>>()
     listed.append(halved)
     var first = listed[0]
     crash first
@@ -49,7 +49,7 @@ func thirded(amount: Integer): Integer? {
     return null
 }
 
-func asked(place: String, change: Spite.Function<Integer, Integer?>, amount: Integer) {
+func asked(place: String, change: Function<Integer, Integer?>, amount: Integer) {
     var answer = change(amount)
     show(place, answer)
 }

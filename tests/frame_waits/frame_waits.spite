@@ -1,5 +1,5 @@
 type Ticking {
-    update: Spite.Function<Nothing>
+    update: Function<Nothing>
 }
 
 var console = Console()

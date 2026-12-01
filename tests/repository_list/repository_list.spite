@@ -30,7 +30,7 @@ func RepositoryList() {
     console.print("done")
 }
 
-func show_value(attribute: Spite.Attribute<Console.Printable>) {
+func show_value(attribute: Attribute<Console.Printable>) {
     var value_text = attribute.value.to_string()
     console.print(attribute.name, attribute.class, value_text)
 }

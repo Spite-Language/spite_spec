@@ -1,1 +1,0 @@
-conformance/classes_hides_library_class/game/tcp/connection.spite: error: the class 'ClassesHidesLibraryClass.Game.Tcp.Connection' hides the class 'Tcp.Connection' (spite_standard_library://common/tcp/connection.spite): inside 'ClassesHidesLibraryClass.Game.Tcp' the name 'Tcp.Connection' would mean this class, so give one of them a clearer name

@@ -4,6 +4,6 @@ func AttributeTextForms() {
     Monster.attributes.each(describe)
 }
 
-func describe(attribute: Spite.AttributeDeclaration) {
+func describe(attribute: AttributeDeclaration) {
     console.print("{attribute.class} {attribute.name.pascal_case()}")
 }

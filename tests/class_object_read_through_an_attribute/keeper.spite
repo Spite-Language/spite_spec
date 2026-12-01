@@ -1,4 +1,4 @@
-var held: Spite.Class = Monster
+var held: Class = Monster
 
 func held_name(): String {
     return held.name

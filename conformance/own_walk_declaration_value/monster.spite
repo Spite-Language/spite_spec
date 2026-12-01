@@ -5,6 +5,6 @@ func described(): String {
     return "monster {health}"
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     var text = attribute.value
 }

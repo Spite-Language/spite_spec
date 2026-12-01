@@ -12,7 +12,7 @@ func FunctionValueMistakes() {
     console.print(applied)
 }
 
-func apply(change: Spite.Function<String, String>, text: String): String {
+func apply(change: Function<String, String>, text: String): String {
     return change(text)
 }
 

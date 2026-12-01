@@ -1,5 +1,5 @@
 type Weighed {
-    weight: Spite.Function<Integer>
+    weight: Function<Integer>
 }
 
 var console = Console()

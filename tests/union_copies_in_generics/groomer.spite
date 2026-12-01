@@ -24,6 +24,6 @@ func find_named(named: Dictionary<String, Client>, name: String): String {
     return "nothing"
 }
 
-func each_pet(pets: List<Client>, act: Spite.Function<Client, Nothing>) {
+func each_pet(pets: List<Client>, act: Function<Client, Nothing>) {
     pets.each(act)
 }

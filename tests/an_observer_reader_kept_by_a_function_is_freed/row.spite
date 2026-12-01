@@ -1,5 +1,5 @@
 var console = Console()
-var act: Spite.Function<ListChange<String>, Nothing>? = null
+var act: Function<ListChange<String>, Nothing>? = null
 var names: List<String>
 
 func Row(given: List<String>) {
@@ -9,7 +9,7 @@ func Row(given: List<String>) {
     names.subscribe(act)
 }
 
-func keep(given: Spite.Function<ListChange<String>, Nothing>) {
+func keep(given: Function<ListChange<String>, Nothing>) {
     act = given
 }
 

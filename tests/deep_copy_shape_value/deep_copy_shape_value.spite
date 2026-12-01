@@ -1,5 +1,5 @@
 type Counted {
-    total: Spite.Function<Integer>
+    total: Function<Integer>
 }
 
 var console = Console()

@@ -1,5 +1,5 @@
 var console = Console()
-var kept = List<Spite.FunctionDeclaration>()
+var kept = List<FunctionDeclaration>()
 
 func RunTimeAccesses() {
     var movement = Movement()
@@ -17,7 +17,7 @@ func RunTimeAccesses() {
     describe(first)
 }
 
-func describe(function: Spite.FunctionDeclaration) {
+func describe(function: FunctionDeclaration) {
     var reads = function.reads
     var writes = function.writes
     var read_count = reads.count()
@@ -27,10 +27,10 @@ func describe(function: Spite.FunctionDeclaration) {
     writes.each(describe_write)
 }
 
-func describe_read(attribute: Spite.AttributeDeclaration) {
+func describe_read(attribute: AttributeDeclaration) {
     console.print("  reads", attribute.name)
 }
 
-func describe_write(attribute: Spite.AttributeDeclaration) {
+func describe_write(attribute: AttributeDeclaration) {
     console.print("  writes", attribute.name)
 }

@@ -2,7 +2,7 @@ var console = Console()
 
 func RunTimeClassEntry() {
     console.print("start")
-    var classes = Spite.Class.instances
+    var classes = Class.instances
     var index = 0
     while index < classes.count() {
         var found = classes[index]
@@ -13,7 +13,7 @@ func RunTimeClassEntry() {
     }
 }
 
-func make_one(found: Spite.Class) {
+func make_one(found: Class) {
     var made = found()
     console.print("made", made.class.name)
 }

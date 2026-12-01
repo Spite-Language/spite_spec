@@ -1,5 +1,5 @@
 type Collection {
-    sort: Spite.Function<Nothing>
+    sort: Function<Nothing>
 }
 
 var console = Console()

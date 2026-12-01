@@ -1,5 +1,5 @@
 type Turning {
-    turn: Spite.Function<Integer, Integer>
+    turn: Function<Integer, Integer>
 }
 
 func TypeMemberHeldNullable(): Integer {

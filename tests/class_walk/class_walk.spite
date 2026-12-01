@@ -21,10 +21,10 @@ func ClassWalk() {
 }
 
 func check_kinds() {
-    Spite.Class.instances.each(check_kind)
+    Class.instances.each(check_kind)
 }
 
-func check_kind(kind: Spite.Class) {
+func check_kind(kind: Class) {
     var name: String = kind.name_with_outer_classes
     if name.starts_with("ClassWalk.Walk") or name.starts_with("ClassWalk.Parts.") {
         var stateful = kind.is_stateful

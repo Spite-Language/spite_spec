@@ -6,6 +6,6 @@ func UnusedMarker() {
     console.print(mover.class)
 }
 
-func classify(attribute: Spite.AttributeDeclaration) {
+func classify(attribute: AttributeDeclaration) {
     console.print(attribute.name, "is a", attribute.class)
 }

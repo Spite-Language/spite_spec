@@ -8,7 +8,7 @@ type Named {
 }
 
 type Debugged {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var console = Console()
@@ -43,7 +43,7 @@ func SatisfiesType() {
     console.print("satisfies_type calls left to the run:", left)
 }
 
-func describe(attribute: Spite.AttributeDeclaration) {
+func describe(attribute: AttributeDeclaration) {
     if attribute.class.satisfies_type(Number) {
         console.print(attribute.name, "is a number")
     } else {
@@ -51,11 +51,11 @@ func describe(attribute: Spite.AttributeDeclaration) {
     }
 }
 
-func grow_whole(attribute: Spite.Attribute<Integer>) {
+func grow_whole(attribute: Attribute<Integer>) {
     attribute.value = attribute.value * 2
 }
 
-func grow_decimal(attribute: Spite.Attribute<Float>) {
+func grow_decimal(attribute: Attribute<Float>) {
     attribute.value = attribute.value * 2
 }
 

@@ -4,6 +4,6 @@ func WalkNamespaceUnknown() {
     Missing.nested_classes.each(visit)
 }
 
-func visit(part: Spite.Class) {
+func visit(part: Class) {
     console.print(part.name)
 }

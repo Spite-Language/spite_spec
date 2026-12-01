@@ -10,7 +10,7 @@ func three(): Integer {
     return 3
 }
 
-func unused(callback: Spite.Function<Integer>, chore: Chore): Boolean {
+func unused(callback: Function<Integer>, chore: Chore): Boolean {
     var answer = callback()
     var done = chore.job()
     return answer > done

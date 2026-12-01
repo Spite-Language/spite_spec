@@ -19,7 +19,7 @@ func CodegenComparedWithATypeIsFixed() {
     rock.attributes.each(show)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     if attribute.class == Named {
         console.print(attribute.name, "is named")
     }

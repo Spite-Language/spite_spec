@@ -12,21 +12,21 @@ func WalkItemNotListed() {
     console.print("never printed")
 }
 
-func is_wanted(function: Spite.FunctionDeclaration): Boolean {
+func is_wanted(function: FunctionDeclaration): Boolean {
     return function.name == wanted
 }
 
-func run(function: Spite.FunctionDeclaration) {
+func run(function: FunctionDeclaration) {
     console.print("running", function.name)
     function.arguments.each(fill)
 }
 
-func fill(argument: Spite.Argument) {
+func fill(argument: Argument) {
     var made = fresh(argument)
     var shown = made.to_debug()
     console.print(argument.name, shown)
 }
 
-func fresh(argument: Spite.Argument): argument.class {
+func fresh(argument: Argument): argument.class {
     return argument.class()
 }

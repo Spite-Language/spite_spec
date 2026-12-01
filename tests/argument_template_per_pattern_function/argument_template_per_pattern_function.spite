@@ -7,15 +7,15 @@ func ArgumentTemplatePerPatternFunction() {
     hop_update_each()
 }
 
-func run_phase_each(phase: Spite.FunctionDeclaration) {
+func run_phase_each(phase: FunctionDeclaration) {
     mover.phase_each(made_arguments())
 }
 
-func hop_step_each(step: Spite.FunctionDeclaration) {
+func hop_step_each(step: FunctionDeclaration) {
     jumper.step_each(made_arguments())
 }
 
-func made_argument(argument: Spite.Argument): argument.class {
+func made_argument(argument: Argument): argument.class {
     console.print("making", argument.name, "as", argument.class)
     return argument.class()
 }

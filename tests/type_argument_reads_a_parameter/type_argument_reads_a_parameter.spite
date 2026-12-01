@@ -2,11 +2,11 @@ var console = Console()
 var total = 0
 
 func TypeArgumentReadsAParameter() {
-    Spite.Class.instances.each(take)
+    Class.instances.each(take)
     console.print(total)
 }
 
-func take(part: Spite.Class) {
+func take(part: Class) {
     var box = Box<part>()
     total = total + box.count
 }

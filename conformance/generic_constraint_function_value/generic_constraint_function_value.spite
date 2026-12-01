@@ -1,10 +1,10 @@
 type Labelled {
-    label: Spite.Function<String>
+    label: Function<String>
 }
 
 var console = Console()
 
 func GenericConstraintFunctionValue() {
-    var shelf = Shelf<Spite.Function<Integer, Integer>>()
+    var shelf = Shelf<Function<Integer, Integer>>()
     console.print(shelf.count)
 }

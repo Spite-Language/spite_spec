@@ -6,6 +6,6 @@ func ReflectionDeclarationValue() {
     Monster.attributes.each(show)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     console.print(attribute.value)
 }

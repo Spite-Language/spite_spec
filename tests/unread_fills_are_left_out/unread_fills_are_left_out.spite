@@ -1,6 +1,6 @@
 var console = Console()
 var program = Program()
-var kept = List<Spite.Class>()
+var kept = List<Class>()
 
 func UnreadFillsAreLeftOut() {
     var gear = Gear()

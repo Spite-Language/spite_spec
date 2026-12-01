@@ -8,11 +8,11 @@ func TemplateAttributeAsObject() {
     Offer.attributes.each(show)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     describe(attribute, "walked")
 }
 
-func describe(attribute: Spite.AttributeDeclaration, how: String) {
+func describe(attribute: AttributeDeclaration, how: String) {
     console.print("{how} {attribute}")
     var same = "cost" == attribute
     console.print("equal to its name:", same)

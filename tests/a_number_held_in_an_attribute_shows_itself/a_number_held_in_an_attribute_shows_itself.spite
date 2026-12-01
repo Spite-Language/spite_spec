@@ -8,7 +8,7 @@ func ANumberHeldInAnAttributeShowsItself() {
     console.print(said, edges.low_boolean)
 }
 
-func show(found: Spite.Attribute<Console.Printable>) {
+func show(found: Attribute<Console.Printable>) {
     fallback not found.name.starts_with("_")
     var narrowed = found.value.to_string()
     console.print(found.name, narrowed, "held {found.value}")

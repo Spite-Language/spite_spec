@@ -5,7 +5,7 @@ func TemplateListInBody() {
     show_first_attributes(troll)
 }
 
-func show_first_attribute(attribute: Spite.AttributeDeclaration, monster: Monster) {
+func show_first_attribute(attribute: AttributeDeclaration, monster: Monster) {
     var listed = List<Monster>()
     listed.append(monster)
     var first = listed[0]

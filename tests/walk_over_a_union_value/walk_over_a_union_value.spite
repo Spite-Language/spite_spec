@@ -19,6 +19,6 @@ func WalkOverAUnionValue() {
     }
 }
 
-func show_number(attribute: Spite.Attribute<Integer>) {
+func show_number(attribute: Attribute<Integer>) {
     console.print(attribute.name, attribute.value)
 }

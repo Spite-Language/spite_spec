@@ -1,5 +1,5 @@
 generic $kept_type
 
-func kind(): Spite.Class {
+func kind(): Class {
     return $kept_type
 }

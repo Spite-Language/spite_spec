@@ -7,16 +7,16 @@ func FunctionDeclarationHandedOnPerPattern() {
     console.print(mover.steps)
 }
 
-func run_phase_each(phase: Spite.FunctionDeclaration) {
+func run_phase_each(phase: FunctionDeclaration) {
     report(phase)
     mover.phase_each()
 }
 
-func tell_kind(kind: Spite.FunctionDeclaration) {
+func tell_kind(kind: FunctionDeclaration) {
     report(kind)
     mover.kind()
 }
 
-func report(declaration: Spite.FunctionDeclaration) {
+func report(declaration: FunctionDeclaration) {
     console.print(declaration.name, declaration.hole)
 }

@@ -6,7 +6,7 @@ func DefaultUnreadReadByAWalk() {
     holder.attributes.each(show)
 }
 
-func show(attribute: Spite.Attribute<Context>) {
+func show(attribute: Attribute<Context>) {
     var shown = attribute.value.to_string()
     console.print(attribute.name, shown)
 }

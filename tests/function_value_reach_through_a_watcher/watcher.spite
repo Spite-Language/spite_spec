@@ -1,8 +1,8 @@
 generic $value
 
-var subscribers = List<Spite.Function<$value, Nothing>>()
+var subscribers = List<Function<$value, Nothing>>()
 
-func subscribe(function: Spite.Function<$value, Nothing>) {
+func subscribe(function: Function<$value, Nothing>) {
     subscribers.append(function)
 }
 

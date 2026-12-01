@@ -1,5 +1,5 @@
 type Given {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var console = Console()
@@ -40,7 +40,7 @@ func describe(given: Given) {
     console.print("[{joined}]")
 }
 
-func queue_bundle(bundle: Spite.Class) {
+func queue_bundle(bundle: Class) {
     crash walked_given
     var by_class = walked_given == bundle
     var by_kind = BundleKind<bundle>().is_kind(walked_given)

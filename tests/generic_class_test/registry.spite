@@ -1,7 +1,7 @@
 singleton
 
 type AnyStorage {
-    clear: Spite.Function<Nothing>
+    clear: Function<Nothing>
 }
 
 var storages = Dictionary<String, AnyStorage>()

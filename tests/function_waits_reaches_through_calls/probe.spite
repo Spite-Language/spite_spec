@@ -1,5 +1,5 @@
 type Napping {
-    nap: Spite.Function<Integer>
+    nap: Function<Integer>
 }
 
 var program = Program()
@@ -26,7 +26,7 @@ func a_list(): List<Napping> {
 }
 
 func makes_a_value(): Integer {
-    var change: Spite.Function<Integer, Integer> = napper.nap_and_double
+    var change: Function<Integer, Integer> = napper.nap_and_double
     return change(_four)
 }
 
@@ -50,7 +50,7 @@ func asks_a_napping(sleepers: List<Napping>): Integer {
     return first.nap()
 }
 
-func calls_a_value(change: Spite.Function<Integer, Integer>): Integer {
+func calls_a_value(change: Function<Integer, Integer>): Integer {
     return change(_four)
 }
 

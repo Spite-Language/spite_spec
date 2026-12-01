@@ -12,7 +12,7 @@ func AttributeHiddenByAnUncalledCall() {
     console.print(said, shown)
 }
 
-func by_a_function(callback: Spite.Function<Integer>, names: List<String>): Boolean {
+func by_a_function(callback: Function<Integer>, names: List<String>): Boolean {
     var answer = callback()
     return answer > names.count()
 }

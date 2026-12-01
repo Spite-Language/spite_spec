@@ -1,7 +1,7 @@
 singleton
 
 type Counted {
-    total: Spite.Function<Integer>
+    total: Function<Integer>
 }
 
 var _tallies = List<Counted>()

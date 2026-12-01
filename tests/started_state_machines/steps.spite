@@ -103,7 +103,7 @@ func function_value_that_waits() {
     console.print("a function value that waits:", counted)
 }
 
-func apply(change: Spite.Function<Integer>): Integer {
+func apply(change: Function<Integer>): Integer {
     return change()
 }
 

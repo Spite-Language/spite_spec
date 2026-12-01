@@ -7,7 +7,7 @@ func FunctionValueOfAnotherObject() {
     console.print(troll.roars)
 }
 
-func run(function: Spite.Function) {
+func run(function: Function) {
     var taken = function.declaration.arguments.count()
     console.print(function.name, taken)
     function.call_function()

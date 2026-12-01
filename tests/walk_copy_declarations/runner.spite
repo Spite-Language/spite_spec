@@ -7,7 +7,7 @@ func run_all(amount: Integer) {
     run_phases_each(amount)
 }
 
-func run_phase_each(phase: Spite.FunctionDeclaration, amount: Integer) {
+func run_phase_each(phase: FunctionDeclaration, amount: Integer) {
     var reads = phase.reads.count()
     var writes = phase.writes.count()
     var file = phase.source_file.file_name

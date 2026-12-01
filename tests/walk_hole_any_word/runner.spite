@@ -11,7 +11,7 @@ func run_one(amount: Integer) {
     run_render_all(amount)
 }
 
-func run_phase_all(phase: Spite.FunctionDeclaration, amount: Integer) {
+func run_phase_all(phase: FunctionDeclaration, amount: Integer) {
     var taken = phase.argument_count()
     console.print(phase.index, phase.name, "hole", phase.hole, "takes", taken)
     system.phase_all(amount)

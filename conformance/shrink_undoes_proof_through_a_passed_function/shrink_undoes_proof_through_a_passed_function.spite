@@ -16,6 +16,6 @@ func trim() {
     items.clear()
 }
 
-func run(action: Spite.Function<Nothing>) {
+func run(action: Function<Nothing>) {
     action()
 }

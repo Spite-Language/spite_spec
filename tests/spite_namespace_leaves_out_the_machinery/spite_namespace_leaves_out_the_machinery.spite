@@ -1,7 +1,7 @@
 var console = Console()
 
 func SpiteNamespaceLeavesOutTheMachinery() {
-    var described = Spite.Class
+    var described = Class
     crash described.outer_class
     var classes = described.outer_class.nested_classes
     var listed = List<String>()

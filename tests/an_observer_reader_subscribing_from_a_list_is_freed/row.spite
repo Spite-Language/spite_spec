@@ -1,5 +1,5 @@
 var console = Console()
-var acts: List<Spite.Function<ListChange<String>, Nothing>> = []
+var acts: List<Function<ListChange<String>, Nothing>> = []
 var names: List<String>
 
 func Row(given: List<String>) {

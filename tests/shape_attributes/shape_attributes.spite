@@ -1,7 +1,7 @@
 type Row {
     health: Health
     alive: Alive
-    title: Spite.Function<String>
+    title: Function<String>
 }
 
 var console = Console()

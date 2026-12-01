@@ -4,11 +4,11 @@ enum Level {
 }
 
 type Printable {
-    to_string: Spite.Function<String>
+    to_string: Function<String>
 }
 
 type Shown {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var console = Console()

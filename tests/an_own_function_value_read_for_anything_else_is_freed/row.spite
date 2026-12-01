@@ -1,5 +1,5 @@
 var console = Console()
-var act: Spite.Function<Integer, Nothing>? = null
+var act: Function<Integer, Nothing>? = null
 
 func Row() {
     act = changed
@@ -9,7 +9,7 @@ func tell() {
     run(act)
 }
 
-func run(given: Spite.Function<Integer, Nothing>?) {
+func run(given: Function<Integer, Nothing>?) {
     crash given
     given(2)
 }

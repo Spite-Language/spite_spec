@@ -11,17 +11,17 @@ func FunctionValueDeclaration() {
     monster.attributes.each(show_health)
 }
 
-func show_console(attribute: Spite.Attribute<Console>) {
+func show_console(attribute: Attribute<Console>) {
     var asked = attribute.class.is_singleton
     show_declared(attribute.declaration, asked)
 }
 
-func show_health(attribute: Spite.Attribute<Integer>) {
+func show_health(attribute: Attribute<Integer>) {
     var asked = attribute.class.is_singleton
     show_declared(attribute.declaration, asked)
 }
 
-func show_declared(declaration: Spite.AttributeDeclaration, asked: Boolean) {
+func show_declared(declaration: AttributeDeclaration, asked: Boolean) {
     var file = declaration.source_file.file_name
     var declared = declaration.class.is_singleton
     console.print(declaration.name, file, asked, declared)

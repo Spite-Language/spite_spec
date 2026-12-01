@@ -1,16 +1,16 @@
 var console = Console()
-var kept = List<Spite.Class>()
+var kept = List<Class>()
 
 func RunTimeReturnedLiteralHalts() {
     kept.append(Gadget)
     kept.each(describe)
 }
 
-func describe(kind: Spite.Class) {
+func describe(kind: Class) {
     kind.functions.each(show)
 }
 
-func show(function: Spite.FunctionDeclaration) {
+func show(function: FunctionDeclaration) {
     var literal = function.returned_literal
     console.print(function.name, literal)
 }

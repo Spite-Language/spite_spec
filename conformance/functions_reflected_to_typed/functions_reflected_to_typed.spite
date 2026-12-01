@@ -10,6 +10,6 @@ func shouted(text: String): String {
     return text.upper_case()
 }
 
-func apply(change: Spite.Function<String, String>): String {
+func apply(change: Function<String, String>): String {
     return change("hi")
 }

@@ -1,13 +1,13 @@
 var console = Console()
 
 func RunTimeNumberClass() {
-    var kinds = List<Spite.Class>()
+    var kinds = List<Class>()
     kinds.append(Integer)
     kinds.append(Boolean)
     kinds.each(make)
 }
 
-func make(kind: Spite.Class) {
+func make(kind: Class) {
     var made = kind()
     console.print(kind.name, made == 0, made == false)
 }

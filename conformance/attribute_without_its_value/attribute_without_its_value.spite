@@ -5,6 +5,6 @@ func AttributeWithoutItsValue() {
     troll.attributes.each(show)
 }
 
-func show(attribute: Spite.Attribute) {
+func show(attribute: Attribute) {
     console.print(attribute.name)
 }

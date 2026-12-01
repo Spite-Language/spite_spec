@@ -4,7 +4,7 @@ enum Level {
 }
 
 type Tagged {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var console = Console()

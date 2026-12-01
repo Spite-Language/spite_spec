@@ -1,5 +1,5 @@
 type Driver {
-    name_of: Spite.Function<String>
+    name_of: Function<String>
 }
 
 var console = Console()

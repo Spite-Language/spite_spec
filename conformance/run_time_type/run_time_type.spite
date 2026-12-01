@@ -2,7 +2,7 @@ var console = Console()
 
 func RunTimeType() {
     var power = Gadget.attributes["power"]
-    var kept = List<Spite.AttributeDeclaration>()
+    var kept = List<AttributeDeclaration>()
     kept.append(power)
     var first = kept.first()
     crash first
@@ -10,6 +10,6 @@ func RunTimeType() {
     console.print(made)
 }
 
-func fresh(attribute: Spite.AttributeDeclaration): attribute.class {
+func fresh(attribute: AttributeDeclaration): attribute.class {
     return attribute.class()
 }

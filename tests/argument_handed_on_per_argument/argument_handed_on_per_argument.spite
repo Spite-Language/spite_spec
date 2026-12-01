@@ -5,11 +5,11 @@ func ArgumentHandedOnPerArgument() {
     mover.update_each(made_arguments())
 }
 
-func made_argument(argument: Spite.Argument): argument.class {
+func made_argument(argument: Argument): argument.class {
     return filled(argument)
 }
 
-func filled(argument: Spite.Argument): argument.class {
+func filled(argument: Argument): argument.class {
     console.print("filling", argument.name, "as", argument.class)
     return argument.class()
 }

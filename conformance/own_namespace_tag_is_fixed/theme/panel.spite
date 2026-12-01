@@ -1,5 +1,5 @@
 type Component {
-    describe: Spite.Function<String>
+    describe: Function<String>
 }
 
 var title = ""

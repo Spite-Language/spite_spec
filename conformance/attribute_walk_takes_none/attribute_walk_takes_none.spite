@@ -3,6 +3,6 @@ func AttributeWalkTakesNone() {
     monster.attributes.each(flip)
 }
 
-func flip(attribute: Spite.Attribute<Boolean>) {
+func flip(attribute: Attribute<Boolean>) {
     attribute.value = not attribute.value
 }

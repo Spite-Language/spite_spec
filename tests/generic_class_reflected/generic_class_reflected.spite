@@ -28,13 +28,13 @@ func GenericClassReflected() {
     console.print("crate", Game.Crate<Float>.name, Game.Crate<Float>.name_with_outer_classes, crate_held)
     var crate = Game.Crate<Float>()
     var empty = crate.is_empty()
-    var crate_class: Spite.Class = crate.class
+    var crate_class: Class = crate.class
     var same = crate_class == Game.Crate<Float>
     var different = crate_class == Game.Crate<String>
     console.print("test", empty, same, different)
     show(List<Float>)
     show(Game.Crate<Integer>)
-    var kind: Spite.Class = Box<Integer>
+    var kind: Class = Box<Integer>
     show(kind)
     console.print("namespace", Game.name)
     console.print("plain", Console.is_singleton)
@@ -48,14 +48,14 @@ func GenericClassReflected() {
     console.print("walks", named_count, made_count, counted)
 }
 
-func describe(attribute: Spite.AttributeDeclaration) {
+func describe(attribute: AttributeDeclaration) {
     console.print("walked", attribute.name, attribute.class)
 }
 
-func is_made(function: Spite.FunctionDeclaration): Boolean {
+func is_made(function: FunctionDeclaration): Boolean {
     return function.name == "make_it"
 }
 
-func show(kind: Spite.Class) {
+func show(kind: Class) {
     console.print("shown", kind.name)
 }

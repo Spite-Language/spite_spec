@@ -3,7 +3,7 @@ func HoleKnownOnlyWhileRunningRefused() {
     var names = ["label"]
     names.append("told")
     var name = names[1]
-    var call = Spite.Call(Watched.functions["set_{name}"], kept)
+    var call = Call(Watched.functions["set_{name}"], kept)
     call.arguments["value"] = 3
     call.call()
 }

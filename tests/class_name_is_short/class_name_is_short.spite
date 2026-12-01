@@ -2,7 +2,7 @@ var console = Console()
 var alpha = Part.Alpha()
 var beta = Part.Beta()
 var gamma = Part.Inner.Gamma()
-var kept = List<Spite.Class>()
+var kept = List<Class>()
 
 func ClassNameIsShort() {
     console.print(alpha.first, beta.second, gamma.third)
@@ -11,16 +11,16 @@ func ClassNameIsShort() {
     console.print(named, dotted)
     Part.nested_classes.each(visit)
     Part.Inner.nested_classes.each(visit)
-    Spite.Class.instances.each(through)
+    Class.instances.each(through)
     keep_a_class()
     Part.nested_classes.each(hold_the_name)
 }
 
-func through(namespace: Spite.Class) {
+func through(namespace: Class) {
     namespace.nested_classes.each(visit)
 }
 
-func visit(item: Spite.Class) {
+func visit(item: Class) {
     console.print(item.name, item.name_with_outer_classes, item)
 }
 
@@ -30,7 +30,7 @@ func keep_a_class() {
     console.print(item.name, item.name_with_outer_classes)
 }
 
-func hold_the_name(item: Spite.Class) {
+func hold_the_name(item: Class) {
     var holder = "{item.name}!"
     console.print(holder)
 }
