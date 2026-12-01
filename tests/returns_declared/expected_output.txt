@@ -4,9 +4,9 @@ named Named ReturnsDeclared.Zoo.Named false false
   a type of Zoo
 never Nothing Nothing true false
   a union of 0 Spite
-number Integer Integer false true
+number Integer Spite.Integer false true
   a class false
-maybe Integer? Integer? false false
+maybe Integer? Spite.Integer? false false
   a class true
 nothing_written Nothing Nothing true false
   a union of 0 Spite
