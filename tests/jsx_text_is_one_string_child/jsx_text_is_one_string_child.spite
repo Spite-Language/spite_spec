@@ -1,6 +1,6 @@
 var console = Console()
 
-func JsxTextBecomesContent() {
+func JsxTextIsOneStringChild() {
     var made = built()
     var shown = made.describe()
     console.print(shown)
