@@ -3,6 +3,11 @@ singleton
 var count = 0
 var world = World()
 
+func Columns() {
+    var counted = world.parent_count()
+    count = count + counted
+}
+
 func parents(): Integer {
     return world.parent_count()
 }
