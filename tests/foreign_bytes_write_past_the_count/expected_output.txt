@@ -1,0 +1,3 @@
+77
+spite: the program stopped at ...
+spite.frame	foreign_bytes_write_past_the_count/foreign_bytes_write_past_the_count.spite:16	ForeignBytesWritePastTheCount	ForeignBytesWritePastTheCount

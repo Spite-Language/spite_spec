@@ -1,0 +1,1 @@
+conformance/foreign_header_build_setting_without_a_value/foreign_header_build_setting_without_a_value.spite:6: error: 'fixture_limit' is a constant of the header '/fixture.h', which is not a file the compiler can read: name the header by its path from the folder the compiler runs in (in ForeignHeaderBuildSettingWithoutAValue.ForeignHeaderBuildSettingWithoutAValue)
