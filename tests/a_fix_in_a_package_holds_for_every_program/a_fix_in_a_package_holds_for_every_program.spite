@@ -103,21 +103,35 @@ func write_a_program(program_folder: String, class_name: String, extra: String) 
     }
     lines.append("    pipe.pump()")
     lines.append("    pipe.pump_again()")
-    lines.append("    console.print(\"heard\", pipe.heard, pipe.spare_sent())")
+    lines.append("    var sent = pipe.spare_sent()")
+    lines.append("    console.print(\"heard\", pipe.heard, sent)")
     lines.append("}")
     write_lines(program_folder, "{program_folder}.spite", lines)
 }
 
 func write_lines(inner_folder: String, file_name: String, lines: List<String>) {
-    var made_path: Path? = "{folder}/{inner_folder}"
-    crash made_path
-    var made = Directory(made_path)
-    if not made.exists() {
-        crash made.create_all()
+    var parts = inner_folder.split("/")
+    var reached = folder
+    make(reached)
+    var index = 0
+    while index < parts.count() {
+        var part = parts[index]
+        reached = "{reached}/{part}"
+        make(reached)
+        index = index + 1
     }
     var file_path: Path? = "{folder}/{inner_folder}/{file_name}"
     crash file_path
     var file = File(file_path)
     var joined = lines.join("\n")
     crash file.write_string("{joined}\n")
+}
+
+func make(path: String) {
+    var made_path: Path? = path
+    crash made_path
+    var made = Directory(made_path)
+    if not made.exists() {
+        crash made.create()
+    }
 }
