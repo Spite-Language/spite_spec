@@ -13,8 +13,8 @@ func AFixInAPackageHoldsForEveryProgram() {
     crash written
     var first_b = checked_in("program_b")
     console.print("program_b checks", first_b)
-    var a = checked_in("program_a")
-    console.print("program_a checks", a)
+    var then_a = checked_in("program_a")
+    console.print("program_a checks", then_a)
     var after_a = package.read_as_string()
     crash after_a
     console.print("the package is as written", after_a == written)
