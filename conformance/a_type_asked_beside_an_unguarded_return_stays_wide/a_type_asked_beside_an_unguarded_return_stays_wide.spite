@@ -17,7 +17,7 @@ func ATypeAskedBesideAnUnguardedReturnStaysWide() {
     console.print("zoom", zoomed.zoom)
 }
 
-func closest(piece: Piece, wanted: Spite.Type): Piece? {
+func closest(piece: Piece, wanted: Type): Piece? {
     var above = piece.parent
     while above {
         if above.class.satisfies_type(wanted) {
