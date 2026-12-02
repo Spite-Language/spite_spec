@@ -1,0 +1,8 @@
+var node = Spite.Node()
+var console = Console()
+
+func aim() {
+    var camera = node.closest(Camera)
+    crash camera
+    console.print("zoom", camera.zoom)
+}

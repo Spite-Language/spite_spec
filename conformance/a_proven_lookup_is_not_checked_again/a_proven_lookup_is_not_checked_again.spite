@@ -1,0 +1,11 @@
+var node = Spite.Node()
+
+func AProvenLookupIsNotCheckedAgain() {
+    <Camera>
+        <Gun />
+    </Camera>
+    var guns = node.find(Gun)
+    var first = guns[0]
+    crash first
+    first.aim()
+}

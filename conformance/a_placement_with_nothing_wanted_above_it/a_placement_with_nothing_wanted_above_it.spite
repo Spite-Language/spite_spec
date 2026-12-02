@@ -1,0 +1,12 @@
+var node = Spite.Node()
+
+func APlacementWithNothingWantedAboveIt() {
+    <Camera>
+        <Gun />
+    </Camera>
+    <Gun />
+    var guns = node.find(Gun)
+    var first = guns[0]
+    crash first
+    first.aim()
+}

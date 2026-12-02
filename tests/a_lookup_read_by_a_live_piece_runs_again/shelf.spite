@@ -1,0 +1,15 @@
+var node = Spite.Node()
+var console = Console()
+
+func Shelf() {
+    <Lamp />
+    var lamps = node.find(Lamp)
+    var shown = lamps.count()
+    <Label count={shown} />
+}
+
+func report() {
+    var label = node.find_first(Label)
+    crash label
+    console.print("lamps shown", label.count)
+}
