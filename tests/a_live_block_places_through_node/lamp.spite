@@ -1,1 +1,1 @@
-var node = Spite.Node()
+var node = Node()

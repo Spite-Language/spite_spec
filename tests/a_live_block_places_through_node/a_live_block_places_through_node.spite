@@ -1,4 +1,4 @@
-var node = Spite.Node()
+var node = Node()
 var shown = false
 var console = Console()
 

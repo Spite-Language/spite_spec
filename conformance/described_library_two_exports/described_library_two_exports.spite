@@ -1,5 +1,5 @@
 type User32 {
-    clip_cursor: Spite.Function<Long, Boolean>
+    clip_cursor: Function<Long, Boolean>
 }
 
 var user32 = DynamicLibrary<User32>("user32.dll")

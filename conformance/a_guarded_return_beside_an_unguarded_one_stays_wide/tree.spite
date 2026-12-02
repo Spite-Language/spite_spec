@@ -1,6 +1,6 @@
 func nearest(
     piece: AGuardedReturnBesideAnUnguardedOneStaysWide.Piece,
-    wanted: Spite.Class,
+    wanted: Class,
 ): AGuardedReturnBesideAnUnguardedOneStaysWide.Piece? {
     var above = piece.parent
     if above and above.class == wanted {

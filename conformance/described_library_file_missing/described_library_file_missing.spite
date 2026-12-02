@@ -1,5 +1,5 @@
 type Missing {
-    add_numbers: Spite.Function<Integer, Integer, Integer>
+    add_numbers: Function<Integer, Integer, Integer>
 }
 
 var missing = DynamicLibrary<Missing>("missing_fixture.dll")

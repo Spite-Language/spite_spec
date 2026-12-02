@@ -1,5 +1,5 @@
 type Fixture {
-    added_numbers: Spite.Function<Integer, Integer, Integer>
+    added_numbers: Function<Integer, Integer, Integer>
 }
 
 var fixture = DynamicLibrary<Fixture>("fixture.dll")

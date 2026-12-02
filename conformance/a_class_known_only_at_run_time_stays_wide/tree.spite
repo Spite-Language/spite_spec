@@ -1,6 +1,6 @@
 func closest(
     piece: AClassKnownOnlyAtRunTimeStaysWide.Piece,
-    wanted: Spite.Class,
+    wanted: Class,
 ): AClassKnownOnlyAtRunTimeStaysWide.Piece? {
     var above = piece.parent
     while above {
