@@ -1,0 +1,2 @@
+var node = Spite.Node()
+var zoom = 2

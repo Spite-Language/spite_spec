@@ -1,0 +1,11 @@
+var node = Spite.Node()
+var console = Console()
+
+func aim() {
+    var camera = node.closest(Camera)
+    if not camera {
+        console.print("no camera above")
+        return
+    }
+    console.print("camera zoom", camera.zoom)
+}
