@@ -1,0 +1,17 @@
+var node = Node()
+var copies = 1
+var _passed: Function<List<Node.Placed>>? = null
+
+func Repeat() {
+    var index = 0
+    while index < copies {
+        <Frame>
+            {_passed}
+        </Frame>
+        index = index + 1
+    }
+}
+
+func set_children(passed: Function<List<Node.Placed>>) {
+    _passed = passed
+}

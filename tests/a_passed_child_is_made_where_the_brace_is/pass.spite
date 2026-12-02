@@ -1,0 +1,8 @@
+var node = Node()
+var console = Console()
+
+func report() {
+    var camera = node.closest(Camera)
+    var above = node.parent
+    console.print("zoom", camera.zoom, "parent is the camera", above === camera)
+}

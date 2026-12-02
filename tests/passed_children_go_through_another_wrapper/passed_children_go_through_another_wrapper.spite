@@ -1,0 +1,10 @@
+var node = Node()
+
+func PassedChildrenGoThroughAnotherWrapper() {
+    <Window>
+        <Pass />
+    </Window>
+    var pass = node.find_first(Pass)
+    crash pass
+    pass.report()
+}

@@ -1,0 +1,7 @@
+var node = Node()
+var console = Console()
+
+func report() {
+    var body = node.closest(Body)
+    console.print("mass", body.mass)
+}

@@ -1,0 +1,13 @@
+var node = Node()
+
+func APassedChildPlacedWithNothingWantedAboveIt() {
+    <Orbit>
+        <Gun />
+    </Orbit>
+    <Shelf>
+        <Gun />
+    </Shelf>
+    var gun = node.find_first(Gun)
+    crash gun
+    gun.aim()
+}

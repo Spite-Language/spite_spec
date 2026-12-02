@@ -1,0 +1,13 @@
+var node = Node()
+var _passed: Function<List<Node.Placed>>? = null
+
+func Orbit() {
+    <Camera>
+        <Area />
+        {_passed}
+    </Camera>
+}
+
+func set_children(passed: Function<List<Node.Placed>>) {
+    _passed = passed
+}

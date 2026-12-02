@@ -1,0 +1,8 @@
+var node = Node()
+var console = Console()
+
+func aim() {
+    var camera = node.closest(Camera)
+    fallback camera
+    console.print("zoom", camera.zoom)
+}

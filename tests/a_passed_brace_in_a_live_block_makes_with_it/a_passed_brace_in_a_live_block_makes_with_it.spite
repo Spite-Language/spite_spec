@@ -1,0 +1,29 @@
+var node = Node()
+var console = Console()
+
+func APassedBraceInALiveBlockMakesWithIt() {
+    <Toggle>
+        <Pass />
+    </Toggle>
+    <Repeat>
+        <Pass />
+    </Repeat>
+    var toggle = node.find_first(Toggle)
+    crash toggle
+    var repeat = node.find_first(Repeat)
+    crash repeat
+    report("start")
+    toggle.shown = true
+    report("shown")
+    repeat.copies = 3
+    report("three copies")
+    toggle.shown = false
+    repeat.copies = 0
+    report("none")
+}
+
+func report(moment: String) {
+    var passes = node.find(Pass)
+    var count = passes.count()
+    console.print(moment, count)
+}
