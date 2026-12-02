@@ -2,6 +2,6 @@ var console = Console()
 
 func StringIndexUnproven() {
     var text = "spite"
-    var shown = text[0].to_string()
+    var shown = text[0].unicode
     console.print(shown)
 }
