@@ -2,7 +2,6 @@ var console = Console()
 var _bytes_one_to_four: UnsignedInteger = 16909060
 var c_runtime = DynamicLibrary(
     "ucrtbase.dll",
-    "",
     {
         "allocate": DynamicLibrary.FunctionDeclaration("malloc", [DynamicLibrary.Argument("size", Long)], Long)
         "release": DynamicLibrary.FunctionDeclaration("free", [DynamicLibrary.Argument("block", Long)], Nothing)

@@ -1,9 +1,9 @@
 enum Role {
     'admin' = 99
-    'user'
+    'user' = 100
     'guest' = 7
     'nobody' = -1
-    'owner'
+    'owner' = 0
 }
 
 var console = Console()

@@ -1,7 +1,0 @@
-var console = Console()
-var library = DynamicLibrary("fixture.dll", "fixture.h", {})
-
-func ForeignConstantNotANumber() {
-    var name = library.fixture_name
-    console.print(name)
-}

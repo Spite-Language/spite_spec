@@ -1,7 +1,6 @@
 var console = Console()
 var plain = DynamicLibrary(
     "tests/foreign_callback_kept_by_its_owner_is_freed/fixture.dll",
-    "",
     {"tick": DynamicLibrary.FunctionDeclaration("tick", [DynamicLibrary.Argument("count", Integer)], Nothing)},
 )
 var _first = 1

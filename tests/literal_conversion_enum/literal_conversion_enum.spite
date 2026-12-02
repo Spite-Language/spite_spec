@@ -1,5 +1,5 @@
 enum Part {
-    'head'
+    'head' = 0
     'tail' = 7
 }
 

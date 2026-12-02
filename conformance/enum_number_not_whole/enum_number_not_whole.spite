@@ -1,6 +1,6 @@
 enum Size {
     'small' = 1.5
-    'large'
+    'large' = 2
 }
 
 func EnumNumberNotWhole() {

@@ -1,7 +1,0 @@
-var console = Console()
-var build = Build()
-var fixture = DynamicLibrary("kernel32.dll", "{build.fixture_headers}/fixture.h", {})
-
-func ForeignHeaderFromABuildSetting() {
-    console.print("read through the build setting:", fixture.fixture_limit)
-}

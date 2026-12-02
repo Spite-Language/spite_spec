@@ -1,0 +1,11 @@
+type User32 {
+    clip_cursor: Spite.Function<Long, Boolean>
+}
+
+var user32 = DynamicLibrary<User32>("user32.dll")
+var console = Console()
+
+func DescribedLibraryTwoExports() {
+    var clipped = user32.clip_cursor(0)
+    console.print(clipped)
+}

@@ -1,7 +1,7 @@
 enum Role {
-    'guest'
+    'guest' = 0
     'admin' = 99
-    'owner'
+    'owner' = 100
 }
 
 enum Phase {

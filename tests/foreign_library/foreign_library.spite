@@ -6,7 +6,6 @@ type PointPair {
 var console = Console()
 var plain = DynamicLibrary(
     "tests/foreign_library/fixture.dll",
-    "",
     {
         "sum_of_numbers": DynamicLibrary.FunctionDeclaration("add_numbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
         "half_of": DynamicLibrary.FunctionDeclaration("half_of", [DynamicLibrary.Argument("value", Integer)], Double)
@@ -21,19 +20,16 @@ var plain = DynamicLibrary(
 )
 var camel = DynamicLibrary(
     "tests/foreign_library/fixture.dll",
-    "",
     {
         "product_of_numbers": DynamicLibrary.FunctionDeclaration("multiplyNumbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
     },
 )
 var headerless = DynamicLibrary(
     "tests/foreign_library/fixture.dll",
-    "",
     {"answer_position": DynamicLibrary.FunctionDeclaration("GetAnswerPos", [], Integer)},
 )
 var windows = DynamicLibrary(
     "tests/foreign_library/fixture.dll",
-    "fixture.h",
     {
         "move_point": DynamicLibrary.FunctionDeclaration("MovePoint", [DynamicLibrary.Argument("point", PointPair)], Nothing)
         "declared_wide_sum": DynamicLibrary.FunctionDeclaration("WideSum", [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", UnsignedLong)], Long)
@@ -53,7 +49,7 @@ func ForeignLibrary() {
     var greeting_as_text = greeting()
     console.print(half_of_as_double, big_number_as_long, greeting_as_text)
     var text_length = length_of("spite")
-    console.print(text_length, windows.fixture_answer, windows.fixture_limit)
+    console.print(text_length)
     var spot: PointPair = Spot()
     var sum_point = point_sum(spot)
     console.print(sum_point)

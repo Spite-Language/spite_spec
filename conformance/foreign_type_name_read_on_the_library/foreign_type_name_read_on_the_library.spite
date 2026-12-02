@@ -1,7 +1,0 @@
-var console = Console()
-var windows = DynamicLibrary("fixture.dll", "fixture.h", {})
-
-func ForeignTypeNameReadOnTheLibrary() {
-    var point_type = windows.PointPair
-    console.print("the type read:", point_type)
-}

@@ -7,7 +7,6 @@ var console = Console()
 var program = Program()
 var kernel = DynamicLibrary(
     "kernel32.dll",
-    "",
     {"current_process_identifier": DynamicLibrary.FunctionDeclaration("GetCurrentProcessId", [], Integer)},
 )
 var compiler = "..\\spite_compiler\\.spite\\spite.exe"

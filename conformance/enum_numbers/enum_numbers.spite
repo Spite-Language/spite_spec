@@ -1,12 +1,12 @@
 enum Role {
     'admin' = 7
-    'user'
+    'user' = 8
     'guest' = 8
 }
 
 enum Size {
     'small' = 2147483647
-    'large'
+    'large' = 2147483648
 }
 
 var console = Console()
