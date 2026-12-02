@@ -1,7 +1,6 @@
 var console = Console()
 var plain = DynamicLibrary(
     "tests/foreign_callback_owner_drops_before_its_attributes/fixture.dll",
-    "",
     {
         "keep_click": DynamicLibrary.FunctionDeclaration("keep_click", [DynamicLibrary.Argument("clicking", Long)], Nothing)
         "click": DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("count", Integer)], Nothing)

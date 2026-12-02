@@ -1,6 +1,6 @@
 var console = Console()
 var chosen = "fixture.dll"
-var library = DynamicLibrary(chosen, "", {})
+var library = DynamicLibrary(chosen, {})
 
 func ForeignLiteralArguments() {
     console.print(library.file_name, chosen)

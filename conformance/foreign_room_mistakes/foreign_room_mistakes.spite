@@ -9,7 +9,6 @@ type PathRoom {
 var console = Console()
 var kernel = DynamicLibrary(
     "kernel32.dll",
-    "",
     {
         "current_directory": DynamicLibrary.FunctionDeclaration("GetCurrentDirectoryW", [DynamicLibrary.RoomSize("size", Integer), DynamicLibrary.Room("room", PathRoom, 'grown_by_hand')], Integer)
         "system_directory": DynamicLibrary.FunctionDeclaration("GetSystemDirectoryW", [DynamicLibrary.Room("room", Integer, 'doubled_until_it_fits'), DynamicLibrary.RoomSize("size", Integer)], Integer)
@@ -20,7 +19,6 @@ var kernel = DynamicLibrary(
 )
 var c_runtime = DynamicLibrary(
     "ucrtbase.dll",
-    "",
     {
         "transformed": DynamicLibrary.FunctionDeclaration("strxfrm", [DynamicLibrary.Room("room", PathRoom, 'answer_is_what_arrived'), DynamicLibrary.Argument("text", String), DynamicLibrary.RoomSize("size", Long)], Long)
         "copied": DynamicLibrary.FunctionDeclaration("strxfrm", [DynamicLibrary.Room("room", PathRoom, 'answer_is_what_arrived'), DynamicLibrary.Argument("text", String), DynamicLibrary.RoomSize("size", Integer)], Long)

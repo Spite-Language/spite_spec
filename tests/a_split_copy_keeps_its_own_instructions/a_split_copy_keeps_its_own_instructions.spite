@@ -1,7 +1,6 @@
 var console = Console()
 var library = DynamicLibrary(
     "ucrtbase.dll",
-    "",
     {
         "long_magnitude": DynamicLibrary.FunctionDeclaration("labs", [DynamicLibrary.Argument("value", Integer)], Integer)
         "magnitude": DynamicLibrary.FunctionDeclaration("abs", [DynamicLibrary.Argument("value", Integer)], Integer)

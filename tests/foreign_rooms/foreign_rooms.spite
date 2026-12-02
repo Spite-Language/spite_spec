@@ -13,7 +13,6 @@ type Counter {
 var console = Console()
 var kernel = DynamicLibrary(
     "kernel32.dll",
-    "",
     {
         "current_directory": DynamicLibrary.FunctionDeclaration("GetCurrentDirectoryW", [DynamicLibrary.RoomSize("size", Integer), DynamicLibrary.Room("room", PathRoom, 'answer_is_the_size_needed')], Integer)
         "module_file_name": DynamicLibrary.FunctionDeclaration("GetModuleFileNameW", [DynamicLibrary.Argument("module", Long), DynamicLibrary.Room("room", PathRoom, 'doubled_until_it_fits'), DynamicLibrary.RoomSize("size", Integer)], Integer)
@@ -23,7 +22,6 @@ var kernel = DynamicLibrary(
 )
 var c_runtime = DynamicLibrary(
     "ucrtbase.dll",
-    "",
     {
         "transformed": DynamicLibrary.FunctionDeclaration("strxfrm", [DynamicLibrary.Room("room", NameRoom, 'answer_is_what_arrived'), DynamicLibrary.Argument("text", String), DynamicLibrary.RoomSize("size", Integer)], Integer)
     },

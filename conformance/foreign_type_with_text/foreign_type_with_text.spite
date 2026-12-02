@@ -6,7 +6,6 @@ type Labelled {
 var console = Console()
 var library = DynamicLibrary(
     "fixture.dll",
-    "",
     {"store": DynamicLibrary.FunctionDeclaration("store", [DynamicLibrary.Argument("labelled", Labelled)], Integer)},
 )
 

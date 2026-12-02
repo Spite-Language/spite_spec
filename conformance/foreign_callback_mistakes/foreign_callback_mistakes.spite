@@ -1,7 +1,6 @@
 var console = Console()
 var library = DynamicLibrary(
     "fixture.dll",
-    "",
     {
         "keep": DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long)], Nothing)
         "keep_with_context": DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long), DynamicLibrary.Argument("context", Long)], Nothing)

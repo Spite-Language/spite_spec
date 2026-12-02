@@ -1,7 +1,6 @@
 var console = Console()
 var plain = DynamicLibrary(
     "tests/foreign_callbacks/fixture.dll",
-    "",
     {
         "sum_mapped": DynamicLibrary.FunctionDeclaration("sum_mapped", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("mapping", Spite.Function<Integer, Integer>)], Integer)
         "visit_each": DynamicLibrary.FunctionDeclaration("visit_each", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("visitor", Long), DynamicLibrary.Argument("context", Long)], Integer)
@@ -10,7 +9,6 @@ var plain = DynamicLibrary(
 )
 var declared = DynamicLibrary(
     "tests/foreign_callbacks/fixture.dll",
-    "fixture.h",
     {
         "declared_sum_mapped": DynamicLibrary.FunctionDeclaration("sum_mapped", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("mapping", Spite.Function<Integer, Integer>)], Integer)
         "keep_procedure": DynamicLibrary.FunctionDeclaration("keep_procedure", [DynamicLibrary.Argument("procedure", Long)], Nothing)

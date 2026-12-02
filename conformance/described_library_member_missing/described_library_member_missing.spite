@@ -1,0 +1,11 @@
+type Fixture {
+    add_numbers: Spite.Function<Integer, Integer, Integer>
+}
+
+var fixture = DynamicLibrary<Fixture>("fixture.dll")
+var console = Console()
+
+func DescribedLibraryMemberMissing() {
+    var half = fixture.half_of(7)
+    console.print(half)
+}

@@ -1,6 +1,5 @@
 var kernel = DynamicLibrary(
     "kernel32.dll",
-    "",
     {
         "create_job_object": DynamicLibrary.FunctionDeclaration("CreateJobObjectA", [DynamicLibrary.Argument("security", Long), DynamicLibrary.Argument("name", Long)], Long)
         "set_information_job_object": DynamicLibrary.FunctionDeclaration("SetInformationJobObject", [DynamicLibrary.Argument("job", Long), DynamicLibrary.Argument("kind", Integer), DynamicLibrary.Argument("information", Buffer), DynamicLibrary.Argument("size", Integer)], Nothing)

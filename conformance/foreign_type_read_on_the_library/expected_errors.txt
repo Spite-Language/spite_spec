@@ -1,0 +1,1 @@
+conformance/foreign_type_read_on_the_library/foreign_type_read_on_the_library.spite:5: error: 'Point' names a C type, and a C struct or type is not read on its library: declare it as a Spite 'type' with the struct's fields, in its order and at its widths, and pass that to the function that takes it (in ForeignTypeReadOnTheLibrary.ForeignTypeReadOnTheLibrary)
