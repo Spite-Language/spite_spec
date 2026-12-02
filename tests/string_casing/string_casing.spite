@@ -25,6 +25,8 @@ func StringCasing() {
         "café_au_lait"
         "ABC"
         "a_b_c"
+        "XYPlot"
+        "x_y_plot"
     ]
     var index = 0
     while index < samples.count() {

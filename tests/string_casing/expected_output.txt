@@ -21,3 +21,5 @@
 [café_au_lait] [café_au_lait] [caféAuLait] [CaféAuLait]
 [ABC] [abc] [abc] [Abc]
 [a_b_c] [a_b_c] [aBC] [ABC]
+[XYPlot] [xy_plot] [xyPlot] [XyPlot]
+[x_y_plot] [x_y_plot] [xYPlot] [XYPlot]
