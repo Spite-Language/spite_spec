@@ -1,7 +1,7 @@
 var console = Console()
 var shelf = Shelf()
 var name = "nobody"
-var act: Spite.Function<Nothing>? = leave
+var act: Function<Nothing>? = leave
 
 func leave() {
     shelf.held.clear()

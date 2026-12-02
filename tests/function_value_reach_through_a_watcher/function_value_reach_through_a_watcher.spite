@@ -8,7 +8,7 @@ func FunctionValueReachThroughAWatcher() {
     var texts = Watcher<String>()
     texts.subscribe(clearer.clear)
     texts.notify("cleared")
-    var forget: Spite.Function<Integer, Nothing> = clearer.clear_after
+    var forget: Function<Integer, Nothing> = clearer.clear_after
     forget(1)
     card.width_watcher.subscribe(log.saw)
     card.outfit = Thing()

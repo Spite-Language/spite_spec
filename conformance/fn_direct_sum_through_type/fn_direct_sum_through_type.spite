@@ -1,5 +1,5 @@
 type Addable {
-    sum: Spite.Function<Money, Money>
+    sum: Function<Money, Money>
 }
 
 var console = Console()

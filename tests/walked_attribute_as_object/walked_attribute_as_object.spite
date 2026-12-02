@@ -1,5 +1,5 @@
 var console = Console()
-var kept = List<Spite.AttributeDeclaration>()
+var kept = List<AttributeDeclaration>()
 
 func WalkedAttributeAsObject() {
     var gauge = Gauge()
@@ -11,7 +11,7 @@ func WalkedAttributeAsObject() {
     console.print("kept", counted)
 }
 
-func declared(attribute: Spite.AttributeDeclaration) {
+func declared(attribute: AttributeDeclaration) {
     console.print("declared {attribute}")
     take(attribute)
     var same = "level" == attribute
@@ -24,7 +24,7 @@ func declared(attribute: Spite.AttributeDeclaration) {
     kept.append(attribute)
 }
 
-func bound(attribute: Spite.Attribute<Integer>) {
+func bound(attribute: Attribute<Integer>) {
     console.print("bound {attribute}")
     take(attribute)
     var same = "level" == attribute

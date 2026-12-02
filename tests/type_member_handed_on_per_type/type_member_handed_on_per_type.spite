@@ -15,16 +15,16 @@ func TypeMemberHandedOnPerType() {
     tell_cost(offer)
 }
 
-func show_member(member: Spite.AttributeDeclaration, counted: Counted) {
+func show_member(member: AttributeDeclaration, counted: Counted) {
     console.print("counted", counted.attributes[member].value)
     describe(member)
 }
 
-func tell_member(member: Spite.AttributeDeclaration, worded: Worded) {
+func tell_member(member: AttributeDeclaration, worded: Worded) {
     console.print("worded", worded.attributes[member].value)
     describe(member)
 }
 
-func describe(attribute: Spite.AttributeDeclaration) {
+func describe(attribute: AttributeDeclaration) {
     console.print(attribute.name, attribute.class)
 }

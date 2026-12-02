@@ -1,5 +1,5 @@
 type Weapon {
-    strike: Spite.Function<Integer>
+    strike: Function<Integer>
 }
 
 var console = Console()

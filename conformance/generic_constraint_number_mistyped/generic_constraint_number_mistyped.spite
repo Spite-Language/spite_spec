@@ -1,5 +1,5 @@
 type Halving {
-    divide: Spite.Function<Integer, Integer>
+    divide: Function<Integer, Integer>
 }
 
 var console = Console()

@@ -1,7 +1,7 @@
 type Renderable {
     label: String
-    render: Spite.Function<String>
-    resize: Spite.Function<Integer, Nothing>
+    render: Function<String>
+    resize: Function<Integer, Nothing>
 }
 
 var console = Console()

@@ -4,7 +4,7 @@ func WalkedAttributeDeclarationStringFunction() {
     Price.attributes.each(show)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     var shouted = attribute.upper_case()
     console.print(shouted)
 }

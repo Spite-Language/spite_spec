@@ -1,1 +1,1 @@
-var turn: Spite.Function<Integer, Integer>? = null
+var turn: Function<Integer, Integer>? = null

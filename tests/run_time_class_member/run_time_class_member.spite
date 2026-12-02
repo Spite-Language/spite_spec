@@ -1,9 +1,9 @@
 type Thing {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var console = Console()
-var kind: Spite.Class = Gadget
+var kind: Class = Gadget
 
 func RunTimeClassMember() {
     var fresh = kind()
@@ -28,7 +28,7 @@ func RunTimeClassMember() {
     gadget.power = 9
     kept.append(gadget)
     kept.each(remake)
-    var functions = List<Spite.Function>()
+    var functions = List<Function>()
     functions.append(gadget.boost)
     functions.each(describe_taken)
 }
@@ -43,11 +43,11 @@ func remake(thing: Thing) {
     }
 }
 
-func describe_taken(function: Spite.Function) {
+func describe_taken(function: Function) {
     function.declaration.arguments.each(remade)
 }
 
-func remade(taken: Spite.Argument) {
+func remade(taken: Argument) {
     var made = taken.class()
     if made.class == Integer {
         console.print(taken.name, "makes the Integer", made)

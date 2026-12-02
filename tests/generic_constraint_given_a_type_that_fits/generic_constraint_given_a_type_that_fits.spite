@@ -1,10 +1,10 @@
 type Priced {
-    price: Spite.Function<Integer>
+    price: Function<Integer>
 }
 
 type Stocked {
     name: String
-    price: Spite.Function<Integer>
+    price: Function<Integer>
 }
 
 var console = Console()

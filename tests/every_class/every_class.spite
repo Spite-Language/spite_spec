@@ -1,7 +1,7 @@
 var console = Console()
 
 func EveryClass() {
-    var classes = Spite.Class.instances
+    var classes = Class.instances
     var index = 0
     while index < classes.count() {
         var described = classes[index]
@@ -13,10 +13,10 @@ func EveryClass() {
         console.print(described.name, "{text}|", joined_map_name)
         index = index + 1
     }
-    Spite.Class.instances.each(run_speakers)
+    Class.instances.each(run_speakers)
 }
 
-func run_speakers(described: Spite.Class) {
+func run_speakers(described: Class) {
     if described.has_function("speak") {
         var speaker = described()
         speaker.speak()

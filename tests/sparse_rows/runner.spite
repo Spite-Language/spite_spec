@@ -16,7 +16,7 @@ func run(mover: Mover) {
     }
 }
 
-func fill_attribute(attribute: Spite.AttributeDeclaration, row: $row_type, entity: Integer) {
+func fill_attribute(attribute: AttributeDeclaration, row: $row_type, entity: Integer) {
     if attribute.class == Entity {
         row.attributes[attribute].value = Entity(entity)
     } else if attribute.class.fits_vector() and attribute.class != Entity {

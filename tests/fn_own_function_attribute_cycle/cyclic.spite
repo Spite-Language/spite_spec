@@ -1,5 +1,5 @@
 var console = Console()
-var handler: Spite.Function<Nothing>? = ring
+var handler: Function<Nothing>? = ring
 
 func fire() {
     crash handler

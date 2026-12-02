@@ -3,7 +3,7 @@ type Worker {
     label(): String
     ping()
     picked(List<Integer>, String?): Integer?
-    held: Spite.Function<Integer>
+    held: Function<Integer>
 }
 
 func TypeMemberCallForm(): Integer {

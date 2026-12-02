@@ -7,15 +7,15 @@ func WalkedAttributeHandedOnPerClass() {
     describe(Offer.attributes["cost"], "named")
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     describe(attribute, "walked")
 }
 
-func describe(attribute: Spite.AttributeDeclaration, how: String) {
+func describe(attribute: AttributeDeclaration, how: String) {
     console.print(how, attribute.name, attribute.class)
     label(attribute)
 }
 
-func label(attribute: Spite.AttributeDeclaration) {
+func label(attribute: AttributeDeclaration) {
     console.print("handed on again", attribute.name, attribute.class)
 }

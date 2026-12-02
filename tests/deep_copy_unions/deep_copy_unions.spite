@@ -9,7 +9,7 @@ union Cargo {
 }
 
 type Describable {
-    describe: Spite.Function<String>
+    describe: Function<String>
 }
 
 type Labeled {

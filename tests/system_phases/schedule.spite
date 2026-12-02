@@ -5,7 +5,7 @@ enum Phase {
 
 type Runnable {
     placed_in: Phase
-    run: Spite.Function<Nothing>
+    run: Function<Nothing>
 }
 
 var runners = List<Runnable>()
@@ -15,7 +15,7 @@ func Schedule() {
     System.nested_classes.each(add_system)
 }
 
-func add_system(system: Spite.Class) {
+func add_system(system: Class) {
     var runner = Runner<system>()
     runners.append(runner)
     console.print("placed", system.name, "in", runner.placed_in)

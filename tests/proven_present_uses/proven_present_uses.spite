@@ -5,13 +5,13 @@ func ProvenPresentUses() {
     if ready {
         console.print("ready")
     }
-    var maker: Spite.Class? = Monster
+    var maker: Class? = Monster
     var made = maker()
     if made.class == Monster {
         console.print(made.name)
     }
     var crier = Crier()
-    var greet: Spite.Function<String, String>? = crier.shout
+    var greet: Function<String, String>? = crier.shout
     var said = greet("hello")
     console.print(said)
 }

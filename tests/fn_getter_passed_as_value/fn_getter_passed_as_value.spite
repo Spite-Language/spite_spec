@@ -6,6 +6,6 @@ func FnGetterPassedAsValue() {
     console.print(shown)
 }
 
-func run_callback(callback: Spite.Function<Integer>): Integer {
+func run_callback(callback: Function<Integer>): Integer {
     return callback()
 }

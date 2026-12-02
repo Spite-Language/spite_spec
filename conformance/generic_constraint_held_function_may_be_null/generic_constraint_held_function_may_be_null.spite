@@ -1,5 +1,5 @@
 type Job {
-    finish: Spite.Function<Nothing>
+    finish: Function<Nothing>
 }
 
 var console = Console()

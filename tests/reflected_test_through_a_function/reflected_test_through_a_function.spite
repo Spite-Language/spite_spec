@@ -9,14 +9,14 @@ type Named {
 var console = Console()
 
 func ReflectedTestThroughAFunction() {
-    Spite.Class.instances.each(read_if_sized)
-    Spite.Class.instances.each(read_unless_unsized)
-    Spite.Class.instances.each(read_if_both)
-    Spite.Class.instances.each(read_behind_a_fallback)
-    Spite.Class.instances.each(read_through_two_functions)
+    Class.instances.each(read_if_sized)
+    Class.instances.each(read_unless_unsized)
+    Class.instances.each(read_if_both)
+    Class.instances.each(read_behind_a_fallback)
+    Class.instances.each(read_through_two_functions)
 }
 
-func read_if_sized(part: Spite.Class) {
+func read_if_sized(part: Class) {
     if is_sized(part) {
         var reader = Reader<part>()
         var answer = reader.read()
@@ -24,7 +24,7 @@ func read_if_sized(part: Spite.Class) {
     }
 }
 
-func read_unless_unsized(part: Spite.Class) {
+func read_unless_unsized(part: Class) {
     if not is_unsized(part) {
         var reader = Reader<part>()
         var answer = reader.read()
@@ -32,7 +32,7 @@ func read_unless_unsized(part: Spite.Class) {
     }
 }
 
-func read_if_both(part: Spite.Class) {
+func read_if_both(part: Class) {
     if is_sized(part) and is_named(part) {
         var labeller = Labeller<part>()
         var answer = labeller.read()
@@ -40,14 +40,14 @@ func read_if_both(part: Spite.Class) {
     }
 }
 
-func read_behind_a_fallback(part: Spite.Class) {
+func read_behind_a_fallback(part: Class) {
     fallback is_sized(part)
     var reader = Reader<part>()
     var answer = reader.read()
     console.print("fallback:", part.name, answer)
 }
 
-func read_through_two_functions(part: Spite.Class) {
+func read_through_two_functions(part: Class) {
     if is_wanted(part) {
         var reader = Reader<part>()
         var answer = reader.read()
@@ -55,18 +55,18 @@ func read_through_two_functions(part: Spite.Class) {
     }
 }
 
-func is_sized(part: Spite.Class): Boolean {
+func is_sized(part: Class): Boolean {
     return part.satisfies_type(Sized)
 }
 
-func is_unsized(described: Spite.Class): Boolean {
+func is_unsized(described: Class): Boolean {
     return not described.satisfies_type(Sized)
 }
 
-func is_named(part: Spite.Class): Boolean {
+func is_named(part: Class): Boolean {
     return part.satisfies_type(Named)
 }
 
-func is_wanted(asked: Spite.Class): Boolean {
+func is_wanted(asked: Class): Boolean {
     return is_sized(asked) and not asked.name.starts_with("Ta")
 }

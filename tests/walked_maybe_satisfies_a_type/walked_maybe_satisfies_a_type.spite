@@ -13,7 +13,7 @@ func WalkedMaybeSatisfiesAType() {
     console.print(holder.cat.name, holder.count, holder.maybe_count)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     var named = attribute.class.satisfies_type(Named)
     var number = attribute.class.satisfies_type(Number)
     console.print(attribute.name, named, number)

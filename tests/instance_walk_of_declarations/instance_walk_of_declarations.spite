@@ -6,6 +6,6 @@ func InstanceWalkOfDeclarations() {
     monster.attributes.each(declared)
 }
 
-func declared(attribute: Spite.AttributeDeclaration) {
+func declared(attribute: AttributeDeclaration) {
     console.print(attribute.name)
 }

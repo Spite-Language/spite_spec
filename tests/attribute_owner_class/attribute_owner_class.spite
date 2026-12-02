@@ -16,6 +16,6 @@ func AttributeOwnerClass() {
     console.print(weight.name, weight.declaration.owner_class, total_now, shelf.label, held.weight)
 }
 
-func describe(attribute: Spite.AttributeDeclaration) {
+func describe(attribute: AttributeDeclaration) {
     console.print(attribute.name, attribute.class, attribute.owner_class)
 }

@@ -5,6 +5,6 @@ func TemplateUnusedAttribute() {
     show_attributes(3)
 }
 
-func show_attribute(attribute: Spite.AttributeDeclaration, times: Integer) {
+func show_attribute(attribute: AttributeDeclaration, times: Integer) {
     console.print(attribute.name, times)
 }

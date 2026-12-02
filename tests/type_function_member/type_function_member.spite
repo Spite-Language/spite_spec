@@ -1,15 +1,15 @@
 type Worker {
-    add: Spite.Function<Integer, Integer>
-    label: Spite.Function<String>
-    ping: Spite.Function<Nothing>
+    add: Function<Integer, Integer>
+    label: Function<String>
+    ping: Function<Nothing>
 }
 
 type Printed {
-    to_string: Spite.Function<String>
+    to_string: Function<String>
 }
 
 type Turning {
-    turn: Spite.Function<Integer, Integer>
+    turn: Function<Integer, Integer>
 }
 
 var console = Console()

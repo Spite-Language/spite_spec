@@ -4,7 +4,7 @@ func WalkedAttributeStringFunctionValue() {
     Price.attributes.each(show)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     var measured = attribute.length
     console.print(measured)
 }

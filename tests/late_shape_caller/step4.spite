@@ -1,5 +1,5 @@
 type Speaker {
-    speak: Spite.Function<Integer>
+    speak: Function<Integer>
 }
 
 var seen = 0

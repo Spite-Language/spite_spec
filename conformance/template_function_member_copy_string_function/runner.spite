@@ -1,7 +1,7 @@
 var console = Console()
 var task = Task()
 
-func describe_member(member: Spite.AttributeDeclaration) {
+func describe_member(member: AttributeDeclaration) {
     var other = member
     var shouted = other.upper_case()
     var value = task.attributes[member].value

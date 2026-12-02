@@ -1,5 +1,5 @@
 type Component {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var positions = Column<Position>()

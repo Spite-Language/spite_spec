@@ -6,7 +6,7 @@ func ReopenLibrary() {
     var monster_class_name = monster.class.dotted_name()
     var rat_class_name = rat.class.dotted_name()
     console.print(monster_class_name, rat_class_name)
-    var classes = Spite.Class.instances
+    var classes = Class.instances
     var index = 0
     while index < classes.count() {
         var class_name = classes[index].dotted_name()

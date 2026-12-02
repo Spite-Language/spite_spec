@@ -7,20 +7,20 @@ func WalkedDeclarationPassedOn() {
     show_attributes(style)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     describe(attribute, "declared")
 }
 
-func describe(attribute: Spite.AttributeDeclaration, how: String) {
+func describe(attribute: AttributeDeclaration, how: String) {
     console.print(how, attribute.name, attribute.index)
 }
 
-func show_attribute(attribute: Spite.AttributeDeclaration, style: Style) {
+func show_attribute(attribute: AttributeDeclaration, style: Style) {
     var value = style.attributes[attribute].value
     var shown = value.to_string()
     report(attribute, shown)
 }
 
-func report(attribute: Spite.AttributeDeclaration, shown: String) {
+func report(attribute: AttributeDeclaration, shown: String) {
     console.print(attribute.name, "is", shown)
 }

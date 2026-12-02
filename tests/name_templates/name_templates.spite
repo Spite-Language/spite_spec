@@ -8,10 +8,10 @@ func NameTemplates() {
     show_copies(label)
 }
 
-func show_attribute(attribute: Spite.AttributeDeclaration, label: Label) {
+func show_attribute(attribute: AttributeDeclaration, label: Label) {
     console.print(attribute.name, "is", label.attributes[attribute].value)
 }
 
-func double_attribute(attribute: Spite.AttributeDeclaration, label: Label) {
+func double_attribute(attribute: AttributeDeclaration, label: Label) {
     label.attributes[attribute].value = label.attributes[attribute].value * 2
 }

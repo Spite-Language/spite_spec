@@ -29,11 +29,11 @@ func listed(): String {
     return shown
 }
 
-func add_name(attribute: Spite.AttributeDeclaration) {
+func add_name(attribute: AttributeDeclaration) {
     shown = "{shown}[{attribute.name}]"
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     var other = Recipe.attributes["title"]
     var found = attributes[other]
     shown = "{shown}[{attribute.name}:{attributes[attribute].value}/{found.value}]"

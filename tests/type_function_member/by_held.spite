@@ -1,8 +1,8 @@
 var console = Console()
-var add: Spite.Function<Integer, Integer> = doubled
-var label: Spite.Function<String> = named
-var ping: Spite.Function<Nothing> = pinged
-var to_string: Spite.Function<String> = printed
+var add: Function<Integer, Integer> = doubled
+var label: Function<String> = named
+var ping: Function<Nothing> = pinged
+var to_string: Function<String> = printed
 
 func doubled(number: Integer): Integer {
     return number + number

@@ -12,10 +12,10 @@ func AttributeUses() {
     console.print(first.name, first_text)
 }
 
-func show_attribute(attribute: Spite.AttributeDeclaration, shown: Lamp, lines: List<String>) {
+func show_attribute(attribute: AttributeDeclaration, shown: Lamp, lines: List<String>) {
     lines.append("{attribute.name} = {shown.attributes[attribute].value}")
 }
 
-func text_of(attribute: Spite.Attribute<Integer>): String {
+func text_of(attribute: Attribute<Integer>): String {
     return attribute.value.to_string()
 }

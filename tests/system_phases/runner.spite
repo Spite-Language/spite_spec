@@ -11,14 +11,14 @@ func Runner() {
     place_phases_all()
 }
 
-func place_phase_each(phase: Spite.FunctionDeclaration) {
+func place_phase_each(phase: FunctionDeclaration) {
     crash $system_type.argument_count("<phase>_each") > 0
     var placed: Schedule.Phase? = phase.hole
     crash placed
     placed_in = placed
 }
 
-func place_phase_all(phase: Spite.FunctionDeclaration) {
+func place_phase_all(phase: FunctionDeclaration) {
     crash $system_type.argument_count("<phase>_all") > 0
     var placed: Schedule.Phase? = phase.hole
     crash placed
@@ -30,7 +30,7 @@ func run() {
     run_phases_all()
 }
 
-func run_phase_each(phase: Spite.FunctionDeclaration) {
+func run_phase_each(phase: FunctionDeclaration) {
     counts.clear()
     count_arguments()
     var total = combinations()
@@ -43,18 +43,18 @@ func run_phase_each(phase: Spite.FunctionDeclaration) {
     }
 }
 
-func run_phase_all(phase: Spite.FunctionDeclaration) {
+func run_phase_all(phase: FunctionDeclaration) {
     system.phase_all(every_arguments())
 }
 
-func count_argument(argument: Spite.Argument) {
+func count_argument(argument: Argument) {
     var query = Query<argument.class>()
     query.refresh()
     var rows_count = query.rows.count()
     counts.append(rows_count)
 }
 
-func row_argument(argument: Spite.Argument): argument.class {
+func row_argument(argument: Argument): argument.class {
     var query = Query<argument.class>()
     crash picked[position]
     var chosen = picked[position]
@@ -63,7 +63,7 @@ func row_argument(argument: Spite.Argument): argument.class {
     return query.rows[chosen]
 }
 
-func every_argument(argument: Spite.Argument): argument.class {
+func every_argument(argument: Argument): argument.class {
     var query = Query<argument.class.generics["element_type"]>()
     query.refresh()
     return query.rows

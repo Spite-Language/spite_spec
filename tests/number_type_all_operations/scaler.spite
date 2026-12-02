@@ -1,14 +1,14 @@
 generic $number_type: Arithmetic
 
 type Arithmetic {
-    sum: Spite.Function<Arithmetic, Arithmetic>
-    subtract: Spite.Function<Arithmetic, Arithmetic>
-    multiply: Spite.Function<Arithmetic, Arithmetic>
-    divide: Spite.Function<Arithmetic, Arithmetic>
-    remainder: Spite.Function<Arithmetic, Arithmetic>
-    less_than: Spite.Function<Arithmetic, Boolean>
-    greater_than: Spite.Function<Arithmetic, Boolean>
-    equals: Spite.Function<Arithmetic, Boolean>
+    sum: Function<Arithmetic, Arithmetic>
+    subtract: Function<Arithmetic, Arithmetic>
+    multiply: Function<Arithmetic, Arithmetic>
+    divide: Function<Arithmetic, Arithmetic>
+    remainder: Function<Arithmetic, Arithmetic>
+    less_than: Function<Arithmetic, Boolean>
+    greater_than: Function<Arithmetic, Boolean>
+    equals: Function<Arithmetic, Boolean>
 }
 
 func combine(first: $number_type, second: $number_type): String {

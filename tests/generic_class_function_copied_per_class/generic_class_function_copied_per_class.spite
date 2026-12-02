@@ -1,5 +1,5 @@
 type Sounding {
-    sound: Spite.Function<String>
+    sound: Function<String>
 }
 
 var console = Console()

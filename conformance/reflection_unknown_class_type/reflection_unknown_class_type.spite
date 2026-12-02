@@ -1,5 +1,5 @@
 var console = Console()
-var kind: Spite.Class = Health
+var kind: Class = Health
 
 func ReflectionUnknownClassType() {
     var health = Health()

@@ -7,7 +7,7 @@ func run_all(times: Integer) {
     run_phases_each(times)
 }
 
-func run_phase_each(phase: Spite.FunctionDeclaration, times: Integer) {
+func run_phase_each(phase: FunctionDeclaration, times: Integer) {
     var returns = phase.returns
     var literal = phase.returned_literal
     var resumable = phase.is_resumable

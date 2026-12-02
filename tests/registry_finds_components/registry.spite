@@ -1,5 +1,5 @@
 type Component {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var console = Console()
@@ -7,18 +7,18 @@ var held: Component? = null
 var shown = List<String>()
 
 func find_every_component() {
-    Spite.Class.instances.each(bind)
+    Class.instances.each(bind)
 }
 
 func find_by_namespace() {
-    Spite.Class.instances.each(walk)
+    Class.instances.each(walk)
 }
 
-func walk(namespace: Spite.Class) {
+func walk(namespace: Class) {
     namespace.nested_classes.each(bind)
 }
 
-func bind(part: Spite.Class) {
+func bind(part: Class) {
     if part.has_function("render") {
         var binding = Binding<part>()
         var text = binding.shown()
@@ -28,10 +28,10 @@ func bind(part: Spite.Class) {
 
 func show(value: Component) {
     held = value
-    Spite.Class.instances.each(show_if_it_is)
+    Class.instances.each(show_if_it_is)
 }
 
-func show_if_it_is(part: Spite.Class) {
+func show_if_it_is(part: Class) {
     fallback held
     if part.has_function("render") and held.class == part {
         var text = held.render()

@@ -1,6 +1,6 @@
 type Comparable {
-    less_than: Spite.Function<Comparable, Boolean>
-    greater_than: Spite.Function<Comparable, Boolean>
+    less_than: Function<Comparable, Boolean>
+    greater_than: Function<Comparable, Boolean>
 }
 
 var console = Console()

@@ -4,11 +4,11 @@ union Piece {
 }
 
 type Component {
-    describe: Spite.Function<String>
+    describe: Function<String>
 }
 
 type Written {
-    describe: Spite.Function<String>
+    describe: Function<String>
     text: String
 }
 

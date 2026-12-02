@@ -5,14 +5,14 @@ func PinnedComponents() {
     systems.each(place)
 }
 
-func place(function: Spite.FunctionDeclaration) {
+func place(function: FunctionDeclaration) {
     var mutated = function.arguments.filter_is_mutated()
     var mutated_count = mutated.count()
     console.print(function.name, "writes", mutated_count)
     function.arguments.each(check)
 }
 
-func check(target: Spite.Argument) {
+func check(target: Argument) {
     var pinned = target.class.functions["pinned_to_creating_thread"]
     if pinned {
         console.print(" ", target.name, "runs on the thread that made it")

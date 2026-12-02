@@ -4,7 +4,7 @@ func ConstantListIsEmpty() {
     Gear.nested_classes.each(check)
 }
 
-func check(part: Spite.Class) {
+func check(part: Class) {
     if Gear.nested_classes.is_empty() {
         never_declared()
     } else {

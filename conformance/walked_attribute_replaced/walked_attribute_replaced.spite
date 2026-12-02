@@ -8,6 +8,6 @@ func WalkedAttributeReplaced() {
     console.print(copy.cost, copy.label, price.doubled())
 }
 
-func copied(attribute: Spite.AttributeDeclaration) {
+func copied(attribute: AttributeDeclaration) {
     copy.attributes[attribute] = price.attributes[attribute]
 }

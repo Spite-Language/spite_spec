@@ -1,6 +1,6 @@
-var chosen: Spite.Class = Monster
+var chosen: Class = Monster
 
-func choose(other: Spite.Class) {
+func choose(other: Class) {
     chosen = other
 }
 

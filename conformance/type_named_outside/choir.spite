@@ -1,5 +1,5 @@
 type Speaker {
-    speak: Spite.Function<String>
+    speak: Function<String>
 }
 
 var heard = List<String>()

@@ -1,5 +1,5 @@
 type Buildable {
-    build: Spite.Function<Nothing>
+    build: Function<Nothing>
 }
 
 var cookbook = Cookbook()

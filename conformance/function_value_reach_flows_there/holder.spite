@@ -1,6 +1,6 @@
 var label = ""
 var thing: Thing? = null
-var listener: Spite.Function<String, Nothing>? = null
+var listener: Function<String, Nothing>? = null
 
 func show() {
     crash thing

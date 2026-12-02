@@ -1,8 +1,8 @@
 var console = Console()
 var alpha = Part.Alpha()
 var beta = Part.Inner.Beta()
-var kept_classes = List<Spite.Class>()
-var kept_namespaces = List<Spite.Class>()
+var kept_classes = List<Class>()
+var kept_namespaces = List<Class>()
 
 func ReflectionNamesFold() {
     console.print(alpha.first_value, beta.second_value)
@@ -21,7 +21,7 @@ func ReflectionNamesFold() {
     show_a_kept_namespace(1)
     var class_count = Part.nested_classes.count()
     var inner_count = Part.Inner.nested_classes.count()
-    var every_count = Spite.Class.instances.count()
+    var every_count = Class.instances.count()
     console.print(class_count, inner_count, every_count)
     show_the_counts()
     var names = Part.nested_classes.map_names()
@@ -30,7 +30,7 @@ func ReflectionNamesFold() {
     var shelf = Shelf<Part.Alpha>()
     var held = shelf.held_name()
     console.print(held)
-    Spite.Class.instances.each(show_a_namespace)
+    Class.instances.each(show_a_namespace)
 }
 
 func show_a_kept_class(index: Integer) {
@@ -55,7 +55,7 @@ func show_the_counts() {
     console.print(joined)
 }
 
-func show_a_namespace(namespace: Spite.Class) {
+func show_a_namespace(namespace: Class) {
     fallback not namespace.nested_classes.is_empty()
     var path = namespace.name_with_outer_classes
     var depth = path.split(".").count()

@@ -1,5 +1,5 @@
 type Napping {
-    nap: Spite.Function<Integer>
+    nap: Function<Integer>
 }
 
 var console = Console()
@@ -26,7 +26,7 @@ func through_a_constructor() {
 }
 
 func through_a_function_value() {
-    var change: Spite.Function<Integer, Integer> = napper.nap_and_double
+    var change: Function<Integer, Integer> = napper.nap_and_double
     var answer = change(_start)
     console.print("a function value that waits answered", answer)
 }

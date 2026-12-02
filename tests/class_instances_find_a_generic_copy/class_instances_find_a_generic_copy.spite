@@ -6,16 +6,16 @@ func ClassInstancesFindAGenericCopy() {
     var strength = Glow().strength
     var petals = Bloom().petals
     console.print(glow.key, bloom.key, strength, petals)
-    var bare = Spite.Class.instances["Custom"]
+    var bare = Class.instances["Custom"]
     if bare {
         console.print("Custom is a key")
     } else {
         console.print("Custom is not a key")
     }
-    var found = Spite.Class.instances["Custom<Glow>"]
+    var found = Class.instances["Custom<Glow>"]
     crash found
     console.print("found", found.name, found.name_with_outer_classes)
-    var other = Spite.Class.instances["Custom<Bloom>"]
+    var other = Class.instances["Custom<Bloom>"]
     crash other
     console.print("found", other.name, other.name_with_outer_classes)
     var made = found()

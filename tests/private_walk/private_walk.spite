@@ -28,21 +28,21 @@ func PrivateWalk() {
     console.print("pets", cat.lives, dog.tricks)
 }
 
-func describe(attribute: Spite.AttributeDeclaration) {
+func describe(attribute: AttributeDeclaration) {
     console.print(attribute.index, attribute.name, attribute.class)
 }
 
-func double(attribute: Spite.Attribute<Integer>) {
+func double(attribute: Attribute<Integer>) {
     attribute.value = attribute.value * 2
 }
 
-func reset_attribute(attribute: Spite.AttributeDeclaration, gadget: Gadget) {
+func reset_attribute(attribute: AttributeDeclaration, gadget: Gadget) {
     if attribute.class == Integer {
         gadget.attributes[attribute].value = 1
     }
 }
 
-func show_attribute(attribute: Spite.AttributeDeclaration, gadget: Gadget) {
+func show_attribute(attribute: AttributeDeclaration, gadget: Gadget) {
     if attribute.class == Integer {
         console.print("walked", attribute.name, gadget.attributes[attribute].value)
     }

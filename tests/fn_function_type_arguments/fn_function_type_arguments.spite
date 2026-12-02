@@ -1,10 +1,10 @@
 var console = Console()
 
 func FnFunctionTypeArguments() {
-    var no_arguments: Spite.Function<Boolean> = ready
-    var two_arguments: Spite.Function<String, Integer, Boolean> = long_enough
-    var takes_a_string: Spite.Function<String, Nothing> = say
-    var supplies_a_string: Spite.Function<String> = greeting
+    var no_arguments: Function<Boolean> = ready
+    var two_arguments: Function<String, Integer, Boolean> = long_enough
+    var takes_a_string: Function<String, Nothing> = say
+    var supplies_a_string: Function<String> = greeting
     var is_ready = no_arguments()
     var is_long = two_arguments("abc", 2)
     var is_short = two_arguments("abc", 5)

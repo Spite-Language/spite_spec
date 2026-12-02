@@ -3,7 +3,7 @@ var lone = LoneMaker()
 
 func RunTimeSingletonMade() {
     lone.greet()
-    var classes = Spite.Class.instances
+    var classes = Class.instances
     var index = 0
     while index < classes.count() {
         var found = classes[index]
@@ -14,7 +14,7 @@ func RunTimeSingletonMade() {
     }
 }
 
-func make_one(found: Spite.Class) {
+func make_one(found: Class) {
     var made = found()
     console.print("made", made.class.name)
 }

@@ -5,7 +5,7 @@ func WalkClassNamespaceClasses() {
     Gear.Axle.outer_class.nested_classes.each(note)
 }
 
-func note(sibling: Spite.Class) {
+func note(sibling: Class) {
     var fresh = sibling()
     var shown = fresh.to_debug()
     console.print(sibling.name_with_outer_classes, shown)

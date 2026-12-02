@@ -13,18 +13,18 @@ func GenericCopyMemberNames() {
     types.each(show_type)
     var enums = Shapes.Box<Shapes.Lid>.enums
     enums.each(show_enum)
-    var held = Spite.Class.instances["Box<Lid>"]
+    var held = Class.instances["Box<Lid>"]
     console.print("held", held.name)
 }
 
-func show_union(found: Spite.Union) {
+func show_union(found: Union) {
     console.print("union", found.name)
 }
 
-func show_type(found: Spite.Type) {
+func show_type(found: Type) {
     console.print("type", found.name)
 }
 
-func show_enum(found: Spite.Enum) {
+func show_enum(found: Enum) {
     console.print("enum", found.name)
 }

@@ -1,5 +1,5 @@
 type Priced {
-    price: Spite.Function<Integer>
+    price: Function<Integer>
 }
 
 type Named {

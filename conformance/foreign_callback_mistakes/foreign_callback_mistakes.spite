@@ -5,7 +5,7 @@ var library = DynamicLibrary(
     {
         "keep": DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long)], Nothing)
         "keep_with_context": DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long), DynamicLibrary.Argument("context", Long)], Nothing)
-        "each_name": DynamicLibrary.FunctionDeclaration("each_name", [DynamicLibrary.Argument("each", Spite.Function<String, Nothing>)], Nothing)
+        "each_name": DynamicLibrary.FunctionDeclaration("each_name", [DynamicLibrary.Argument("each", Function<String, Nothing>)], Nothing)
     },
 )
 var marks = List<Integer>()
@@ -70,7 +70,7 @@ func keep_with_context(procedure: Long, context: Long) {
     call.call()
 }
 
-func each_name(each: Spite.Function<String, Nothing>) {
+func each_name(each: Function<String, Nothing>) {
     var call = DynamicLibrary.Call(library.functions["each_name"])
     call.arguments["each"] = each
     call.call()

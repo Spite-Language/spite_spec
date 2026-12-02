@@ -6,7 +6,7 @@ func CheckRoundsSkipCopies() {
     tell(price)
 }
 
-func show_attribute(attribute: Spite.AttributeDeclaration, price: Price) {
+func show_attribute(attribute: AttributeDeclaration, price: Price) {
     var shown = price.attributes[attribute].value
     console.print(shown.missing_function())
 }

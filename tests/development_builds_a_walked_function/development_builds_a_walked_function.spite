@@ -5,7 +5,7 @@ func DevelopmentBuildsAWalkedFunction() {
     Lamp.attributes.each(show)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     if attribute.class == Boolean {
         shown(attribute.name, lamp.attributes[attribute].value)
     }

@@ -9,7 +9,7 @@ func key_of(value: $held_type): String {
     return _key
 }
 
-func read_attribute(attribute: Spite.AttributeDeclaration, value: $held_type) {
+func read_attribute(attribute: AttributeDeclaration, value: $held_type) {
     if attribute.name == "key" {
         _key = value.attributes[attribute].value
     }
@@ -21,7 +21,7 @@ func children_of(value: $held_type): List<Integer> {
     return _children
 }
 
-func read_children_attribute(attribute: Spite.AttributeDeclaration, value: $held_type) {
+func read_children_attribute(attribute: AttributeDeclaration, value: $held_type) {
     if attribute.name == "children" {
         _children = value.attributes[attribute].value
     }

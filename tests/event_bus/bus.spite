@@ -1,6 +1,6 @@
-var listeners = List<Spite.Function<EventBus.Event, Nothing>>()
+var listeners = List<Function<EventBus.Event, Nothing>>()
 
-func subscribe(listener: Spite.Function<EventBus.Event, Nothing>) {
+func subscribe(listener: Function<EventBus.Event, Nothing>) {
     listeners.append(listener)
 }
 

@@ -8,7 +8,7 @@ func KnownListWalkCrash() {
     stages.each(check_a_stage)
 }
 
-func check_a_stage(stage: Spite.Class) {
+func check_a_stage(stage: Class) {
     var names = stage.nested_classes.map_names()
     var has_the_alpha = names.contains("Alpha")
     crash has_the_alpha

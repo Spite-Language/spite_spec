@@ -1,3 +1,3 @@
 type Component {
-    render: Spite.Function<String>
+    render: Function<String>
 }

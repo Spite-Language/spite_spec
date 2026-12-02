@@ -4,7 +4,7 @@ func WalkFunctionWaits() {
     Resting.nested_classes.each(visit)
 }
 
-func visit(part: Spite.Class) {
+func visit(part: Class) {
     var rests = part.function_waits("rest")
     console.print(part.name_with_outer_classes, "rest waits", rests)
     if part.function_waits("rest") {

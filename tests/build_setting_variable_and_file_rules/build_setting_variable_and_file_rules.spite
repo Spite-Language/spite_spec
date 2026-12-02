@@ -42,6 +42,12 @@ func write_the_program() {
     if not made.exists() {
         crash made.create()
     }
+    var spite_folder_path: Path? = "{folder}/spite"
+    crash spite_folder_path
+    var spite_folder = Directory(spite_folder_path)
+    if not spite_folder.exists() {
+        crash spite_folder.create()
+    }
     var lines = List<String>()
     lines.append("var console = Console()")
     lines.append("var build = Build()")
@@ -55,7 +61,7 @@ func write_the_program() {
     var entry = File(entry_path)
     var joined = lines.join("\n")
     crash entry.write_string(joined)
-    var settings_path_text: Path? = "{folder}/build.spite"
+    var settings_path_text: Path? = "{folder}/spite/build.spite"
     crash settings_path_text
     var settings = File(settings_path_text)
     crash settings.write_string("var volume = 1\n")

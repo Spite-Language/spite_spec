@@ -1,5 +1,5 @@
 type Shape {
-    area: Spite.Function<Integer>
+    area: Function<Integer>
 }
 
 var console = Console()

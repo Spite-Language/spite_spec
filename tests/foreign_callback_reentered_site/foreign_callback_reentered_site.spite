@@ -3,7 +3,7 @@ var library = DynamicLibrary(
     "tests/foreign_callback_reentered_site/fixture.dll",
     "",
     {
-        "call_with": DynamicLibrary.FunctionDeclaration("call_with", [DynamicLibrary.Argument("value", Integer), DynamicLibrary.Argument("function", Spite.Function<Integer, Integer>)], Integer)
+        "call_with": DynamicLibrary.FunctionDeclaration("call_with", [DynamicLibrary.Argument("value", Integer), DynamicLibrary.Argument("function", Function<Integer, Integer>)], Integer)
     },
 )
 
@@ -18,7 +18,7 @@ func count_down(value: Integer): Integer {
     return below + value
 }
 
-func call_with(value: Integer, function: Spite.Function<Integer, Integer>): Integer {
+func call_with(value: Integer, function: Function<Integer, Integer>): Integer {
     var call = DynamicLibrary.Call(library.functions["call_with"])
     call.arguments["value"] = value
     call.arguments["function"] = function

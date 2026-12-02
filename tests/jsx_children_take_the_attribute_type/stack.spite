@@ -1,5 +1,5 @@
 type Piece {
-    describe: Spite.Function<String>
+    describe: Function<String>
 }
 
 var console = Console()

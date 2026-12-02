@@ -1,5 +1,5 @@
 type Singer {
-    sing: Spite.Function<String>
+    sing: Function<String>
 }
 
 var console = Console()

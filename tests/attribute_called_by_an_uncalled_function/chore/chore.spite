@@ -1,6 +1,6 @@
-var job: Spite.Function<Integer>
+var job: Function<Integer>
 
-func Chore(starting_job: Spite.Function<Integer>) {
+func Chore(starting_job: Function<Integer>) {
     job = starting_job
 }
 

@@ -20,10 +20,10 @@ func ReadsThroughOtherClasses() {
     console.print(rendered, plate.character.armor, logged, weighed_now)
 }
 
-func describe_read(attribute: Spite.AttributeDeclaration) {
+func describe_read(attribute: AttributeDeclaration) {
     console.print("reads", attribute.name, attribute.class)
 }
 
-func describe_write(attribute: Spite.AttributeDeclaration) {
+func describe_write(attribute: AttributeDeclaration) {
     console.print("writes", attribute.name)
 }

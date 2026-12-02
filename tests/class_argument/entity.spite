@@ -1,5 +1,5 @@
 type Component {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var components = List<Component>()
@@ -8,7 +8,7 @@ func add_component(component: Component) {
     components.append(component)
 }
 
-func remove_component(component_class: Spite.Class) {
+func remove_component(component_class: Class) {
     var kept = List<Component>()
     var index = 0
     while index < components.count() {
@@ -21,7 +21,7 @@ func remove_component(component_class: Spite.Class) {
     components = kept
 }
 
-func has_component(component_class: Spite.Class): Boolean {
+func has_component(component_class: Class): Boolean {
     var found = false
     var index = 0
     while not found and index < components.count() {

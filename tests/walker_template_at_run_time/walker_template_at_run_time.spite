@@ -1,7 +1,7 @@
 var console = Console()
 
 func WalkerTemplateAtRunTime() {
-    var functions = List<Spite.FunctionDeclaration>()
+    var functions = List<FunctionDeclaration>()
     var roar = Monster.functions["roar"]
     if roar {
         functions.append(roar)
@@ -12,25 +12,25 @@ func WalkerTemplateAtRunTime() {
     }
     functions.each(count_function)
     show_all(functions)
-    var described = Spite.Class.instances["Monster"]
+    var described = Class.instances["Monster"]
     crash described
     described.functions.each(show_function)
 }
 
-func show_all(functions: List<Spite.FunctionDeclaration>) {
+func show_all(functions: List<FunctionDeclaration>) {
     functions.each(show_function)
 }
 
-func count_function(function: Spite.FunctionDeclaration) {
+func count_function(function: FunctionDeclaration) {
     var count = function.arguments.count()
     console.print(function.name, "takes", count)
     function.arguments.each(show_argument)
 }
 
-func show_function(function: Spite.FunctionDeclaration) {
+func show_function(function: FunctionDeclaration) {
     console.print("function", function.name)
 }
 
-func show_argument(argument: Spite.Argument) {
+func show_argument(argument: Argument) {
     console.print("  argument", argument.name, argument.class.name)
 }

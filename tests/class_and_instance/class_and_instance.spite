@@ -15,14 +15,14 @@ func ClassAndInstance() {
     console.print("bound to troll:", bound.name)
 }
 
-func describe(attribute: Spite.AttributeDeclaration) {
+func describe(attribute: AttributeDeclaration) {
     console.print("declared", attribute.index, attribute.name, attribute.class)
 }
 
-func show(attribute: Spite.Attribute<Console.Printable>) {
+func show(attribute: Attribute<Console.Printable>) {
     console.print("troll's", attribute.name, "=", attribute.value)
 }
 
-func heal(attribute: Spite.Attribute<Integer>) {
+func heal(attribute: Attribute<Integer>) {
     attribute.value = attribute.value + 5
 }

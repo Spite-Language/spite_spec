@@ -1,5 +1,5 @@
 var console = Console()
-var handlers = List<Spite.Function<Integer, Nothing>>()
+var handlers = List<Function<Integer, Nothing>>()
 
 func FunctionValuesInAList() {
     var ada = Listener("ada")
@@ -30,7 +30,7 @@ func FunctionValuesInAList() {
     var holds_ada = handlers.contains(ada.heard)
     console.print("an equal owner removed", after_equal, holds_ada)
     handlers.append(ada.heard)
-    var kept = List<Spite.Function<Integer, Nothing>>()
+    var kept = List<Function<Integer, Nothing>>()
     kept.append(bob.ignored)
     kept.append(ada.heard)
     console.print("lists", handlers == kept)

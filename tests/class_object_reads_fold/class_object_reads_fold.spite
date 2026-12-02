@@ -5,7 +5,7 @@ func ClassObjectReadsFold() {
     var alone = Monster.is_singleton
     var listed = Monster.is_list
     console.print(alone, listed)
-    var described: Spite.Class = Monster
+    var described: Class = Monster
     console.print(described.name, described.is_enum, described.is_optional)
     var monster = Monster()
     monster.hit()

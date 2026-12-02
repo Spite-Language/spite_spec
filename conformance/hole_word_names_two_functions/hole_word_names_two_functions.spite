@@ -5,7 +5,7 @@ func HoleWordNamesTwoFunctions() {
     run_phases_each()
 }
 
-func run_phase_each(phase: Spite.FunctionDeclaration) {
+func run_phase_each(phase: FunctionDeclaration) {
     console.print("walked", phase.name)
     mover.phase_each()
 }

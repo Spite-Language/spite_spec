@@ -12,26 +12,26 @@ func run() {
     run_phases_all()
 }
 
-func run_phase_all(phase: Spite.FunctionDeclaration) {
+func run_phase_all(phase: FunctionDeclaration) {
     announce(phase, "starting")
     call_system(phase)
     place(phase)
 }
 
-func place(phase: Spite.FunctionDeclaration) {
+func place(phase: FunctionDeclaration) {
     announce(phase, "placing")
     system.phase_each(made_arguments())
 }
 
-func announce(phase: Spite.FunctionDeclaration, word: String) {
+func announce(phase: FunctionDeclaration, word: String) {
     console.print(word, phase.hole)
 }
 
-func call_system(phase: Spite.FunctionDeclaration) {
+func call_system(phase: FunctionDeclaration) {
     system.phase_all(made_arguments())
     announce(phase, "finished")
 }
 
-func made_argument(argument: Spite.Argument): argument.class {
+func made_argument(argument: Argument): argument.class {
     return argument.class()
 }

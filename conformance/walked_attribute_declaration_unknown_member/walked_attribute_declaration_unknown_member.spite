@@ -4,6 +4,6 @@ func WalkedAttributeDeclarationUnknownMember() {
     Price.attributes.each(show)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     console.print(attribute.made_up_member)
 }

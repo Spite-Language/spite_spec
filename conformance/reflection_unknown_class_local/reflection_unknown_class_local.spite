@@ -1,5 +1,5 @@
 var console = Console()
-var chosen: Spite.Class = Armor
+var chosen: Class = Armor
 
 func ReflectionUnknownClassLocal() {
     var armor = Armor()
@@ -7,7 +7,7 @@ func ReflectionUnknownClassLocal() {
     count_of(chosen)
 }
 
-func count_of(kind: Spite.Class) {
+func count_of(kind: Class) {
     var values = List<kind>()
     console.print(values.count())
 }

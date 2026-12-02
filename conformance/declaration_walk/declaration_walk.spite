@@ -7,10 +7,10 @@ func DeclarationWalk() {
     monster.attributes.each(declared)
 }
 
-func describe(attribute: Spite.Attribute<Integer>) {
+func describe(attribute: Attribute<Integer>) {
     console.print(attribute.name)
 }
 
-func declared(attribute: Spite.AttributeDeclaration) {
+func declared(attribute: AttributeDeclaration) {
     console.print(attribute.name)
 }

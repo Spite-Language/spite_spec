@@ -7,6 +7,6 @@ func TemplateNoCommonAttribute() {
     console.print(lamp.brightness, door.open)
 }
 
-func copy_attribute(attribute: Spite.AttributeDeclaration, lamp: Lamp, door: Door) {
+func copy_attribute(attribute: AttributeDeclaration, lamp: Lamp, door: Door) {
     lamp.attributes[attribute].value = door.attributes[attribute].value
 }

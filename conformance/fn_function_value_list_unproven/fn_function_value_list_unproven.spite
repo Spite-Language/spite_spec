@@ -1,5 +1,5 @@
 var console = Console()
-var steps = List<Spite.Function<Integer, Integer>>()
+var steps = List<Function<Integer, Integer>>()
 
 func FnFunctionValueListUnproven() {
     steps.append(double)

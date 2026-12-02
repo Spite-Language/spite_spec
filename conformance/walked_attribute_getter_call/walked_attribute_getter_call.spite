@@ -4,7 +4,7 @@ func WalkedAttributeGetterCall() {
     Price.attributes.each(show)
 }
 
-func show(attribute: Spite.AttributeDeclaration) {
+func show(attribute: AttributeDeclaration) {
     var named = attribute.get_name()
     console.print(named)
 }

@@ -1,4 +1,4 @@
-var act: Spite.Function<Integer, Nothing>? = null
+var act: Function<Integer, Nothing>? = null
 var label: String
 
 func Holder(starting_label: String) {

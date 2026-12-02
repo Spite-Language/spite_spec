@@ -1,1 +1,1 @@
-var action: Spite.Function<Nothing>? = null
+var action: Function<Nothing>? = null

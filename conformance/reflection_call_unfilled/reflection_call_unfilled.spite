@@ -2,7 +2,7 @@ func ReflectionCallUnfilled() {
     var troll = Monster()
     var hurt = Monster.functions["hurt"]
     crash hurt
-    var call = Spite.Call(hurt, troll)
+    var call = Call(hurt, troll)
     call.arguments["amount"] = 3
     call.call()
 }

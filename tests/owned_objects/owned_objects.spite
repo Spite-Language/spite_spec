@@ -1,5 +1,5 @@
 type Task {
-    run: Spite.Function<Nothing>
+    run: Function<Nothing>
 }
 
 var console = Console()

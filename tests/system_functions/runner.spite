@@ -13,7 +13,7 @@ func run() {
     }
 }
 
-func run_kind_each(kind: Spite.FunctionDeclaration) {
+func run_kind_each(kind: FunctionDeclaration) {
     counts.clear()
     count_arguments()
     var total = combinations()
@@ -26,14 +26,14 @@ func run_kind_each(kind: Spite.FunctionDeclaration) {
     }
 }
 
-func count_argument(argument: Spite.Argument) {
+func count_argument(argument: Argument) {
     var query = Query<argument.class>()
     query.refresh()
     var rows_count = query.rows.count()
     counts.append(rows_count)
 }
 
-func row_argument(argument: Spite.Argument): argument.class {
+func row_argument(argument: Argument): argument.class {
     var query = Query<argument.class>()
     crash picked[position]
     var chosen = picked[position]
@@ -42,7 +42,7 @@ func row_argument(argument: Spite.Argument): argument.class {
     return query.rows[chosen]
 }
 
-func every_argument(argument: Spite.Argument): argument.class {
+func every_argument(argument: Argument): argument.class {
     var query = Query<argument.class.generics["element_type"]>()
     query.refresh()
     return query.rows

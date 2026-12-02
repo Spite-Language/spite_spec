@@ -1,8 +1,8 @@
 generic $result_type
 
-var compute: Spite.Function<Integer, $result_type>?
+var compute: Function<Integer, $result_type>?
 
-func Lazy(new_compute: Spite.Function<Integer, $result_type>) {
+func Lazy(new_compute: Function<Integer, $result_type>) {
     compute = new_compute
 }
 

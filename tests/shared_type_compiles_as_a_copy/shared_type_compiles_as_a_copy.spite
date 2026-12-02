@@ -1,5 +1,5 @@
 type Drawn {
-    render: Spite.Function<String>
+    render: Function<String>
 }
 
 var console = Console()

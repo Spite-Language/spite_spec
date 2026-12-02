@@ -34,21 +34,21 @@ func DeclaredWalks() {
     greet(favourite)
 }
 
-func show_enum(described: Spite.Enum) {
+func show_enum(described: Enum) {
     var count = described.values.count()
     console.print("enum", described.name_with_outer_classes, count)
 }
 
-func show_union(described: Spite.Union) {
+func show_union(described: Union) {
     var count = described.members.count()
     console.print("union", described.name, count)
 }
 
-func show_type(described: Spite.Type) {
+func show_type(described: Type) {
     console.print("type", described.name, described.owner)
 }
 
-func make_member(member: Spite.Class) {
+func make_member(member: Class) {
     var made = member()
     console.print("member", member.name, member.is_singleton, made.name)
 }

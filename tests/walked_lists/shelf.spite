@@ -1,5 +1,5 @@
 type Child {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var books = List<Child>()

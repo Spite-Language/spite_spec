@@ -1,5 +1,5 @@
 var console = Console()
-var act: Spite.Function<Nothing> = rest
+var act: Function<Nothing> = rest
 var label: String
 
 func Sleeper(starting_label: String) {

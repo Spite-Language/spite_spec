@@ -8,14 +8,14 @@ func ClassInstancesListGenericCopies() {
     console.print(strength, radius)
     var name = glow.class.name
     console.print("copy's own name: {name}")
-    Spite.Class.instances.each(show)
+    Class.instances.each(show)
 }
 
 func never_called(): Pair<Bloom> {
     return Pair<Bloom>()
 }
 
-func show(part: Spite.Class) {
+func show(part: Class) {
     var name = part.name
     var shown = part.name_with_outer_classes
     var given = part.generics.count()

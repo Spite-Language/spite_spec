@@ -1,5 +1,5 @@
 type Described {
-    to_string: Spite.Function<String>
+    to_string: Function<String>
 }
 
 var held: Described? = null

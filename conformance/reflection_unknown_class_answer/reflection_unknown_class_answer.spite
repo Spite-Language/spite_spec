@@ -6,6 +6,6 @@ func ReflectionUnknownClassAnswer() {
     console.print(made)
 }
 
-func made_of(kind: Spite.Class): kind {
+func made_of(kind: Class): kind {
     return kind()
 }

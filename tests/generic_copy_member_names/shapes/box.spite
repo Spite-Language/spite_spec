@@ -11,7 +11,7 @@ union Held {
 }
 
 type Shown {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var size = 3

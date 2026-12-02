@@ -7,7 +7,7 @@ func ListOfClassesIsConstant() {
     console.print("classes in the list:", count)
 }
 
-func visit(part: Spite.Class) {
+func visit(part: Class) {
     var fresh = part()
     var shown = fresh.to_debug()
     console.print(part.name_with_outer_classes, shown)

@@ -11,8 +11,8 @@ func JsonKeysMixed() {
     console.print(text, other_text)
 }
 
-func keys_made_at_run_time(): Dictionary<Spite.AttributeDeclaration, String> {
-    var made = Dictionary<Spite.AttributeDeclaration, String>()
+func keys_made_at_run_time(): Dictionary<AttributeDeclaration, String> {
+    var made = Dictionary<AttributeDeclaration, String>()
     var detail = MeshRecord.attributes["minimum_level_of_detail"]
     made[detail] = "lod"
     return made

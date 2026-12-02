@@ -1,5 +1,5 @@
 type Named {
-    name: Spite.Function<String>
+    name: Function<String>
 }
 
 var console = Console()

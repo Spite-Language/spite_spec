@@ -4,7 +4,7 @@ union Pet {
 }
 
 type Speaker {
-    speak: Spite.Function<String>
+    speak: Function<String>
 }
 
 var console = Console()

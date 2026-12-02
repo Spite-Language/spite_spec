@@ -1,5 +1,5 @@
 type Kept {
-    to_debug: Spite.Function<String>
+    to_debug: Function<String>
 }
 
 var kept: Kept? = null

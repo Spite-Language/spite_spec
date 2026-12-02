@@ -6,11 +6,11 @@ var rule = Rules.One.Validator()
 func NamespaceWalkHelperCrash() {
     rule.check_it()
     console.print(first.runs, second.runs, rule.runs)
-    Spite.Class.instances.each(check_a_namespace)
+    Class.instances.each(check_a_namespace)
     console.print("never printed")
 }
 
-func check_a_namespace(namespace: Spite.Class) {
+func check_a_namespace(namespace: Class) {
     var path = namespace.name_with_outer_classes
     var names = namespace.nested_classes.map_names()
     var depth = path.split(".").count()
@@ -18,12 +18,12 @@ func check_a_namespace(namespace: Spite.Class) {
     check_a_proof_folder(path, names, depth)
 }
 
-func check_a_rule_folder(namespace: Spite.Class, path: String, depth: Integer) {
+func check_a_rule_folder(namespace: Class, path: String, depth: Integer) {
     fallback path.starts_with("NamespaceWalkHelperCrash.Rules.") and depth == 3
     namespace.nested_classes.each(check_a_validator)
 }
 
-func check_a_validator(validator: Spite.Class) {
+func check_a_validator(validator: Class) {
     fallback validator.name == "Validator"
     var checks = validator.functions.count_name_starts_with("check")
     var has_a_check = checks > 0

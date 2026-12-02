@@ -8,16 +8,16 @@ func describe(_value: $described_type): String {
     return _lines.join(", ")
 }
 
-func describe_one(attribute: Spite.AttributeDeclaration) {
+func describe_one(attribute: AttributeDeclaration) {
     var kind = Kind<attribute.class>()
     var kind_name = kind.name()
     _lines.append("{attribute.name} is {kind_name}")
 }
 
-func reset_attribute(attribute: Spite.AttributeDeclaration, value: $described_type, fresh: $described_type) {
+func reset_attribute(attribute: AttributeDeclaration, value: $described_type, fresh: $described_type) {
     value.attributes[attribute].value = fresh.attributes[attribute].value
 }
 
-func show_attribute(attribute: Spite.AttributeDeclaration, value: $described_type): String {
+func show_attribute(attribute: AttributeDeclaration, value: $described_type): String {
     return "{attribute.name} = {value.attributes[attribute].value}"
 }

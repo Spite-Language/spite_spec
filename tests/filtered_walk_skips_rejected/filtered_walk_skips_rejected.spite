@@ -5,21 +5,21 @@ func FilteredWalkSkipsRejected() {
     walked.each(run)
 }
 
-func walks_each(function: Spite.FunctionDeclaration): Boolean {
+func walks_each(function: FunctionDeclaration): Boolean {
     return function.name.ends_with("_each")
 }
 
-func run(function: Spite.FunctionDeclaration) {
+func run(function: FunctionDeclaration) {
     var arguments_count = function.arguments.count()
     console.print(function.name, "takes", arguments_count)
     function.arguments.each(describe_taken)
 }
 
-func describe_taken(argument: Spite.Argument) {
+func describe_taken(argument: Argument) {
     var fresh = made(argument)
     console.print(" ", argument.index, argument.name, argument.class, fresh)
 }
 
-func made(argument: Spite.Argument): argument.class {
+func made(argument: Argument): argument.class {
     return argument.class()
 }

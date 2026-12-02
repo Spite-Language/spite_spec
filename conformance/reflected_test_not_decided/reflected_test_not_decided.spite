@@ -6,10 +6,10 @@ var console = Console()
 var wanted = "Wide"
 
 func ReflectedTestNotDecided() {
-    Spite.Class.instances.each(read_if_wanted)
+    Class.instances.each(read_if_wanted)
 }
 
-func read_if_wanted(part: Spite.Class) {
+func read_if_wanted(part: Class) {
     if is_wanted(part) {
         var reader = Reader<part>()
         var answer = reader.read()
@@ -17,7 +17,7 @@ func read_if_wanted(part: Spite.Class) {
     }
 }
 
-func is_wanted(part: Spite.Class): Boolean {
+func is_wanted(part: Class): Boolean {
     var named = part.name
     return named == wanted
 }

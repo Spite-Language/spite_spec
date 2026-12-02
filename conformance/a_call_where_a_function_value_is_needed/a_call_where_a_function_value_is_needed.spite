@@ -3,7 +3,7 @@ var _body: Body? = null
 
 func ACallWhereAFunctionValueIsNeeded() {
     var body = Body()
-    var forget: Spite.Function<Body, Nothing> = _set_body(null)
+    var forget: Function<Body, Nothing> = _set_body(null)
     forget(body)
     kept(body)
     counted()
@@ -14,11 +14,11 @@ func kept(body: Body) {
 }
 
 func counted() {
-    var counter: Spite.Function<Integer> = count()
+    var counter: Function<Integer> = count()
     console.print(counter())
 }
 
-func keep(setter: Spite.Function<Body, Nothing>, body: Body) {
+func keep(setter: Function<Body, Nothing>, body: Body) {
     setter(body)
 }
 

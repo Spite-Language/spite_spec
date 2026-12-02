@@ -9,11 +9,11 @@ func CopyAttributeThroughSetters() {
     console.print(kept.told)
 }
 
-func copy_attribute(attribute: Spite.AttributeDeclaration, kept: Watched, fresh: Watched) {
+func copy_attribute(attribute: AttributeDeclaration, kept: Watched, fresh: Watched) {
     var name = attribute.name
     var setter = Watched.functions["set_{name}"]
     if setter {
-        var call = Spite.Call(setter, kept)
+        var call = Call(setter, kept)
         call.arguments["value"] = fresh.attributes[attribute].value
         call.call()
     } else {

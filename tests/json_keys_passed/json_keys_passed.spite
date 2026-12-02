@@ -9,6 +9,6 @@ func JsonKeysPassed() {
     console.print(text)
 }
 
-func forget_the_keys(keys: Dictionary<Spite.AttributeDeclaration, String>) {
+func forget_the_keys(keys: Dictionary<AttributeDeclaration, String>) {
     keys.clear()
 }

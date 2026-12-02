@@ -17,7 +17,7 @@ func ReflectionObjects() {
     var shop_names = Shop.nested_classes.map_names()
     var joined_shop_names = shop_names.join(", ")
     console.print("Shop holds", joined_shop_names)
-    var every = Spite.Class.instances.map_name_with_outer_classes()
+    var every = Class.instances.map_name_with_outer_classes()
     var joined_every = every.join(", ")
     console.print("every class:", joined_every)
     if class.outer_class {

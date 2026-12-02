@@ -1,5 +1,5 @@
 type Voice {
-    render: Spite.Function<Nothing>
+    render: Function<Nothing>
 }
 
 var console = Console()

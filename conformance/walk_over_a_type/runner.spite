@@ -7,6 +7,6 @@ func search(): String {
     return found
 }
 
-func find(attribute: Spite.AttributeDeclaration) {
+func find(attribute: AttributeDeclaration) {
     found = attribute.name
 }

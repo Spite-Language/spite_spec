@@ -13,7 +13,7 @@ func run() {
     }
 }
 
-func fill_attribute(attribute: Spite.AttributeDeclaration, row: $row_type, index: Integer) {
+func fill_attribute(attribute: AttributeDeclaration, row: $row_type, index: Integer) {
     crash world.attributes[attribute].value[index]
     row.attributes[attribute].value = world.attributes[attribute].value[index]
 }

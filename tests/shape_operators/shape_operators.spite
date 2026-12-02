@@ -1,8 +1,8 @@
 type Addable {
-    sum: Spite.Function<Addable, Addable>
-    less_than: Spite.Function<Addable, Boolean>
-    greater_than: Spite.Function<Addable, Boolean>
-    describe: Spite.Function<String>
+    sum: Function<Addable, Addable>
+    less_than: Function<Addable, Boolean>
+    greater_than: Function<Addable, Boolean>
+    describe: Function<String>
 }
 
 var console = Console()

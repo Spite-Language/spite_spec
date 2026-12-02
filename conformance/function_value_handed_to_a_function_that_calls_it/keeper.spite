@@ -1,8 +1,8 @@
 var label = ""
 var thing: Thing? = null
-var listener: Spite.Function<Integer, Nothing>? = null
+var listener: Function<Integer, Nothing>? = null
 
-func apply(function: Spite.Function<Integer, Nothing>) {
+func apply(function: Function<Integer, Nothing>) {
     function(1)
 }
 

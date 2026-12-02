@@ -1,5 +1,5 @@
 type Step {
-    applied: Spite.Function<Integer, Integer>
+    applied: Function<Integer, Integer>
 }
 
 var steps = List<Step>()
