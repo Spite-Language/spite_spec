@@ -1,0 +1,11 @@
+var node = Node()
+
+func ALookupReadThroughAnotherObjectAfterPlacingIsProven() {
+    <Camera>
+        <Gun />
+    </Camera>
+    var gun = node.find_first(Gun)
+    crash gun
+    var sight = Sight()
+    sight.aim(gun)
+}

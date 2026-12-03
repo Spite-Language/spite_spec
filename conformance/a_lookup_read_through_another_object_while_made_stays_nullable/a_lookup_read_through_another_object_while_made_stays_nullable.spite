@@ -1,0 +1,7 @@
+var node = Node()
+
+func ALookupReadThroughAnotherObjectWhileMadeStaysNullable() {
+    <Camera>
+        <Gun />
+    </Camera>
+}
