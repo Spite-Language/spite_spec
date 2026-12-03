@@ -1,0 +1,1 @@
+spite: 'nothing_handed' answered no function (a null address), at tests/described_library_null_function/described_library_null_function.spite:9 in DescribedLibraryNullFunction.DescribedLibraryNullFunction

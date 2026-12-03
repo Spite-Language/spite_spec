@@ -11,7 +11,7 @@ type Point {
 
 type Fixture {
     add_numbers: Spite.Function<Integer, Integer, Integer>
-    cursor_position: Spite.Function<Point, Boolean>
+    cursor_position: Spite.Function<Point?, Boolean>
     text_length: Spite.Function<String, Integer>
     show_cursor: Spite.Function<Boolean, Integer>
     current_format: Spite.Function<Format>

@@ -1,0 +1,31 @@
+type Point {
+    x: Integer
+    y: Integer
+}
+
+type Rectangle {
+    left: Integer
+    top: Integer
+    right: Integer
+    bottom: Integer
+}
+
+type User32 {
+    pt_in_rectangle: Function<Rectangle?, Point, Boolean>
+}
+
+var user32 = DynamicLibrary<User32>("user32.dll")
+var console = Console()
+
+func DescribedLibraryPointInARectangle() {
+    var area: Rectangle = Area()
+    var inside: Point = Spot()
+    var outside: Point = Spot()
+    inside.x = 3
+    inside.y = 4
+    outside.x = 30
+    outside.y = 4
+    var is_inside = user32.pt_in_rectangle(area, inside)
+    var is_outside = user32.pt_in_rectangle(area, outside)
+    console.print(is_inside, is_outside)
+}
