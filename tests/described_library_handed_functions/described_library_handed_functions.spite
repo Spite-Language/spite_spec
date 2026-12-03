@@ -1,0 +1,46 @@
+type Point {
+    x: Integer
+    y: Integer
+}
+
+type Vector {
+    x: Double
+    y: Double
+    z: Double
+}
+
+type Fixture {
+    adding: Function<Function<Integer, Integer, Integer>>
+    point_making: Function<Function<Integer, Integer, Point>>
+    vector_scaling: Function<Function<Vector, Double, Vector>>
+}
+
+type Kernel32 {
+    module_handle: Function<String, Long>
+    proc_address: Function<Long, String, Function<String, Integer>>
+}
+
+var fixture = DynamicLibrary<Fixture>("tests/described_library_handed_functions/fixture.dll")
+var kernel = DynamicLibrary<Kernel32>("kernel32.dll")
+var console = Console()
+
+func DescribedLibraryHandedFunctions() {
+    var add = fixture.adding()
+    var sum = add(2, 3)
+    var make_point = fixture.point_making()
+    var point = make_point(7, 8)
+    console.print(sum, point.x, point.y)
+    var scale = fixture.vector_scaling()
+    var vector: Vector = Arrow()
+    var scaled = scale(vector, 3.0)
+    console.print(scaled.x, scaled.z)
+    var module = kernel.module_handle("kernel32.dll")
+    var measure = kernel.proc_address(module, "lstrlenA")
+    var length = measure("spite")
+    var applied = apply(add, 10, 20)
+    console.print(length, applied)
+}
+
+func apply(adding: Function<Integer, Integer, Integer>, first: Integer, second: Integer): Integer {
+    return adding(first, second)
+}

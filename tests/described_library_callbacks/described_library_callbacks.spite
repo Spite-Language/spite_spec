@@ -1,0 +1,35 @@
+type User32 {
+    enum_windows: Function<Function<Long, Long, Boolean>, Long, Boolean>
+}
+
+type CRuntime {
+    qsort: Function<List<Integer>, Long, Long, Function<Long, Long, Integer>, Nothing>
+}
+
+var user32 = DynamicLibrary<User32>("user32.dll")
+var c_runtime = DynamicLibrary<CRuntime>("msvcrt.dll")
+var console = Console()
+var windows_seen = 0
+
+func DescribedLibraryCallbacks() {
+    var listed = user32.enum_windows(counted, 0)
+    console.print(listed, windows_seen > 0)
+    var numbers = [5, 3, 9, 1]
+    c_runtime.qsort(numbers, 4, 4, compared)
+    console.print(numbers[0], numbers[1], numbers[2], numbers[3])
+}
+
+func counted(_window: Long, _context: Long): Boolean {
+    windows_seen = windows_seen + 1
+    return true
+}
+
+func compared(first: Long, second: Long): Integer {
+    var left = ForeignBytes(first, 4)
+    var right = ForeignBytes(second, 4)
+    var left_value = left.read_integer_little_endian_at(0)
+    var right_value = right.read_integer_little_endian_at(0)
+    crash left_value
+    crash right_value
+    return left_value - right_value
+}

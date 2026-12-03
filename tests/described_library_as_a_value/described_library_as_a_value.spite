@@ -1,0 +1,27 @@
+type Kernel32 {
+    lstrlen: Function<String, Integer>
+}
+
+type Measuring {
+    lstrlen: Function<String, Integer>
+}
+
+var kernel = DynamicLibrary<Kernel32>("kernel32.dll")
+var console = Console()
+
+func DescribedLibraryAsAValue() {
+    var direct = kernel.lstrlen("one")
+    var handed = length_through(kernel, "three")
+    var measure = kernel.lstrlen
+    var taken = measure("seven")
+    var libraries = List<Measuring>()
+    libraries.append(kernel)
+    var listed = libraries[0]
+    crash listed
+    var through_the_list = listed.lstrlen("eleven")
+    console.print(direct, handed, taken, through_the_list, kernel.file_name)
+}
+
+func length_through(library: Kernel32, text: String): Integer {
+    return library.lstrlen(text)
+}
