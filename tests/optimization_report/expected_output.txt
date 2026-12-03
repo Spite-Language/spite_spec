@@ -25,3 +25,4 @@ visitor with 0 tags 3
 ## Singletons other threads reach
 ## Fixed-point loops that run every pass
 ## Lookups that walk their parents
+## Setter calls in loops of writes

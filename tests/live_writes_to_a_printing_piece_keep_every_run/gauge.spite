@@ -1,0 +1,12 @@
+var console = Console()
+var _level = 0
+var parent: Meter? = null
+
+func get_level(): Integer {
+    return _level
+}
+
+func set_level(value: Integer) {
+    _level = value
+    console.print("level set to", value)
+}
