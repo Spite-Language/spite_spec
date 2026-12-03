@@ -1,0 +1,1 @@
+conformance/a_loaded_spite_folder/a_loaded_spite_folder.spite:4: error: 'spite' is reserved for the built-in Spite class, so a folder named 'spite' is not loaded by itself: load the folder around it, 'load "fixes"', whose 'spite' folder reopens the standard library
