@@ -1,8 +1,9 @@
 var console = Console()
 
-func MergedVersionsProgramWins() {
+func MergedVersionsSettledByAPatch() {
     load "../..@b561721/tests/merged_versions/.packages/engine"
     load "../..@f6bb50b/tests/merged_versions/.packages/engine"
+    load "patches/engine"
     var world = World()
     world.add_body()
     var description = world.describe()
