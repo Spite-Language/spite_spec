@@ -1,11 +1,11 @@
 var console = Console()
 var program = Program()
-var root = ".spite/load_git_two_commits_declare_differently"
+var root = ".spite/load_git_two_commits_the_last_one_wins"
 var copy_folder = ""
 var copy_label = ""
 var copy_path = ""
 
-func LoadGitTwoCommitsDeclareDifferently() {
+func LoadGitTwoCommitsTheLastOneWins() {
     reset()
     make_directory("{root}/repo")
     make_directory("{root}/repo/kit")
@@ -21,8 +21,8 @@ func LoadGitTwoCommitsDeclareDifferently() {
     write_pet(false, true)
     commit_again("union")
     var with_union = head("{root}/repo")
-    try_pair(first, with_enum)
-    try_pair(first, with_union)
+    try_pair(first, with_enum, "    pet.mood = 'angry'", "    console.print(pet.mood)")
+    try_pair(first, with_union, "    pet.shape = Triangle()", "    console.print(pet.shape.class.name)")
 }
 
 func write_pet(more_moods: Boolean, more_shapes: Boolean) {
@@ -34,7 +34,7 @@ func write_pet(more_moods: Boolean, more_shapes: Boolean) {
     if more_shapes {
         shapes = "{shapes}    Triangle\n"
     }
-    var text = "enum Mood \{\n{moods}}\n\nunion Shape \{\n{shapes}}\n\nvar mood: Mood = 'glad'\nvar shape: Shape = Circle(1)\n\nfunc show(): Mood \{\n    return mood\n}\n\nfunc shape_area(): Integer \{\n    return shape.area()\n}\n"
+    var text = "enum Mood \{\n{moods}}\n\nunion Shape \{\n{shapes}}\n\nvar mood: Mood = 'glad'\nvar shape: Shape = Circle()\n"
     write_file("{root}/repo/kit/pet.spite", text)
 }
 
@@ -46,7 +46,7 @@ func commit_again(message: String) {
     )
 }
 
-func try_pair(first: String, second: String) {
+func try_pair(first: String, second: String, change: String, shown_line: String) {
     make_directory("{root}/app")
     var lines = List<String>()
     lines.append("var console = Console()")
@@ -55,8 +55,8 @@ func try_pair(first: String, second: String) {
     lines.append("    load \"../repo@{first}/kit\"")
     lines.append("    load \"../repo@{second}/kit\"")
     lines.append("    var pet = Pet()")
-    lines.append("    var area = pet.shape_area()")
-    lines.append("    console.print(area)")
+    lines.append(change)
+    lines.append(shown_line)
     lines.append("}")
     lines.append("")
     var joined = lines.join("\n")
