@@ -1,5 +1,0 @@
-var console = Console()
-
-func ProgramUnmadeEnvironmentReadsFlag() {
-    console.print("the program ran")
-}

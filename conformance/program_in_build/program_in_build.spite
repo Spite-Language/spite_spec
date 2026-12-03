@@ -1,6 +1,0 @@
-var console = Console()
-var build = Build()
-
-func ProgramInBuild() {
-    console.print("the program is", build.program)
-}

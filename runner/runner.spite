@@ -30,6 +30,7 @@ var waiting = List<String>()
 var started_count = 0
 
 func Runner() {
+    load "../spite"
     if not environment.one_test.is_empty() {
         run_alone(environment.one_test)
         return
@@ -445,7 +446,8 @@ func documentation_output_matches(
     settings: String,
 ): Boolean {
     var working = absolute_working()
-    var windows_folder = program_folder.replace("/", "\\")
+    var project = project_in(program_folder)
+    var windows_folder = project.replace("/", "\\")
     var at = "{working}\\{windows_folder}"
     var command = "{settings}cd /d \"{at}\" && \"{at}\\.spite\\build\\{name}.exe\" <nul 2>&1"
     var no_arguments = List<String>()
@@ -584,8 +586,10 @@ func builds_the_same_elsewhere(folder: String, copy: String, flags: String): Boo
 }
 
 func same_bytes(folder: String, copy: String, elsewhere: String, built_name: String): Boolean {
-    var windows_copy = copy.replace("/", "\\")
-    var windows_elsewhere = elsewhere.replace("/", "\\")
+    var copy_project = project_in(copy)
+    var elsewhere_project = project_in(elsewhere)
+    var windows_copy = copy_project.replace("/", "\\")
+    var windows_elsewhere = elsewhere_project.replace("/", "\\")
     var first = "{windows_copy}\\.spite\\build\\{built_name}"
     var second = "{windows_elsewhere}\\.spite\\build\\{built_name}"
     var no_arguments = List<String>()
@@ -606,11 +610,9 @@ func source_is_unchanged(folder: String, copy: String): Boolean {
     if not asked.exists() {
         return true
     }
-    var parts = folder.split("/")
-    var name = parts.last()
-    crash name
-    var written = optional_text(folder, "{name}.spite")
-    var compiled = optional_text(copy, "{name}.spite")
+    var entry = entry_of(folder)
+    var written = optional_text(folder, entry)
+    var compiled = optional_text(copy, entry)
     if written == compiled {
         return true
     }
@@ -620,7 +622,8 @@ func source_is_unchanged(folder: String, copy: String): Boolean {
 
 func compiling_in(copy: String, flags: String): String {
     var working = absolute_working()
-    var windows_copy = copy.replace("/", "\\")
+    var project = project_in(copy)
+    var windows_copy = project.replace("/", "\\")
     var windows_compiler = compiler.replace("/", "\\")
     var library_given = library_flag(working, flags)
     return "cd /d \"{working}\\{windows_copy}\" && \"{working}\\{windows_compiler}\"{library_given}"
@@ -630,6 +633,28 @@ func library_flag(working: String, flags: String): String {
     fallback not flags.contains("--standard-library-path")
     var forward = working.replace("\\", "/")
     return " \"--standard-library-path={forward}/{library}\""
+}
+
+# ../README.md#a-program-beside-its-spite-folder
+func project_in(place: String): String {
+    var directory = folder_at(place)
+    var name = directory.folder_name
+    var nested = file_at("{place}/{name}/{name}.spite")
+    if nested.exists() {
+        return "{place}/{name}"
+    }
+    return place
+}
+
+# ../README.md#a-program-beside-its-spite-folder
+func entry_of(folder: String): String {
+    var directory = folder_at(folder)
+    var name = directory.folder_name
+    var project = project_in(folder)
+    if project == folder {
+        return "{name}.spite"
+    }
+    return "{name}/{name}.spite"
 }
 
 func absolute_working(): String {
@@ -764,10 +789,8 @@ func check_formatted_once(folder: String, copy: String, flags: String) {
 }
 
 func source_is_as_expected(folder: String, copy: String): Boolean {
-    var parts = folder.split("/")
-    var name = parts.last()
-    crash name
-    var entry_is_right = source_matches(folder, copy, "{name}.spite", "expected_source.txt")
+    var entry = entry_of(folder)
+    var entry_is_right = source_matches(folder, copy, entry, "expected_source.txt")
     fallback entry_is_right
     var others = optional_text(folder, "expected_other_sources.txt")
     var paths = others.split("\n")
@@ -870,8 +893,10 @@ func mirrored(folder: String, copy: String): Boolean {
 }
 
 func build_moved_back(copy: String, folder: String): Boolean {
-    var windows_copy = copy.replace("/", "\\")
-    var windows_folder = folder.replace("/", "\\")
+    var copy_project = project_in(copy)
+    var folder_project = project_in(folder)
+    var windows_copy = copy_project.replace("/", "\\")
+    var windows_folder = folder_project.replace("/", "\\")
     var no_arguments = List<String>()
     var moving = Process(
         "robocopy {windows_copy}\\.spite\\build {windows_folder}\\.spite\\build /MIR /NFL /NDL /NJH /NJS /NP 2>&1",
@@ -912,7 +937,8 @@ func expected_text(folder: String, name: String): String? {
 func executable_of(folder: String): String {
     var directory = folder_at(folder)
     var name = directory.folder_name
-    var windows_folder = folder.replace("/", "\\")
+    var project = project_in(folder)
+    var windows_folder = project.replace("/", "\\")
     return "{windows_folder}\\.spite\\build\\{name}.exe"
 }
 

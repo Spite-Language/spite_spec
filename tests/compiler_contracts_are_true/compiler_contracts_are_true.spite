@@ -1,5 +1,5 @@
 var console = Console()
-var root = "../spite_compiler"
+var root = "../spite_compiler/compiler"
 var broken = 0
 var stages = [
     "abstract_syntax_tree"
@@ -29,7 +29,7 @@ func CompilerContractsAreTrue() {
 
 func declared_flags(): List<String> {
     var flags = List<String>()
-    var file_path: Path? = "{root}/spite/environment.spite"
+    var file_path: Path? = "{root}/../spite/environment.spite"
     crash file_path
     var file = File(file_path)
     var text = file.read_as_string()

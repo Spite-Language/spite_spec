@@ -45,6 +45,18 @@ A test shares no file with another, so it can be read, changed or moved without 
 conformance program ported from the old repository keeps the old error text exactly: the new compiler must
 write the same words, and a conformance test that fails is a part of the port still to do.
 
+### A program beside its `spite` folder
+
+A test that reopens the standard library holds its program one level down, with the `spite` folder it loads beside
+it, as every program does ([packages.md](../spite_documentation/packages.md#the-spite-folder-beside-the-program)):
+
+    tests/<name>/<name>/<name>.spite          the program, whose entry loads "../spite"
+    tests/<name>/spite/environment.spite      its reopenings of the library
+    tests/<name>/expected_output.txt          the expected files stay in the test's folder
+
+The runner compiles `tests/<name>/<name>/` whenever it holds `<name>.spite`, and `tests/<name>/` otherwise; the copy
+holds the whole test folder, so the `spite` folder stays the test's own and is never shared between tests.
+
 ### A fixed program is compiled again
 
 A test whose compile prints a `fixed:` line is compiled again in its copy, which now holds the rewritten source. The
@@ -100,6 +112,9 @@ rules are the documentation's:
 - A fenced `gdscript` or `spite` block with `title=<name>/<file>` is a file of the program `<name>`; the block marked
   `entry` is its entry file, and the blocks that follow it with the same name are more of its files. An untitled
   block is a fragment and is skipped.
+- A block titled `spite/<file>` is a file of the `spite` folder beside the next program on the page, which loads it
+  with `load "../spite"`; that program is written out one level down (`.spite/docs/<name>/<name>/`, with
+  `.spite/docs/<name>/spite/` beside it), so each program's `spite` folder is its own.
 - Its `entry` block may say `error` (it must be refused), `build=key:value,...` (the flags `--key=value` it is
   compiled with) and `vars=key:value,...` (the settings `KEY=value` it is compiled and run with).
 - An `output` or `diagnostic` block right below the program's last file, with nothing but blank lines between, is

@@ -1,6 +1,0 @@
-var console = Console()
-var environment = Environment()
-
-func ProgramSettingNamedLikeACompilerOption() {
-    console.print("optimized", environment.optimized, "check", environment.check)
-}

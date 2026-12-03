@@ -1,6 +1,0 @@
-var console = Console()
-
-func NewSpiteClass() {
-    var wrench = Spite.Gadget("wrench")
-    console.print(wrench.name)
-}

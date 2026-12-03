@@ -1,7 +1,0 @@
-var console = Console()
-
-func ShadowedFunctionInAReopening() {
-    var number = 4
-    var twice = number.doubled()
-    console.print(twice)
-}

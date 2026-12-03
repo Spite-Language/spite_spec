@@ -1,6 +1,0 @@
-var console = Console()
-var environment = Environment()
-
-func KebabSetting() {
-    console.print("player", environment.player_name, "hard mode", environment.hard_mode)
-}

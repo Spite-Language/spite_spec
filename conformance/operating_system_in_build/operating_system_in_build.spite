@@ -1,6 +1,0 @@
-var console = Console()
-var build = Build()
-
-func OperatingSystemInBuild() {
-    console.print("compiling on", build.operating_system)
-}

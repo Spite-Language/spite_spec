@@ -1,6 +1,0 @@
-var console = Console()
-var environment = Environment()
-
-func ProgramsSettingDefault() {
-    console.print(environment.serve, environment.workers, environment.region)
-}
