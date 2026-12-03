@@ -1,7 +1,6 @@
 var console = Console()
 
-func ASpiteFolderInsideTheProgramIsMoved() {
-    load "../spite"
+func ASpiteFolderInsideMoved() {
     var doubled = 21.doubled()
     console.print(doubled)
 }

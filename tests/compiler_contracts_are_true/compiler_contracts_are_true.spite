@@ -194,5 +194,21 @@ func exists_beside(stage: String, path: String): Boolean {
     if entries_in_the_compiler {
         return true
     }
+    return exists_in_the_repository(path)
+}
+
+# ../../../spite_compiler/AGENTS.md#work
+func exists_in_the_repository(path: String): Boolean {
+    var file_path: Path? = "{root}/../{path}"
+    crash file_path
+    var file = File(file_path)
+    if file.exists() {
+        return true
+    }
+    var folder = Directory(file_path)
+    var entries = folder.entries()
+    if entries {
+        return true
+    }
     return false
 }

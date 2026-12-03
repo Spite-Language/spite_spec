@@ -1,6 +1,6 @@
 var console = Console()
 
-func APackageReopensTheLibraryFromTheSpiteFolderBesideIt() {
+func APackagesSiblingSpite() {
     load "../packages/engine"
     var engine = Engine()
     var started = engine.started()

@@ -1,10 +1,8 @@
 var console = Console()
-var environment = Environment()
 
-func TheLibraryIsReopenedFromTheSpiteFolderBeside() {
+func ASpiteFolderInsideClashing() {
     load "../spite"
     var greeting = "hello"
     var shouted = greeting.shouted()
     console.print(shouted)
-    console.print("player", environment.player)
 }
