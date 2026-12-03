@@ -1,0 +1,6 @@
+var node = Node()
+
+func Gun() {
+    var sight = Sight()
+    sight.aim(this)
+}

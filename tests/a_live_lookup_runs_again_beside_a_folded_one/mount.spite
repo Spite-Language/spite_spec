@@ -1,0 +1,14 @@
+var node = Node()
+var console = Console()
+
+func Mount() {
+    var camera = node.closest(Camera)
+    <Label camera={camera} />
+}
+
+func report() {
+    var label = node.find_first(Label)
+    crash label
+    fallback label.camera
+    console.print("the mount's label sees zoom", label.camera.zoom)
+}
