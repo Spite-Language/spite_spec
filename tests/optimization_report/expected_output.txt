@@ -24,3 +24,4 @@ visitor with 0 tags 3
 - [tests/optimization_report/optimization_report.spite:75](../../optimization_report.spite#L75): a loop over the positions of a `List<String>` runs in order: it reads a `String` it does not own, which could be another pass's element
 ## Singletons other threads reach
 ## Fixed-point loops that run every pass
+## Setter calls in loops of writes
