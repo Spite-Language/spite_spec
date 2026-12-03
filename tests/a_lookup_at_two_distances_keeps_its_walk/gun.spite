@@ -1,0 +1,8 @@
+var node = Node()
+var console = Console()
+
+func aim() {
+    var camera = node.closest(Camera)
+    var parent = node.parent
+    console.print("zoom", camera.zoom, "under the camera", parent === camera)
+}

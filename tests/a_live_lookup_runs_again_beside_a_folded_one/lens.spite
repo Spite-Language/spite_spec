@@ -1,0 +1,7 @@
+var node = Node()
+var console = Console()
+
+func report() {
+    var camera = node.closest(Camera)
+    console.print("the lens sees zoom", camera.zoom)
+}

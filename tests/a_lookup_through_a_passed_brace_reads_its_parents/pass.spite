@@ -1,0 +1,12 @@
+var node = Node()
+var console = Console()
+
+func report() {
+    var camera = node.closest(Camera)
+    var orbit = node.closest(Orbit)
+    var program = node.closest(ALookupThroughAPassedBraceReadsItsParents)
+    var above = node.parent
+    console.print("zoom", camera.zoom, "parent is the camera", above === camera)
+    var orbit_above = orbit.node.parent
+    console.print("the orbit is under the program", orbit_above === program)
+}

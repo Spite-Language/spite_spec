@@ -1,0 +1,13 @@
+var node = Node()
+var console = Console()
+
+func aim() {
+    var camera = node.closest(Camera)
+    var stand = node.closest(Stand)
+    var program = node.closest(ALookupAtOneDistanceReadsItsParents)
+    console.print("zoom", camera.zoom, "height", stand.height)
+    var parent = node.parent
+    console.print("parent is the stand", parent === stand)
+    var root = node.root
+    console.print("root is the program", root === program)
+}
