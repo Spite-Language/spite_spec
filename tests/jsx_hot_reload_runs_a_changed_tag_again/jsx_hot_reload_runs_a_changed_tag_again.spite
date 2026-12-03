@@ -24,6 +24,12 @@ func JsxHotReloadRunsAChangedTagAgain() {
     console.print("width", now.width)
     console.print("the same box:", now === box)
     write_the_shelf(30)
+    waited = 0
+    while generation < 2 and waited < _most_waits {
+        program.sleep(fifty_milliseconds)
+        generation = reload.generation()
+        waited = waited + 1
+    }
 }
 
 func make_a_spare() {
