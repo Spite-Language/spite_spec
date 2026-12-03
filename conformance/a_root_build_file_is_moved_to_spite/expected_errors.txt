@@ -1,0 +1,1 @@
+conformance/a_root_build_file_is_moved_to_spite/build.spite: fixed: 'build.spite' was the program's own class 'ARootBuildFileIsMovedToSpite.Build', so its settings were never read, since a file named like a class of the standard library makes a class of its own; moved it to 'spite/build.spite', which reopens Build
