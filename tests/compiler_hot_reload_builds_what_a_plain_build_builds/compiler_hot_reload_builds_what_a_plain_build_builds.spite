@@ -2,7 +2,7 @@ var console = Console()
 var program = Program()
 var folder = ".spite/hot_reload_keeps"
 
-func CompilerHotReloadKeepsUnusedFunctions() {
+func CompilerHotReloadBuildsWhatAPlainBuildBuilds() {
     write_the_program()
     var here = program.working_directory()
     crash here

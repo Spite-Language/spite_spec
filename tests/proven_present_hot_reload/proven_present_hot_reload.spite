@@ -4,9 +4,5 @@ var target: Monster? = Monster("ogre")
 func ProvenPresentHotReload() {
     var shown: Monster? = Monster("troll")
     console.print(shown.name)
-    if target {
-        console.print(target.name)
-    } else {
-        console.print("gone")
-    }
+    console.print(target.name)
 }

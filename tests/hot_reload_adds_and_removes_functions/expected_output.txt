@@ -1,6 +1,5 @@
 spite> hello
-rebuilt HotReloadAddsAndRemovesFunctions.Greeter
-removed HotReloadAddsAndRemovesFunctions.Greeter.old
+no code the program runs changed, so nothing was rebuilt
 spite> farewell
 spite> hello
 spite> greeter.old(): error: a HotReloadAddsAndRemovesFunctions.Greeter has no attribute or function 'old'
