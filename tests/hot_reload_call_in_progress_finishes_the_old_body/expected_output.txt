@@ -1,5 +1,5 @@
 old body begins
-spite: rebuilt HotReloadCallInProgressFinishesTheOldBody.Greeter
+spite: rebuilt HotReloadCallInProgressFinishesTheOldBody.Greeter, File
 old body ends
 which: new
 new body
