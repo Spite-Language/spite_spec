@@ -4,7 +4,7 @@ union Pet {
 
 var console = Console()
 
-func RepeatedStaysInItsRoot() {
+func ARepeatInALoadedFolderIsLeftToIt() {
     var cat = Cat()
     load "kitchen"
     var pan = Pan()

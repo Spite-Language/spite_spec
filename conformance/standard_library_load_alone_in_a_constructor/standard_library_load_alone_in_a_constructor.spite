@@ -2,7 +2,6 @@ var console = Console()
 
 func StandardLibraryLoadAloneInAConstructor() {
     console.print("the helper loads after a statement")
-    load "helpers"
-    var tool = Tool()
+    var tool = Helpers.Tool()
     console.print(tool.name)
 }

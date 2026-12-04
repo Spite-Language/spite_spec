@@ -1,5 +1,5 @@
 union Pet {
-    Cat
+    ClassesRepeatedUnionAfterOtherStatementsIsWritten.Cat
 }
 
 func take(pet: Pet): String {

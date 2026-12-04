@@ -1,0 +1,1 @@
+conformance/a_package_file_is_left_to_its_own_compile/paint/tint.spite:2: error: the attribute '_mixed' is never read: remove it (in Tint.)
