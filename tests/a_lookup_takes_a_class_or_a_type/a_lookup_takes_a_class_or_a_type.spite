@@ -1,0 +1,41 @@
+type Loaded {
+    loaded: Boolean
+}
+
+type Zoomed {
+    zoom: Integer
+}
+
+var console = Console()
+
+func ALookupTakesAClassOrAType() {
+    var camera = Camera()
+    var lens = Lens()
+    var gun = Gun()
+    var other = Gun()
+    camera.node.append(lens)
+    lens.node.append(gun)
+    lens.node.append(other)
+    var by_class = gun.node.closest(Camera)
+    crash by_class
+    var by_type = gun.node.closest(Zoomed)
+    crash by_type
+    console.print("closest", by_class.zoom, by_type.zoom)
+    var zoomed_above = gun.node.parents(Zoomed)
+    var cameras_above = gun.node.parents(Camera)
+    var zoomed_count = zoomed_above.count()
+    var camera_count = cameras_above.count()
+    console.print("above", zoomed_count, camera_count)
+    var zoomed_below = camera.node.find(Zoomed)
+    var first_zoomed = camera.node.find_first(Zoomed)
+    crash first_zoomed
+    var below_count = zoomed_below.count()
+    console.print("below", below_count, first_zoomed.zoom)
+    var guns = lens.node.children_of(Gun)
+    var loaded = lens.node.children_of(Loaded)
+    var gun_count = guns.count()
+    var loaded_count = loaded.count()
+    console.print("children", gun_count, loaded_count)
+    var top = gun.node.root
+    console.print("root is the camera", top === camera)
+}

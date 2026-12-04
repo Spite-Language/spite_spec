@@ -1,2 +1,2 @@
-var node = Node()
+var node = Node(this)
 var count = 0

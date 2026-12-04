@@ -1,1 +1,1 @@
-var node = Node()
+var node = Node(this)
