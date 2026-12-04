@@ -1,5 +1,5 @@
 union Pet {
-    Cat
+    ARepeatInALoadedFolderIsLeftToIt.Cat
 }
 
 func cooked(_pet: Pet): String {

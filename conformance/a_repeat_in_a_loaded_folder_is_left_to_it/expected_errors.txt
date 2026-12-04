@@ -1,0 +1,1 @@
+conformance/a_repeat_in_a_loaded_folder_is_left_to_it/kitchen/pan.spite:1: error: 'union Pet' is declared with the same content by 'Kitchen.Pan' and 'Kitchen.Pot', in files the compiler does not write: move it to the class of their folder, 'Kitchen' by hand, where every class inside it names it plainly (in Kitchen.Pan)

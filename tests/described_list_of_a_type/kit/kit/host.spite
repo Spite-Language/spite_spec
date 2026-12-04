@@ -7,6 +7,6 @@ var root: $root_type
 func Host(new_title: String, new_root: $root_type) {
     title = new_title
     root = new_root
-    var binding = Binding<Page>()
+    var binding = Binding<DescribedListOfAType.Page>()
     drivers.append(binding)
 }

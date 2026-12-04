@@ -1,5 +1,5 @@
 union Pet {
-    Cat
+    ClassesRepeatedUnionTwoRootsStayApart.Cat
 }
 
 func cooked(_pet: Pet): String {
