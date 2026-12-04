@@ -1,0 +1,33 @@
+var node = Node(this)
+var console = Console()
+var shown = false
+
+func AnEmptySetAfterADroppedObjectIsForgotten() {
+    <Shelf>
+        if shown {
+            <Bloom />
+        }
+    </Shelf>
+    report()
+    var shelf = node.find_first(Shelf)
+    crash shelf
+    shelf.wide = false
+    report()
+    shown = true
+    report()
+}
+
+func report() {
+    var left = node.find_first(Left)
+    crash left
+    var names = List<String>()
+    var index = 0
+    var children = left.node.children
+    while index < children.count() {
+        var child = children[index]
+        names.append(child.class.name)
+        index = index + 1
+    }
+    var joined = names.join(" ")
+    console.print("left [{joined}]")
+}

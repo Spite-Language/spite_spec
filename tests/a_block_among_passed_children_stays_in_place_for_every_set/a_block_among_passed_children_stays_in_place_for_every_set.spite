@@ -13,6 +13,7 @@ func ABlockAmongPassedChildrenStaysInPlaceForEverySet() {
     report()
     var lamps = node.find(Lamp)
     var first = lamps[0]
+    crash first
     first.lit = 7
     shown = true
     report()
