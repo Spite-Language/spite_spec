@@ -20,7 +20,6 @@ func strongest_health(): Integer {
     var index = 0
     while index < monsters.count() {
         var monster = monsters[index]
-        crash monster
         if monster.health > best {
             best = monster.health
         }
