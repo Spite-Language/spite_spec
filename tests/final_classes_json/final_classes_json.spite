@@ -6,7 +6,7 @@ func FinalClassesJson() {
     var writer = JsonWriter<Order>()
     var text = writer.write(order)
     console.print(text)
-    var template_path: Path? = "{build.program}/.spite/final_classes_json/json_writer.spite"
+    var template_path: Path? = "{build.program}/.spite/final_classes_json/library/json_writer.spite"
     crash template_path
     var template = File(template_path)
     var template_text = template.read_as_string()

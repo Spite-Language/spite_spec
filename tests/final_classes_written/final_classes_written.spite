@@ -16,7 +16,7 @@ func FinalClassesWritten() {
     crash text
     var trimmed = text.trim()
     console.print(trimmed)
-    var listed_path: Path? = "{build.program}/.spite/final_classes_written/list.spite"
+    var listed_path: Path? = "{build.program}/.spite/final_classes_written/library/list.spite"
     crash listed_path
     var listed = File(listed_path)
     var is_listed = listed.exists()

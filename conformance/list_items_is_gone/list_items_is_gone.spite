@@ -2,5 +2,6 @@ var console = Console()
 
 func ListItemsIsGone() {
     var numbers = Items<Integer>()
-    console.print(numbers.count())
+    var count = numbers.count()
+    console.print(count)
 }
