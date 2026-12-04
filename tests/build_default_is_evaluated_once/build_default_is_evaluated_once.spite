@@ -1,7 +1,0 @@
-var build = Build()
-var console = Console()
-
-func BuildDefaultIsEvaluatedOnce() {
-    console.print("tickets", build.first_ticket, build.second_ticket)
-    console.print("read again", build.first_ticket, build.second_ticket)
-}

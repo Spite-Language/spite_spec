@@ -1,8 +1,0 @@
-var console = Console()
-
-func ALoadedSpiteFolder() {
-    load "fixes/spite"
-    var greeting = "hello"
-    var shouted = greeting.shouted()
-    console.print(shouted)
-}

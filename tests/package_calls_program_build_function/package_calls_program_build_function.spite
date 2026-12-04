@@ -1,8 +1,0 @@
-var console = Console()
-
-func PackageCallsProgramBuildFunction() {
-    load "engine"
-    var finder = Finder()
-    var folder = finder.where_from()
-    console.print("the engine looks in", folder)
-}

@@ -1,7 +1,0 @@
-var console = Console()
-
-func MachineryClassReopened() {
-    var count = 1
-    crash count > 0
-    console.print(count)
-}

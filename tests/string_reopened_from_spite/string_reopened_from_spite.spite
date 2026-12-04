@@ -1,7 +1,0 @@
-var console = Console()
-
-func StringReopenedFromSpite() {
-    var greeting = "hi"
-    var loud = greeting.shouted()
-    console.print(loud)
-}

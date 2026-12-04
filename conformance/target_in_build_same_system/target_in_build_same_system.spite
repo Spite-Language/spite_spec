@@ -1,6 +1,0 @@
-var console = Console()
-var build = Build()
-
-func TargetInBuildSameSystem() {
-    console.print("target", build.target_operating_system)
-}

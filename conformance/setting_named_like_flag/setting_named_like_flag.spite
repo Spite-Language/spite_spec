@@ -1,6 +1,0 @@
-var console = Console()
-var environment = Environment()
-
-func SettingNamedLikeFlag() {
-    console.print(environment.player_name, environment.player_count)
-}

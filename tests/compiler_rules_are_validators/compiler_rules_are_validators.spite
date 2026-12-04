@@ -1,5 +1,5 @@
 var console = Console()
-var root = "../spite_compiler"
+var root = "../spite_compiler/compiler"
 var broken = 0
 var _lines_from_an_error_to_its_exit = 3
 var _problems_of_the_deciding_validator = 3

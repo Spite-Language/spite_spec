@@ -1,9 +1,0 @@
-var console = Console()
-var reporter = Reporter()
-var other = Other()
-
-func ClassesStatelessSingletonAskedAfterExitInspectable() {
-    reporter.start()
-    other.start()
-    console.print("done")
-}

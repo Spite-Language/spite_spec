@@ -3,6 +3,8 @@ var line = 0
 var name = ""
 var file_names = List<String>()
 var file_texts = List<String>()
+var beside_names = List<String>()
+var beside_texts = List<String>()
 var entry = ""
 var flags = ""
 var variables = ""
@@ -19,6 +21,12 @@ func holds_file(relative: String): Boolean {
 func add_file(relative: String, text: String) {
     file_names.append(relative)
     file_texts.append(text)
+}
+
+# ../README.md#the-documentations-programs
+func add_beside_file(relative: String, text: String) {
+    beside_names.append(relative)
+    beside_texts.append(text)
 }
 
 func where(): String {

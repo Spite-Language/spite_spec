@@ -8,6 +8,9 @@ var _current = Dictionary<String, DocumentationProgram>()
 var _last: DocumentationProgram? = null
 var _lines = List<String>()
 var _previous_end = -1
+var _beside_names = List<String>()
+var _beside_texts = List<String>()
+var _beside_folder = "spite"
 
 func read_pages(root: String) {
     var folder = folder_at(root)
@@ -65,6 +68,8 @@ func read_page(page: String, text: String) {
     _last = null
     _lines = text.lines()
     _previous_end = -1
+    _beside_names = List<String>()
+    _beside_texts = List<String>()
     var index = 0
     while index < _lines.count() {
         var line = _lines[index]
@@ -214,14 +219,34 @@ func take_spite_block(opening: Integer, information: String, text: String) {
         relative = ""
     }
     crash relative
+    if folder == _beside_folder {
+        _beside_names.append(relative)
+        _beside_texts.append(text)
+        return
+    }
     var program = program_for(folder, relative, opening)
     program.add_file(relative, text)
+    take_the_beside_files(program)
     if is_entry {
         program.entry = relative
         program.line = opening + 1
         read_entry_words(program, words)
     }
     _last = program
+}
+
+# ../README.md#the-documentations-programs
+func take_the_beside_files(program: DocumentationProgram) {
+    var index = 0
+    while index < _beside_names.count() {
+        var relative = _beside_names[index]
+        var text = _beside_texts[index]
+        crash text
+        program.add_beside_file(relative, text)
+        index = index + 1
+    }
+    _beside_names = List<String>()
+    _beside_texts = List<String>()
 }
 
 func program_for(folder: String, relative: String, opening: Integer): DocumentationProgram {
@@ -336,10 +361,22 @@ func write_out() {
 }
 
 func write_program(program: DocumentationProgram) {
-    var folder = "{programs_folder}/{program.name}"
+    var outer = "{programs_folder}/{program.name}"
+    var folder = outer
+    if not program.beside_names.is_empty() {
+        folder = "{outer}/{program.name}"
+    }
     var expected = "{expected_folder}/{program.name}"
     make_folders(folder)
     make_folders(expected)
+    var beside_index = 0
+    while beside_index < program.beside_names.count() {
+        var beside_relative = program.beside_names[beside_index]
+        var beside_text = program.beside_texts[beside_index]
+        crash beside_text
+        write_text("{outer}/{_beside_folder}/{beside_relative}", beside_text)
+        beside_index = beside_index + 1
+    }
     var index = 0
     while index < program.file_names.count() {
         var relative = program.file_names[index]
