@@ -1,1 +1,0 @@
-conformance/a_passed_child_reading_a_loop_counter_is_refused/a_passed_child_reading_a_loop_counter_is_refused.spite:7: error: the children of '<Orbit>' are made where its brace places them, and they read 'index', a local given inside a block, which cannot be given again there: keep it in an attribute of 'APassedChildReadingALoopCounterIsRefused'

@@ -1,11 +1,14 @@
-var node = Node()
+var node = Node(this)
 var console = Console()
 
-func APassedChildReadingALoopCounterIsRefused() {
+func APassedChildReadingALocalOfUnknownTypeIsRefused() {
+    var values = [3, 4]
     var index = 0
     while index < 2 {
+        var value = values[index]
+        crash value
         <Orbit>
-            <Note number={index} />
+            <Note number={value} />
         </Orbit>
         index = index + 1
     }

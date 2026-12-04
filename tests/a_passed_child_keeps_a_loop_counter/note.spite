@@ -1,0 +1,3 @@
+var node = Node(this)
+var number = 0
+var label = ""

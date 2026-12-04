@@ -1,0 +1,22 @@
+var node = Node(this)
+var console = Console()
+var glow = 1
+
+func TwoBracesRunThePropsAgainOnEverySet() {
+    <Twin>
+        <Bloom intensity={glow} />
+    </Twin>
+    report()
+    glow = 4
+    report()
+}
+
+func report() {
+    var blooms = node.find(Bloom)
+    var index = 0
+    while index < blooms.count() {
+        var bloom = blooms[index]
+        console.print("bloom", index, bloom.intensity)
+        index = index + 1
+    }
+}
