@@ -1,6 +1,6 @@
 var console = Console()
-var ledger = Ledger()
 
 func SingletonFunction() {
+    var ledger = Ledger()
     console.print(ledger.total)
 }
