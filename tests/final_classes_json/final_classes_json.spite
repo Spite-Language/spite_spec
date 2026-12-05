@@ -12,7 +12,8 @@ func FinalClassesJson() {
     var template_text = template.read_as_string()
     crash template_text
     var template_lines = template_text.split("\n")
-    var first_line = template_lines[0]
+    var first_line = template_lines.find(is_a_generic_line)
+    crash first_line
     console.print("the generic class is printed once:", first_line)
     var instance_path: Path? = "{build.program}/.spite/final_classes_json/instantiated/json_writer_final_classes_json_order.spite"
     crash instance_path
@@ -23,4 +24,8 @@ func FinalClassesJson() {
     var instance_first = instance_lines[0]
     var shows_the_type = instance_text.contains("write(value: FinalClassesJson.Order?): String")
     console.print("the JsonWriter<Order> copy is printed as a type:", instance_first, shows_the_type)
+}
+
+func is_a_generic_line(line: String): Boolean {
+    return line.starts_with("generic ")
 }

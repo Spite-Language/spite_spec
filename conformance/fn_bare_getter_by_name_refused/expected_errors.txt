@@ -1,1 +1,2 @@
-conformance/fn_bare_getter_by_name_refused/meter.spite:8: error: 'get_largest' is what reading 'largest' calls: write 'largest' (in FnBareGetterByNameRefused.Meter.show)
+conformance/fn_bare_getter_by_name_refused/meter.spite:8: fixed: 'get_largest()' is what reading it calls; wrote 'largest' (in FnBareGetterByNameRefused.Meter.show)
+conformance/fn_bare_getter_by_name_refused/meter.spite:9: error: '"{largest_seen}"' is a text of one value and nothing else: return the value directly, 'return largest_seen' (in Meter.show)
