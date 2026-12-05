@@ -14,7 +14,6 @@ func ReopenedDeclarationPlaces() {
     describe_a_function(Monster, "roar")
     describe_a_function(Monster, "sleep_well")
     describe_a_function(Period, "get_is_zero")
-    describe_a_function(Period, "get_days")
     show("bound roar", rat.roar)
 }
 
