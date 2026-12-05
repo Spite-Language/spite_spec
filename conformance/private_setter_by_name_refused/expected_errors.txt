@@ -1,3 +1,1 @@
 conformance/private_setter_by_name_refused/door.spite:10: fixed: '_set_open(true)' is what writing it calls; wrote '_open = true' (in PrivateSetterByNameRefused.Door.open_it)
-conformance/private_setter_by_name_refused/door.spite:1: fixed: the attribute '_open' was never read, and making it does nothing; removed it (in Door.)
-conformance/private_setter_by_name_refused/door.spite:5: error: 'attributes["_open"]' names '_open', and PrivateSetterByNameRefused.Door has no attribute '_open' (in PrivateSetterByNameRefused.Door._set_open)
