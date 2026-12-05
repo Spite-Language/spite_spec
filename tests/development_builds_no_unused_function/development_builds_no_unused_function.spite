@@ -1,7 +1,7 @@
 var console = Console()
 var program = Program()
 
-func DevelopmentKeepsFunctions() {
+func DevelopmentBuildsNoUnusedFunction() {
     var keeper = Keeper()
     var used = keeper.used()
     console.print(used)
@@ -15,6 +15,6 @@ func DevelopmentKeepsFunctions() {
     var map = File(map_path)
     var text = map.read_as_string()
     crash text
-    var kept = text.contains("\tDevelopmentKeepsFunctions.Keeper.unused")
+    var kept = text.contains("\tDevelopmentBuildsNoUnusedFunction.Keeper.unused")
     console.print("unused kept", kept)
 }

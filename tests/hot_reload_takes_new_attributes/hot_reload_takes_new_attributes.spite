@@ -2,7 +2,7 @@ var console = Console()
 var build = Build()
 var counter = Counter()
 
-func HotReloadRefusesNewAttributes() {
+func HotReloadTakesNewAttributes() {
     counter.add(2)
     var file_path: Path? = "{build.program}/counter.spite"
     crash file_path
