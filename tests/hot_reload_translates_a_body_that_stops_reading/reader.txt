@@ -14,21 +14,29 @@ func Reader() {
         waited = waited + 1
     }
     console.print("the compile server listens")
-    write_panel("goodbye")
-    waited = 0
+    write_panel("\"goodbye\"")
+    var now = lit_after(first)
+    console.print(now)
+    panel.status = "set later"
+    console.print(lit_now())
+    write_panel("status")
+    var back = lit_after(now)
+    console.print(back)
+    var told = log_text()
+    var lines = told.split("\n")
+    lines.each(print_an_answer)
+}
+
+func lit_after(before: String): String {
+    var fifty_milliseconds = Duration(50, 'milliseconds')
+    var waited = 0
     var now = lit_now()
-    while now == first and waited < _most_waits {
+    while now == before and waited < _most_waits {
         program.sleep(fifty_milliseconds)
         now = lit_now()
         waited = waited + 1
     }
-    console.print(now)
-    panel.status = "set later"
-    var after = lit_now()
-    console.print(after)
-    var told = log_text()
-    var lines = told.split("\n")
-    lines.each(print_an_answer)
+    return now
 }
 
 func lit_now(): String {
@@ -66,11 +74,11 @@ func log_text(): String {
     return text
 }
 
-func write_panel(word: String) {
+func write_panel(answered: String) {
     var file_path: Path? = "{build.program}/panel.spite"
     crash file_path
     var file = File(file_path)
-    var text = "var node = Node(this)\nvar status = \"hello\"\n\nfunc Panel() \{\n    <Lamp lit=\{shown()} />\n}\n\nfunc shown(): String \{\n    return \"{word}\"\n}\n"
+    var text = "var node = Node(this)\nvar status = \"hello\"\n\nfunc Panel() \{\n    <Lamp lit=\{shown()} />\n}\n\nfunc shown(): String \{\n    return {answered}\n}\n"
     var written = file.write_string(text)
     if not written {
         console.print("panel.spite could not be written")
