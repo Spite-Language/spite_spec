@@ -6,5 +6,9 @@ func ThisFunctionCall() {
 }
 
 func label(): String {
-    return this.to_string()
+    return this.shown()
+}
+
+func shown(): String {
+    return "shown"
 }

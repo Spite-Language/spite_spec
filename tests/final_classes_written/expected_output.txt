@@ -1,6 +1,7 @@
 gold
 marked true
 # ../../badge.spite
+
 var name: String
 
 # ../../badge.spite

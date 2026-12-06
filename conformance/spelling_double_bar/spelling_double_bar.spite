@@ -3,5 +3,5 @@ var console = Console()
 func SpellingDoubleBar() {
     var cost = 3
     var done = true || false
-    console.print(cost)
+    console.print(cost, done)
 }

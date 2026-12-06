@@ -1,0 +1,13 @@
+enum Phase {
+    'idle'
+    'angry'
+}
+
+var held: Phase? = null
+var console = Console()
+
+func DeclaredTypeWithArgumentsOnAnAttribute() {
+    if held {
+        console.print(held)
+    }
+}
