@@ -1,0 +1,10 @@
+var node = Node(this)
+
+func Twin() {
+    <Box>
+        {children}
+    </Box>
+    <Box>
+        {children}
+    </Box>
+}
