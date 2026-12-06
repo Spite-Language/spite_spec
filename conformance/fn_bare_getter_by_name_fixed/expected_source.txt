@@ -1,6 +1,6 @@
 var console = Console()
 
-func FnBareGetterByNameRefused() {
+func FnBareGetterByNameFixed() {
     var meter = Meter()
     var shown = meter.show()
     console.print(shown)
