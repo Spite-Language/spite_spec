@@ -10,7 +10,7 @@ function Run-Once([string]$step) {
   $printed = & $compiler --hot-reload "--standard-library-path=$library" 2>&1 | Out-String
   Pop-Location
   $said = (Get-Content -Raw (Join-Path $build 'quick.build_kept')).Trim()
-  $said = $said.Replace('\', '/').Replace($folder.Replace('\', '/'), '<folder>')
+  $said = $said.Replace('\', '/') -replace '[A-Za-z]:/[^ ]*/', '<folder>/'
   "$step printed: $($printed.Trim())"
   "$step kept: $said"
 }
