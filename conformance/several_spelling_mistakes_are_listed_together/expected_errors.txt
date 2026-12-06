@@ -1,2 +1,1 @@
-conformance/several_spelling_mistakes_are_listed_together/several_spelling_mistakes_are_listed_together.spite:6: error: Spite has no '&': bits are functions on the whole numbers, 'bits_and(mask)', and 'and' joins conditions
 conformance/several_spelling_mistakes_are_listed_together/several_spelling_mistakes_are_listed_together.spite:7: error: Spite has no '/* */': a comment is one line starting with '#' and holding a link to a heading
