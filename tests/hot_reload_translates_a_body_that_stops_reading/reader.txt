@@ -18,7 +18,8 @@ func Reader() {
     var now = lit_after(first)
     console.print(now)
     panel.status = "set later"
-    console.print(lit_now())
+    var held = lit_now()
+    console.print(held)
     write_panel("status")
     var back = lit_after(now)
     console.print(back)
