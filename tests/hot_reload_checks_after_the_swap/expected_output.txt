@@ -1,0 +1,8 @@
+hello 5
+the compile server listens
+spite: rebuilt Checked.Greeter
+the checks after the swap refuse it: true
+spite: rebuilt Checked.Greeter
+the checks after the swap pass again: true
+hello 5000000000
+exit 0
