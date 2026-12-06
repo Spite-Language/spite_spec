@@ -6,5 +6,5 @@ func WalkedIndexInAHole() {
 }
 
 func show_attribute(attribute: AttributeDeclaration, shown: Price) {
-    console.print("{shown[attribute]}")
+    console.print("value {shown[attribute]}")
 }

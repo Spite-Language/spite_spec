@@ -1,2 +1,0 @@
-conformance/fn_bare_setter_call_refused/meter.spite:12: fixed: 'set_turns(3)' is what writing it calls; wrote 'turns = 3' (in FnBareSetterCallRefused.Meter.show)
-conformance/fn_bare_setter_call_refused/meter.spite:13: error: '"{_stored}"' is a text of one value and nothing else: return the value directly, 'return _stored' (in Meter.show)

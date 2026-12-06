@@ -1,1 +1,1 @@
-conformance/old_shift_right/old_shift_right.spite:5: error: Spite has no '>>': bits are functions on the whole numbers, write 'value.shifted_right(count)'
+conformance/old_shift_right/old_shift_right.spite:5: fixed: Spite has no '>>': write a function of the number; wrote 'value.shifted_right(3)' (in OldShiftRight)

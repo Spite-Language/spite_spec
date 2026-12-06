@@ -1,1 +1,2 @@
-conformance/walk_sum_member/walk_sum_member.spite:24: error: this 'while' walks every element of 'items' only to add up 'price': write 'var total = items.sum_price()' (in WalkSumMember.walk)
+conformance/walk_sum_member/walk_sum_member.spite:24: fixed: this 'while' walked every element of 'items' only to add up 'price'; wrote 'var total = items.sum_price()' (in WalkSumMember.walk)
+conformance/walk_sum_member/walk_sum_member.spite:22: fixed: 'total' was declared only to be returned on the next line; wrote 'return items.sum_price()' (in WalkSumMember.walk)
