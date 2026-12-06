@@ -1,0 +1,6 @@
+var node = Node(this)
+var label = "none"
+
+func Slot() {
+    <Panel title={label} />
+}
