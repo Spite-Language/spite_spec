@@ -76,8 +76,11 @@ func body_with_stops_alike(function_name: String): String {
             inside = line.starts_with(header)
         } else if inside and line.contains("stop with data") {
             body.append("stop with the message of its own line")
-        } else if inside {
-            body.append(line)
+        } else if inside and not line.contains("proven, no drop written: ") {
+            var sited = line.split(" | site: ")
+            var instruction = sited[0]
+            crash instruction
+            body.append(instruction)
         }
         index = index + 1
     }

@@ -52,7 +52,7 @@ func body_of(function_name: String): String {
         var line = lines[index]
         if line.starts_with("function ") {
             inside = line.starts_with(prefix)
-        } else if inside {
+        } else if inside and not line.contains("proven, no drop written: ") {
             var instruction = instruction_of(line)
             body.append(instruction)
         }
