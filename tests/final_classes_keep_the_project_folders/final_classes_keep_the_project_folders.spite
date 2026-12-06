@@ -10,7 +10,7 @@ func FinalClassesKeepTheProjectFolders() {
     show("ui/button.spite")
     show("libs/kit/tools/hammer.spite")
     show("tools/hammer.spite")
-    show("string.spite")
+    show("library/string.spite")
 }
 
 func show(place: String) {

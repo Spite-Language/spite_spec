@@ -1,1 +1,1 @@
-conformance/fn_direct_multiply/fn_direct_multiply.spite:8: error: 'multiply' is what '*' calls: write 'first * second' (in FnDirectMultiply.FnDirectMultiply)
+conformance/fn_direct_multiply/fn_direct_multiply.spite:8: fixed: 'multiply' is what an operator calls, so 'first.multiply(second)' is written 'first * second'; rewrote it (in FnDirectMultiply.FnDirectMultiply)

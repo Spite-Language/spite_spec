@@ -1,0 +1,6 @@
+var console = Console()
+var strike = 1
+
+func TrailingUnderscore() {
+    console.print(strike)
+}

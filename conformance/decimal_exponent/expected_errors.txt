@@ -1,1 +1,1 @@
-conformance/decimal_exponent/decimal_exponent.spite:4: error: Spite writes no exponent in a number: write '2.5e3' as 2_500, its digits in full, separated by '_' where that helps reading, as in 1_000_000
+conformance/decimal_exponent/decimal_exponent.spite:4: fixed: '2.5e3' was written with an exponent, and Spite writes a number's digits in full; wrote 2_500.0 (in DecimalExponent)
