@@ -1,0 +1,10 @@
+var node = Node(this)
+var size: Thing? = null
+var console = Console()
+
+func set_size(value: Thing?) {
+    attributes["size"].value = value
+    var held = attributes["size"].value
+    fallback held
+    console.print("box size", held.amount)
+}
