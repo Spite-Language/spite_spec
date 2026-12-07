@@ -12,7 +12,7 @@ func DecidedComparisons() {
     while group < _group_count {
         var digit = letter_of(group, 6)
         if group % _sample_interval == 0 {
-            letters.append_code(digit)
+            letters = "{letters}{Rune(digit)}"
         }
         group = group + 1
     }
