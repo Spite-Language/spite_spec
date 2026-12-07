@@ -1,0 +1,6 @@
+var node = Node(this)
+var key = 0
+
+func Box() {
+    <Badge />
+}

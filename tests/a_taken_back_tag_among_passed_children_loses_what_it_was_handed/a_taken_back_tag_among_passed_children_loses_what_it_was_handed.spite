@@ -1,0 +1,72 @@
+var node = Node(this)
+var rows = 2
+var columns = 2
+var typing = true
+var console = Console()
+
+func ATakenBackTagAmongPassedChildrenLosesWhatItWasHanded() {
+    <Orbit>
+        var row = 0
+        while row < rows {
+            <Box key={row}>
+                var column = 0
+                while column < columns {
+                    <Cell key={column} number={row * 10 + column} />
+                    column = column + 1
+                }
+                if typing {
+                    <Field />
+                } else {
+                    <Label />
+                }
+            </Box>
+            row = row + 1
+        }
+    </Orbit>
+    report()
+    var cells = node.find(Cell)
+    var first = cells[0]
+    crash first
+    first.marked = true
+    columns = 3
+    report()
+    columns = 1
+    typing = false
+    report()
+    var kept = node.find(Cell)
+    var still = kept[0]
+    crash still
+    console.print(still === first, still.marked)
+    rows = 1
+    report()
+}
+
+func report() {
+    var boxes = node.find(Box)
+    var lines = List<String>()
+    var index = 0
+    while index < boxes.count() {
+        var box = boxes[index]
+        var names = List<String>()
+        var inside = box.node.children
+        var place = 0
+        while place < inside.count() {
+            var child = inside[place]
+            var name = named(child)
+            names.append(name)
+            place = place + 1
+        }
+        var line = names.join(" ")
+        lines.append(line)
+        index = index + 1
+    }
+    var joined = lines.join(" | ")
+    console.print(joined)
+}
+
+func named(child: Spite.Tree.Placed): String {
+    if child.class == Cell {
+        return "Cell{child.number}"
+    }
+    return child.class.name
+}
