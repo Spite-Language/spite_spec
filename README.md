@@ -82,7 +82,7 @@ beside this one; a test whose `flags.txt` names `--standard-library-path` keeps 
 ## Running them
 
 The runner is a Spite program, `runner/runner.spite`, built by the compiler it runs the tests with (build
-the compiler first with `bash scripts/bootstrap.sh --install` in `../spite_compiler`). Run from this folder:
+the compiler first with `bash scripts/bootstrap.sh` in `../spite_compiler`). Run from this folder:
 
     (cd runner && ../../spite_compiler/.spite/spite.exe --build)
     runner/.spite/build/runner.exe

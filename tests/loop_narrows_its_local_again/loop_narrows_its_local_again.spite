@@ -12,7 +12,7 @@ func LoopNarrowsItsLocalAgain() {
     crash code
     var text = String()
     while code != 0 {
-        text.append_code(code)
+        text = "{text}{Rune(code)}"
         index = index + 1
         code = codes[index]
         crash code
