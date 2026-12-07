@@ -25,6 +25,7 @@ var elsewhere_folder = ".copies_elsewhere/in/another/folder"
 var runners_folder = ".spite/runner"
 var runner_folder = ""
 var environment = Environment()
+var build = Build()
 var running = List<Child>()
 var waiting = List<String>()
 var started_count = 0
@@ -522,6 +523,10 @@ func run_test(folder: String) {
     var built = build_moved_back(copy, folder)
     fallback built
     var executable = executable_of(folder)
+    if runs_elsewhere(folder) {
+        built_for_another_system(folder, executable)
+        return
+    }
     var input = "<nul"
     var input_file = file_at("{folder}/input.txt")
     if input_file.exists() {
@@ -549,6 +554,24 @@ func run_test(folder: String) {
         }
     }
     fallback builds_the_same_elsewhere(folder, copy, flags)
+    passed = passed + 1
+}
+
+# ../README.md#a-program-for-another-system-is-built-and-not-run
+func runs_elsewhere(folder: String): Boolean {
+    var system_file = file_at("{folder}/runs_on.txt")
+    fallback system_file.exists()
+    var system = optional_text(folder, "runs_on.txt")
+    return system != build.target_operating_system
+}
+
+func built_for_another_system(folder: String, executable: String) {
+    var forward = executable.replace("\\", "/")
+    var built = file_at(forward)
+    if not built.exists() {
+        fail(folder, "it was built for another system, and {executable} is not there")
+        return
+    }
     passed = passed + 1
 }
 

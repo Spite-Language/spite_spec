@@ -1,0 +1,11 @@
+type Kernel32 {
+    lstrlen: Function<String, Integer>
+}
+
+var console = Console()
+var kernel = DynamicLibrary<Kernel32>("kernel32.dll")
+
+func ALinuxBuildRefusesAForeignLibrary() {
+    var text_length = kernel.lstrlen("spite")
+    console.print(text_length)
+}
