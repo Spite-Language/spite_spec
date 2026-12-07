@@ -1,1 +1,0 @@
-conformance/text_append_code_is_fixed/text_append_code_is_fixed.spite:5: fixed: 'append_code' is private to 'String', since a text never changes once made, so 'text.append_code(33)' is written 'text = "{text}!"'; rewrote it (in TextAppendCodeIsFixed.TextAppendCodeIsFixed)

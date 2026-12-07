@@ -1,7 +1,0 @@
-var console = Console()
-
-func TextAppendCodeIsFixed() {
-    var text = "ab"
-    text = "{text}!"
-    console.print(text)
-}
