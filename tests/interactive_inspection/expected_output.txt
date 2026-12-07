@@ -3,6 +3,6 @@ Circle { radius: 2 }
 spite> spite> Circle { radius: 4 }
 spite> spite> ["ann", "cat"]
 spite> spite> 9
-spite> spite> null
+spite> spite> 'nickname' is not set yet at this point
 spite> spite> 1
 spite>

@@ -1,0 +1,13 @@
+var console = Console()
+var world = World()
+
+func HotReloadKeepsAProofThePlainSetterKeeps() {
+    var hero = world.node.find_first(Hero)
+    crash hero
+    var holder = hero.node.find_first(Holder)
+    crash holder
+    holder.add_card("sword")
+    var shelf = hero.node.find_first(Shelf)
+    crash shelf
+    console.print("level", shelf.items)
+}
