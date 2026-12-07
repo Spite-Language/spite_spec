@@ -1,5 +1,5 @@
 hello
 hello
-spite: rebuilt HotReloadAfterAReadLine.Greeter
 read go
+spite: rebuilt HotReloadAfterAReadLine.Greeter
 goodbye
