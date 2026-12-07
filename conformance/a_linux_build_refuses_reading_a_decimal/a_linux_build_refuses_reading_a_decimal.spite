@@ -1,0 +1,8 @@
+var console = Console()
+
+func ALinuxBuildRefusesReadingADecimal() {
+    var text = console.read_line()
+    crash text
+    var number: Double? = text
+    console.print(number)
+}

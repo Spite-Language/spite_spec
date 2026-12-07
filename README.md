@@ -36,6 +36,7 @@ change is checked by the tests it touches and not by one long run of everything.
     tests/<name>/input.txt                    what it reads from the console (optional)
     tests/<name>/flags.txt                    the compiler's flags after the folder (optional)
     tests/<name>/arguments.txt                what the program is run with (optional)
+    tests/<name>/runs_on.txt                  the system it runs on, when not the runner's own (optional, `linux`)
     tests/<name>/same_bytes_in_another_folder.txt   built again in a deeper folder, and its .exe, .crashes and
                                               .functions must be the same bytes (optional, empty)
     conformance/<name>/<name>.spite           a program that must fail to compile
@@ -56,6 +57,14 @@ it, as every program does ([packages.md](../spite_documentation/packages.md#the-
 
 The runner compiles `tests/<name>/<name>/` whenever it holds `<name>.spite`, and `tests/<name>/` otherwise; the copy
 holds the whole test folder, so the `spite` folder stays the test's own and is never shared between tests.
+
+### A program for another system is built and not run
+
+A test whose `runs_on.txt` names another system than the one the runner was built for (`linux`, with
+`--target-operating-system=linux` in its `flags.txt`) is built like any test, and passes when its executable is
+there; it is not run, since this machine cannot run it. On that system, `sh runner/run_on_linux.sh` runs each built
+one and compares its exit code and its output with the test's expected files, both streams together, as the runner
+does: build the tests on Windows first (`runner.exe --tests=tests/<name>,...`), copy the folder over, and run it there.
 
 ### A fixed program is compiled again
 

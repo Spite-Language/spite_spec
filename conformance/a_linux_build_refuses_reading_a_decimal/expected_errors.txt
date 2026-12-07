@@ -1,0 +1,1 @@
+error: a Linux build is a static executable with no loader, so it opens no foreign library: 'strtod' from a library is not one of the C library's functions it compiles as a system call (spite_compiler#210) (in Double._decimal_of)
