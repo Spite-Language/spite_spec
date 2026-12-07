@@ -4,7 +4,7 @@ $portFile = Join-Path $build 'lasting.compile_server'
 $said = Join-Path $folder 'said.txt'
 $program = Join-Path $build 'lasting.exe'
 $line = '"' + $compiler + '" --hot-reload "--standard-library-path=' + $library + '"'
-$shell = Start-Process -FilePath 'cmd.exe' -ArgumentList @('/c', $line) -WorkingDirectory $folder -WindowStyle Hidden -PassThru
+$shell = Start-Process -FilePath 'cmd.exe' -ArgumentList @('/c', ('"' + $line + '"')) -WorkingDirectory $folder -WindowStyle Hidden -PassThru
 function Wait-For([scriptblock]$test) {
     $waited = 0
     while (-not (& $test) -and $waited -lt 1200) { Start-Sleep -Milliseconds 250; $waited++ }
