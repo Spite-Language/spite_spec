@@ -1,5 +1,4 @@
 var ledger = Ledger()
-
 var console = Console()
 
 func SingletonFunction() {

@@ -37,7 +37,7 @@ func write_the_shelf(width: Integer) {
     var file_path: Path? = "{build.program}/shelf.spite"
     crash file_path
     var file = File(file_path)
-    var text = "var console = Console()\nvar name = \"shelf\"\nvar children = List<Box>()\nvar parent: Shelf? = null\n\nfunc Shelf() \{\n    <Box width=\{{width}} />\n}\n\nfunc drop() \{\n    console.print(name, \"is let go\")\n}\n"
+    var text = "var console = Console()\n\nvar name = \"shelf\"\nvar children = List<Box>()\nvar parent: Shelf? = null\n\nfunc Shelf() \{\n    <Box width=\{{width}} />\n}\n\nfunc drop() \{\n    console.print(name, \"is let go\")\n}\n"
     var written = file.write_string(text)
     if not written {
         console.print("shelf.spite could not be written")
