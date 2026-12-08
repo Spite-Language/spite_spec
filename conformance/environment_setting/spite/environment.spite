@@ -1,2 +1,2 @@
 var serve = false
-var workers = 4
+var workers: Long = 4
