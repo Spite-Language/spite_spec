@@ -1,5 +1,6 @@
-var _stream: Stream? = Stream()
 var on_pause: Function<Nothing>? = null
+
+var _stream: Stream? = Stream()
 
 func pump(): Integer {
     fallback _stream

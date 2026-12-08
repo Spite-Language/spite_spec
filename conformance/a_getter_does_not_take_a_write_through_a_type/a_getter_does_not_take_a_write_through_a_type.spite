@@ -3,6 +3,7 @@ type Any {
 }
 
 var console = Console()
+
 var geometry = Geometry()
 
 func AGetterDoesNotTakeAWriteThroughAType() {

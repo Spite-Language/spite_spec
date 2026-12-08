@@ -1,6 +1,8 @@
-var node = Node(this)
 var console = Console()
+
+var node = Node(this)
 var scale = 2
+
 var _speed = 1.5
 var _twice = 2.5
 

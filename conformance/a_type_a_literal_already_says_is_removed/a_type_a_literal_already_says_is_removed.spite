@@ -1,4 +1,5 @@
 var console = Console()
+
 var grow: Float = 0.0
 var count: Integer = 0
 var scale: Float = 1
