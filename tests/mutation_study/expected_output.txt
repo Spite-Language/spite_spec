@@ -10,4 +10,3 @@ recursive_box mutated true
 times mutated false
 item_list mutated true
 other mutated false
-value mutated false

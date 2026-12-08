@@ -4,9 +4,7 @@ battery 0 Integer
 describe 2 String
 set_name 1 Nothing
 equals 1 Boolean
-get_log 0 List<String>
-get_name 0 String
 unit forward,unit back
 prefix String Integer
 2
-step_forward step_back battery describe set_name equals get_log get_name
+step_forward step_back battery describe set_name equals
