@@ -10,6 +10,7 @@ func CrashUnderAResumableFunction() {
         frames = frames + 1
         if frames == 1 {
             worker.work()
+            worker.is_let_through = true
         }
         program.sleep(pause)
     }
