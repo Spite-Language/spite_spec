@@ -13,6 +13,6 @@ func NullableIntegerAddedToALong() {
 
 func maybe(): Integer? {
     fallback kept == seen.count()
-    var one: Integer = 1
+    var one = 1
     return one
 }

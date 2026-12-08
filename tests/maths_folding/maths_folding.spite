@@ -7,11 +7,11 @@ func MathsFolding() {
 }
 
 func floats() {
-    var two: Float = 2.0
-    var half: Float = 0.5
-    var negative: Float = -2.5
-    var one: Float = 1.0
-    var zero: Float = 0.0
+    var two = 2.0
+    var half = 0.5
+    var negative = -2.5
+    var one = 1.0
+    var zero = 0.0
     var folded_root = 2.0.square_root()
     var computed_root = two.square_root()
     same_float("square_root", folded_root, computed_root)
@@ -68,7 +68,7 @@ func floats() {
     var computed_once = two.square_root()
     var computed_twice = computed_once.square_root()
     same_float("square_root twice", folded_twice, computed_twice)
-    var three: Float = 3.0
+    var three = 3.0
     var folded_cube = 2.0.power(3)
     var computed_cube = two.power(three)
     same_float("power with an Integer literal", folded_cube, computed_cube)
@@ -97,9 +97,9 @@ func doubles() {
 }
 
 func edges() {
-    var negative: Float = -1.0
-    var zero: Float = 0.0
-    var big: Float = 1000.0
+    var negative = -1.0
+    var zero = 0.0
+    var big = 1000.0
     var folded_nothing = (-1.0).square_root()
     var computed_nothing = negative.square_root()
     same_float("square_root of -1, not a number", folded_nothing, computed_nothing)
@@ -110,7 +110,7 @@ func edges() {
     var computed_infinity = big.exponential()
     same_float("exponential of 1000, infinity", folded_infinity, computed_infinity)
     var folded_negative_zero = (-0.0).square_root()
-    var negative_zero: Float = -0.0
+    var negative_zero = -0.0
     var computed_negative_zero = negative_zero.square_root()
     same_float("square_root of -0", folded_negative_zero, computed_negative_zero)
     var largest_value = Double.Largest()

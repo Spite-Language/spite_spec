@@ -1,2 +1,2 @@
 var serve = false
-var workers: Integer = 4
+var workers = 4

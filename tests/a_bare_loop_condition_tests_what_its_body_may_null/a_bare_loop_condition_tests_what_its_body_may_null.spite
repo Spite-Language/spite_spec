@@ -2,11 +2,15 @@ var console = Console()
 var root: Node? = Node()
 
 func ABareLoopConditionTestsWhatItsBodyMayNull() {
+    run_updates()
+    console.print("done")
+}
+
+func run_updates() {
     fallback root
     while root {
         walk(root)
     }
-    console.print("done")
 }
 
 func walk(node: Node) {

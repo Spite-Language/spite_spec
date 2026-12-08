@@ -4,6 +4,15 @@ var accumulated = 3.0
 var step = 1.0
 
 func ALoopConditionAlreadyNarrowed() {
+    run_updates()
+    forget()
+}
+
+func forget() {
+    root = null
+}
+
+func run_updates() {
     fallback root
     while root and accumulated >= step {
         accumulated = accumulated - step

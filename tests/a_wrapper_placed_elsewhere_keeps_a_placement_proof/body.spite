@@ -3,5 +3,6 @@ var console = Console()
 
 func start() {
     var world = node.closest(World)
+    crash world
     console.print(world.label)
 }

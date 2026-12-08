@@ -52,8 +52,8 @@ func decimals() {
     console.print("absolute {down.absolute()} {up.absolute()}")
     console.print("minimum {up.minimum(down)} maximum {up.maximum(down)}")
     console.print("clamp {ten.clamp(down, up)} {minus_one.clamp(zero, up)} {one.clamp(zero, up)}")
-    var third: Float = 2.5
-    var less: Float = 0.5
+    var third = 2.5
+    var less = 0.5
     console.print("Float {third.floor()} {third.round()} {less.minimum(third)} {third.clamp(0.0, 1.0)}")
 }
 
@@ -71,7 +71,7 @@ func edges() {
     console.print("minimum passes not a number on: {not_a_number.minimum(zero)} {zero.maximum(not_a_number)}")
     console.print("clamp of not a number {not_a_number.clamp(zero, huge)}")
     console.print("clamp with low above high {zero.clamp(huge, negative)}")
-    var float_negative: Float = -4.0
+    var float_negative = -4.0
     var float_nothing = float_negative.square_root()
     console.print(
         "Float square_root of -4 {float_nothing} {float_nothing.is_not_a_number()} {float_negative.is_finite()}",

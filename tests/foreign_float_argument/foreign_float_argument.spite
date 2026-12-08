@@ -8,7 +8,7 @@ var windows = DynamicLibrary(
 )
 
 func ForeignFloatArgument() {
-    var factor: Float = 1.5
+    var factor = 1.5
     var from_a_float = scaled(factor, 4)
     var from_a_literal = scaled(2.5, 4)
     var wide: Double = 0.25
