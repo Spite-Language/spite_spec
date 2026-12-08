@@ -1,6 +1,9 @@
 var console = Console()
 var build = Build()
+var program = Program()
+var reload = Reload()
 var greeter = Greeter()
+var _most_waits = 600
 
 func HotReloadAfterAReadLine() {
     var first = greeter.greeting()
@@ -12,6 +15,7 @@ func HotReloadAfterAReadLine() {
     crash line
     var trimmed = line.trim()
     console.print("read", trimmed)
+    wait_for_the_reload()
     var second = greeter.greeting()
     console.print(second)
 }
@@ -26,4 +30,13 @@ func save_the_new_greeter() {
     }
     var pinging = Process("ping -n 2 127.0.0.1", no_arguments)
     crash pinging.run()
+}
+
+func wait_for_the_reload() {
+    var fifty_milliseconds = Duration(50, 'milliseconds')
+    var waited = 0
+    while reload.generation() < 1 and waited < _most_waits {
+        program.sleep(fifty_milliseconds)
+        waited = waited + 1
+    }
 }

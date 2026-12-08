@@ -3,6 +3,7 @@ var build = Build()
 var _exclamation_mark = 33
 
 func TextLiteralsAllMadeWhenATextIsShared() {
+    load "texts/spite"
     var name = "gold"
     var loud = shouted(name)
     console.print(name, loud)
@@ -11,7 +12,7 @@ func TextLiteralsAllMadeWhenATextIsShared() {
 
 func shouted(name: String): String {
     var loud = name
-    loud.append_code(_exclamation_mark)
+    loud.written_in_place(_exclamation_mark)
     return loud
 }
 
