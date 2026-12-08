@@ -2,7 +2,7 @@ var console = Console()
 
 var kit = Kit()
 
-func ALoadedFileKeepsASingletonAmongItsPrivateAttributes() {
+func ALoadedFileKeepsItsSingleton() {
     load "../kit"
     kit.show()
     console.print("done")
