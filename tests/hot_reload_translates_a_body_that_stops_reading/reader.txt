@@ -1,7 +1,9 @@
 var console = Console()
 var build = Build()
 var program = Program()
+
 var panel = Panel()
+
 var _most_waits = 1200
 
 func Reader() {

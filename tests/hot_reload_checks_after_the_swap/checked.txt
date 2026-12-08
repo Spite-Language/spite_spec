@@ -1,7 +1,9 @@
 var console = Console()
 var build = Build()
 var program = Program()
+
 var greeter = Greeter()
+
 var _most_waits = 2400
 
 func Checked() {
