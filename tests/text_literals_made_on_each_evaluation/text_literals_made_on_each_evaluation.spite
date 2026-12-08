@@ -4,6 +4,7 @@ var _letter_a = 65
 var _letters_spelled = 3
 
 func TextLiteralsMadeOnEachEvaluation() {
+    load "texts/spite"
     var letters = spelled(_letters_spelled)
     var greeting = greeting_of(letters)
     var words = ["gold", "lead", "gold"]
@@ -17,7 +18,7 @@ func spelled(count: Integer): String {
     var index = 0
     while index < count {
         var code = _letter_a + index
-        made.append_code(code)
+        made.written_in_place(code)
         index = index + 1
     }
     return made
@@ -29,7 +30,7 @@ func empty_text(): String {
 
 func greeting_of(letters: String): String {
     var greeting = empty_text()
-    greeting.append_code(_letter_a)
+    greeting.written_in_place(_letter_a)
     return "{greeting} {letters}"
 }
 

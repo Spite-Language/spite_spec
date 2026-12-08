@@ -3,7 +3,6 @@ var program = Program()
 var kept = List<String>()
 var written = ""
 var _rounds = 1000
-var _bang = 33
 var _two = 2
 
 func DataConstantsAreNeverCountedInTheLowIr() {
@@ -51,7 +50,7 @@ func label_of(index: Integer): String {
 
 func written_copy(): String {
     var text = "ab"
-    text.append_code(_bang)
+    text = "{text}!"
     return text
 }
 
