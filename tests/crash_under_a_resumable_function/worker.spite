@@ -1,10 +1,13 @@
 var program = Program()
 var done = false
 var count = 0
+var is_let_through = false
 
 func work() {
     var pause = Duration(1, 'milliseconds')
-    program.sleep(pause)
+    while not is_let_through {
+        program.sleep(pause)
+    }
     checked(count)
     done = true
 }

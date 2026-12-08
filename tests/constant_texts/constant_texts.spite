@@ -4,7 +4,6 @@ var kept = List<String>()
 var _rounds = 1000
 var _seven = 7
 var _one = 1
-var _bang = 33
 
 func ConstantTexts() {
     var before_kept = program.live_allocations()
@@ -41,7 +40,7 @@ func ConstantTexts() {
 
 func written_copy(): String {
     var made = "ab"
-    made.append_code(_bang)
+    made = "{made}!"
     return made
 }
 

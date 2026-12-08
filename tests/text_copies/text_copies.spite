@@ -5,8 +5,8 @@ func TextCopies() {
     var shallow = text.copy()
     var deep = text.deep_copy()
     console.print(shallow, deep, shallow == text, deep == text)
-    shallow.append_code(33)
-    deep.append_code(63)
+    shallow = "{shallow}!"
+    deep = "{deep}?"
     console.print(text, shallow, deep)
     var person = "person"
     var people = person.pluralize()
