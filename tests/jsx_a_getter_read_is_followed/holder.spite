@@ -3,7 +3,7 @@ var children = List<JsxAGetterReadIsFollowed.Piece>()
 var color: Color = Color(1.0, 0.0, 0.0, 1.0)
 
 var _painted: Color? = null
-var _blue: Float = 0.0
+var _blue = 0.0
 
 func Holder() {
     var shown = shown_color

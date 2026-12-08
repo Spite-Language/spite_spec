@@ -6,7 +6,7 @@ var seen = List<Integer>()
 func NullableUnsignedShortAdded() {
     seen.append(kept)
     kept = seen.count()
-    var total: Integer = 5
+    var total = 5
     var pair = maybe()
     var answer = total + pair
     console.print(answer)

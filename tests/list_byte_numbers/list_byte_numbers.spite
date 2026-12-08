@@ -25,7 +25,7 @@ func ListByteNumbers() {
     bytes.append_long_little_endian(long)
     var unsigned_long: UnsignedLong = _sample_unsigned_long
     bytes.append_unsigned_long_little_endian(unsigned_long)
-    var float: Float = 1.5
+    var float = 1.5
     bytes.append_float_little_endian(float)
     var double: Double = -0.25
     bytes.append_double_little_endian(double)

@@ -1,7 +1,7 @@
 var console = Console()
 
 func FloatPrecision() {
-    var tenth: Float = 0.1
+    var tenth = 0.1
     var same = tenth == 0.1
     var scaled = tenth * 3.0
     var below = scaled < 0.3

@@ -1,0 +1,6 @@
+var node = Node(this)
+var name = "endurance"
+
+func Mixed() {
+    <Text>Name: {name}</Text>
+}

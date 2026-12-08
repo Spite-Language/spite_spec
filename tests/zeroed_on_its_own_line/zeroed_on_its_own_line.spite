@@ -24,6 +24,6 @@ func ZeroedOnItsOwnLine() {
 
 func decimal_or_null(): Float? {
     fallback seen.count() > 0
-    var one: Float = 1.5
+    var one = 1.5
     return one
 }

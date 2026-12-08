@@ -6,7 +6,7 @@ var seen = List<Integer>()
 func NullableShortAsAnIndex() {
     seen.append(kept)
     kept = seen.count()
-    var total: Integer = 5
+    var total = 5
     var pair = maybe()
     var numbers = [1, 2]
     var read = numbers[pair]

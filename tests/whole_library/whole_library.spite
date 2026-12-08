@@ -93,11 +93,11 @@ func WholeLibrary() {
     classes.append(matrix4.class)
     var quaternion = Quaternion<Float>()
     classes.append(quaternion.class)
-    var vector2 = Vector2<Float>(1.0, 2.0)
+    var vector2 = Vector2(1.0, 2.0)
     classes.append(vector2.class)
-    var vector3 = Vector3<Float>(1.0, 2.0, 3.0)
+    var vector3 = Vector3(1.0, 2.0, 3.0)
     classes.append(vector3.class)
-    var vector4 = Vector4<Float>(1.0, 2.0, 3.0, 4.0)
+    var vector4 = Vector4(1.0, 2.0, 3.0, 4.0)
     classes.append(vector4.class)
     var index = 0
     while index < classes.count() {

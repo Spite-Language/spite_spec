@@ -1,0 +1,8 @@
+var node = Node(this)
+var name = "endurance"
+
+func Leaf() {
+    <Text>
+        {name}
+    </Text>
+}

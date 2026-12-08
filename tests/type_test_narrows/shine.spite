@@ -1,1 +1,1 @@
-var strength: Float = 2.5
+var strength = 2.5

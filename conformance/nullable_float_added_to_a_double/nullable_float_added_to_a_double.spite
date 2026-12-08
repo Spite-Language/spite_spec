@@ -14,6 +14,6 @@ func NullableFloatAddedToADouble() {
 
 func maybe(): Float? {
     fallback kept == seen.count()
-    var one: Float = 1
+    var one = 1.0
     return one
 }
