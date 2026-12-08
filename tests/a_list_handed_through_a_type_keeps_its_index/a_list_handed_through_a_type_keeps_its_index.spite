@@ -4,6 +4,7 @@ type Searcher {
 
 var console = Console()
 var clock = Clock()
+
 var listed_count = 4000
 var searched_count = 100000
 var slowest_percent = 125
