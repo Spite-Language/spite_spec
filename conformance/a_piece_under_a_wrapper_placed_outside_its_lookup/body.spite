@@ -1,0 +1,7 @@
+var node = Node(this)
+var console = Console()
+
+func start() {
+    var world = node.closest(World)
+    console.print(world.label)
+}

@@ -1,0 +1,18 @@
+var console = Console()
+var root: Node? = Node()
+
+func ABareLoopConditionTestsWhatItsBodyMayNull() {
+    fallback root
+    while root {
+        walk(root)
+    }
+    console.print("done")
+}
+
+func walk(node: Node) {
+    node.count = node.count + 1
+    console.print(node.count)
+    if node.count > 2 {
+        root = null
+    }
+}
