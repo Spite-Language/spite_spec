@@ -1,13 +1,11 @@
 var console = Console()
-var kernel = DynamicLibrary(
-    "kernel32.dll",
-    {
-        "tick_count": DynamicLibrary.FunctionDeclaration("GetTickCount64", [], Long)
-        "current_process_identifier": DynamicLibrary.FunctionDeclaration("GetCurrentProcessId", [], Integer)
-    },
-)
+var kernel = DynamicLibrary()
 
 func ForeignNames() {
+    var kernel_opened = kernel.load("kernel32.dll")
+    crash kernel_opened
+    kernel.functions["tick_count"] = DynamicLibrary.FunctionDeclaration("GetTickCount64", [], Long)
+    kernel.functions["current_process_identifier"] = DynamicLibrary.FunctionDeclaration("GetCurrentProcessId", [], Integer)
     var tick = tick_count()
     var running = current_process_identifier()
     console.print("asked", tick > 0, running > 0)

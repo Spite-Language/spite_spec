@@ -1,10 +1,10 @@
 var console = Console()
-var absent = DynamicLibrary(
-    "tests/foreign_missing_library/absent.dll",
-    {"click": DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("times", Integer)], Nothing)},
-)
+var absent = DynamicLibrary()
 
 func ForeignMissingLibrary() {
+    var absent_opened = absent.load("tests/foreign_missing_library/absent.dll")
+    console.print("opened:", absent_opened)
+    absent.functions["click"] = DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("times", Integer)], Nothing)
     console.print("before the library is used")
     click(1)
     console.print("never printed")

@@ -4,25 +4,21 @@ enum Mode {
 }
 
 var console = Console()
-var plain = DynamicLibrary(
-    "tests/foreign_argument_kinds/fixture.dll",
-    {
-        "fill_bytes": DynamicLibrary.FunctionDeclaration("fill_bytes", [DynamicLibrary.Argument("bytes", Buffer), DynamicLibrary.Argument("count", Integer)], Integer)
-        "choose": DynamicLibrary.FunctionDeclaration("choose", [DynamicLibrary.Argument("chosen", Boolean)], Integer)
-        "mode_number": DynamicLibrary.FunctionDeclaration("mode_number", [DynamicLibrary.Argument("mode", Mode)], Integer)
-        "whole_of_float": DynamicLibrary.FunctionDeclaration("whole_of_float", [DynamicLibrary.Argument("value", Float)], Integer)
-        "whole_of_double": DynamicLibrary.FunctionDeclaration("whole_of_double", [DynamicLibrary.Argument("value", Double)], Integer)
-    },
-)
-var windows = DynamicLibrary(
-    "tests/foreign_argument_kinds/fixture.dll",
-    {
-        "widths_added": DynamicLibrary.FunctionDeclaration("WidthsAdded", [DynamicLibrary.Argument("tiny", Tiny), DynamicLibrary.Argument("small", Short), DynamicLibrary.Argument("byte", Byte), DynamicLibrary.Argument("port", UnsignedShort), DynamicLibrary.Argument("big", UnsignedInteger), DynamicLibrary.Argument("huge", UnsignedLong)], Long)
-        "forget": DynamicLibrary.FunctionDeclaration("Forget", [DynamicLibrary.Argument("value", Integer)], Nothing)
-    },
-)
+var plain = DynamicLibrary()
+var windows = DynamicLibrary()
 
 func ForeignArgumentKinds() {
+    var windows_opened = windows.load("tests/foreign_argument_kinds/fixture.dll")
+    crash windows_opened
+    windows.functions["widths_added"] = DynamicLibrary.FunctionDeclaration("WidthsAdded", [DynamicLibrary.Argument("tiny", Tiny), DynamicLibrary.Argument("small", Short), DynamicLibrary.Argument("byte", Byte), DynamicLibrary.Argument("port", UnsignedShort), DynamicLibrary.Argument("big", UnsignedInteger), DynamicLibrary.Argument("huge", UnsignedLong)], Long)
+    windows.functions["forget"] = DynamicLibrary.FunctionDeclaration("Forget", [DynamicLibrary.Argument("value", Integer)], Nothing)
+    var plain_opened = plain.load("tests/foreign_argument_kinds/fixture.dll")
+    crash plain_opened
+    plain.functions["fill_bytes"] = DynamicLibrary.FunctionDeclaration("fill_bytes", [DynamicLibrary.Argument("bytes", Buffer), DynamicLibrary.Argument("count", Integer)], Integer)
+    plain.functions["choose"] = DynamicLibrary.FunctionDeclaration("choose", [DynamicLibrary.Argument("chosen", Boolean)], Integer)
+    plain.functions["mode_number"] = DynamicLibrary.FunctionDeclaration("mode_number", [DynamicLibrary.Argument("mode", Mode)], Integer)
+    plain.functions["whole_of_float"] = DynamicLibrary.FunctionDeclaration("whole_of_float", [DynamicLibrary.Argument("value", Float)], Integer)
+    plain.functions["whole_of_double"] = DynamicLibrary.FunctionDeclaration("whole_of_double", [DynamicLibrary.Argument("value", Double)], Integer)
     buffer_is_filled_by_c()
     boolean_and_enum_arguments()
     floats_without_a_header()

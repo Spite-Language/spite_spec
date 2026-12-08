@@ -1,15 +1,13 @@
 var console = Console()
-var library = DynamicLibrary(
-    "fixture.dll",
-    {
-        "keep": DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long)], Nothing)
-        "keep_with_context": DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long), DynamicLibrary.Argument("context", Long)], Nothing)
-        "each_name": DynamicLibrary.FunctionDeclaration("each_name", [DynamicLibrary.Argument("each", Function<String, Nothing>)], Nothing)
-    },
-)
+var library = DynamicLibrary()
 var marks = List<Integer>()
 
 func ForeignCallbackMistakes() {
+    var library_opened = library.load("fixture.dll")
+    crash library_opened
+    library.functions["keep"] = DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long)], Nothing)
+    library.functions["keep_with_context"] = DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long), DynamicLibrary.Argument("context", Long)], Nothing)
+    library.functions["each_name"] = DynamicLibrary.FunctionDeclaration("each_name", [DynamicLibrary.Argument("each", Function<String, Nothing>)], Nothing)
     through_a_variable()
     nowhere()
     not_a_singleton()
