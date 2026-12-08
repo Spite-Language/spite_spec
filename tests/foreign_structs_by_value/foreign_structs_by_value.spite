@@ -85,7 +85,8 @@ func ForeignStructsByValue() {
     console.print(scaled.x, scaled.y, scaled.z)
     point_moved(point, 10)
     var given = point_given(point)
-    console.print(point.x, point.y, given)
+    var not_given = point_given(null)
+    console.print(point.x, point.y, given, not_given)
 }
 
 func point_sum(point: Point): Integer {
@@ -133,7 +134,7 @@ func point_moved(point: Point, by: Integer) {
     call.call()
 }
 
-func point_given(point: Point): Integer {
+func point_given(point: Point?): Integer {
     var call = DynamicLibrary.Call(fixture.functions["point_given"])
     call.arguments["point"] = point
     return call.call()
