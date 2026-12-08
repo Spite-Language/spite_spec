@@ -1,4 +1,5 @@
 var console = Console()
+
 var monday = ["ant", "bee", "asp", "cat"]
 var tuesday = ["bat", "cow", "cod", "ape"]
 var groups = List<List<String>>()

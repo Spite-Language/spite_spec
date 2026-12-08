@@ -1,5 +1,6 @@
 var tally = Tally()
 var mailbox = Mailbox()
+
 var rounds: Integer
 
 func Counter(new_rounds: Integer) {

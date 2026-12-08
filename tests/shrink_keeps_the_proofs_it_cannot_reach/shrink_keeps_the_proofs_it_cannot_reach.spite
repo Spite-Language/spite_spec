@@ -1,4 +1,5 @@
 var console = Console()
+
 var items = ["a", "b"]
 var spare = [1]
 var greetings = 0

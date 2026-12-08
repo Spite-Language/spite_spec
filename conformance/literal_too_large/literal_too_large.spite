@@ -1,4 +1,5 @@
 var console = Console()
+
 var _too_large_for_a_long = 99999999999999999999
 
 func LiteralTooLarge() {

@@ -1,10 +1,11 @@
 var console = Console()
 var system = Program()
+var environment = Environment()
+
 var player = Player()
 var monsters = List<Monster>()
 var settings = Dictionary<String, Integer>()
 var tick = 0
-var environment = Environment()
 
 func Dungeon() {
     load "../spite"

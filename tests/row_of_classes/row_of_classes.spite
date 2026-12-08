@@ -3,6 +3,7 @@ type Task {
 }
 
 var console = Console()
+
 var sum = Sum()
 var product = Product()
 var tally = Tally()

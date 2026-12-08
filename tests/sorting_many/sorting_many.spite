@@ -1,4 +1,5 @@
 var console = Console()
+
 var _number_count = 5000
 var _scrambling_multiplier = 7919
 var _file_count = 300

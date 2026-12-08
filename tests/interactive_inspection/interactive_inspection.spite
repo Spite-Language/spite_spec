@@ -9,6 +9,7 @@ union Shape {
 }
 
 var console = Console()
+
 var shape: Shape = Circle(2)
 var spare: Shape = Square(3)
 var names = List<String>()

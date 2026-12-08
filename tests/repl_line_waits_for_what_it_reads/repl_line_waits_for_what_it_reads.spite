@@ -1,9 +1,11 @@
 var console = Console()
 var program = Program()
-var _port = 47361
+
 var client = Tcp.Client()
 var snapshot: String? = null
 var missing: String? = null
+
+var _port = 47361
 var _pauses = 4
 
 func ReplLineWaitsForWhatItReads() {

@@ -7,8 +7,10 @@ var fixture = DynamicLibrary(
     },
 )
 var voices = Voices()
+
 var starting = ForeignCallback(voices.started, 'no_context')
 var ending = ForeignCallback(voices.ended, 'no_context')
+
 var _first_voice = 7
 var _second_voice = 9
 

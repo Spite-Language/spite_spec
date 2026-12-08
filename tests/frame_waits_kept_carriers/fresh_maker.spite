@@ -1,4 +1,5 @@
 var program = Program()
+
 var made = 0
 
 func count_in_a_new_object() {

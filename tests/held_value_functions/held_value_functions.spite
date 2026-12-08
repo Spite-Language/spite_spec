@@ -1,4 +1,5 @@
 var console = Console()
+
 var kept_check: Function<String, Boolean>? = null
 
 func HeldValueFunctions() {

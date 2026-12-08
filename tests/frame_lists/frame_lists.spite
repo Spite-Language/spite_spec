@@ -1,4 +1,5 @@
 var console = Console()
+
 var _negative_tiny: Tiny = -100
 var _beyond_integer: Long = 5000000000
 

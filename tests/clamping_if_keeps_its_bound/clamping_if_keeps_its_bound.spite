@@ -1,4 +1,5 @@
 var console = Console()
+
 var _length: Long = 1000
 var _position: Long = 10
 var _count = 50

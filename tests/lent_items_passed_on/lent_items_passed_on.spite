@@ -4,6 +4,7 @@ union Device {
 }
 
 var console = Console()
+
 var mice = List<Mouse>()
 var input = Input()
 

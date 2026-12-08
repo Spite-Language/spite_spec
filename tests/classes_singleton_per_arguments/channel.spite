@@ -1,6 +1,7 @@
 singleton
 
 var console = Console()
+
 var sent = List<String>()
 var number: Integer
 

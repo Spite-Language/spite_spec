@@ -1,6 +1,8 @@
 var console = Console()
+
 var started: Boolean = start()
 var counted: Integer = counted_twice()
+
 var _ready = false
 var _calls = 0
 

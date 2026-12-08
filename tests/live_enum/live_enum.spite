@@ -4,6 +4,7 @@ enum Mood {
 }
 
 var console = Console()
+
 var mood: Mood = 'angry'
 var other: Mood = 'calm'
 

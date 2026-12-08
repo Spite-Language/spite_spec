@@ -1,4 +1,5 @@
 var console = Console()
+
 var names = ["ada", "bo"]
 
 func TraceAssertsOptimized() {

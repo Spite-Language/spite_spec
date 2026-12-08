@@ -1,4 +1,5 @@
 var console = Console()
+
 var steps = 0
 var seen = List<Integer>()
 

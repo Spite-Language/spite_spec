@@ -5,6 +5,7 @@ enum Mood {
 }
 
 var console = Console()
+
 var mood: Mood = 'calm'
 
 func Enums() {

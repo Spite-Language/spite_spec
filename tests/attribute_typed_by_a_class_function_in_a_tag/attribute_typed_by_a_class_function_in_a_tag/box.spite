@@ -1,6 +1,7 @@
+var console = Console()
+
 var node = Node(this)
 var size: Thing? = null
-var console = Console()
 
 func set_size(value: Thing?) {
     attributes["size"].value = value

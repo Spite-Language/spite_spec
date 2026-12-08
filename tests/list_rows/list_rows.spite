@@ -4,6 +4,7 @@ type Moving {
 }
 
 var console = Console()
+
 var positions = List<Position>()
 var velocities = List<Velocity>()
 var mover = Mover()

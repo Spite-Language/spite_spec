@@ -1,6 +1,7 @@
 var total: Long = 0
-var _bump_rounds = 200
 var step: Integer
+
+var _bump_rounds = 200
 
 func Counter(seed: Integer) {
     step = seed % 5 + 1

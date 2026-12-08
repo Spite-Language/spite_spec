@@ -3,6 +3,7 @@ type Collection {
 }
 
 var console = Console()
+
 var archive = Archive()
 var gallery = Gallery()
 var collections = List<Collection>()

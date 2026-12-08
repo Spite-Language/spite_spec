@@ -1,4 +1,5 @@
 var console = Console()
+
 var _largest_unicode = 1114111
 var _lowest_surrogate = 55296
 

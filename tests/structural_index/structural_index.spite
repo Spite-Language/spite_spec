@@ -1,4 +1,5 @@
 var console = Console()
+
 var glyphs = ["space", "bang", "quote", "hash"]
 var cursor = 1
 

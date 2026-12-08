@@ -1,4 +1,5 @@
 var console = Console()
+
 var seen: Integer
 
 func Show(holder: Holder) {

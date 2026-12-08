@@ -1,4 +1,5 @@
 var console = Console()
+
 var _nearly_two_microseconds: Long = 1999
 
 func TimeDurationUnits() {

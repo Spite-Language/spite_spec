@@ -1,6 +1,7 @@
 var parent: JsxPassedChildrenGoThroughTheSetter.Piece? = null
-var _children = List<JsxPassedChildrenGoThroughTheSetter.Piece>()
 var setter_runs = 0
+
+var _children = List<JsxPassedChildrenGoThroughTheSetter.Piece>()
 
 func Wrapper() {
     <Frame>

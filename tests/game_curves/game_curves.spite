@@ -37,21 +37,6 @@ func show_curve_value(x_wanted: Float) {
     console.print("y_at_x {x_wanted} is {near(height)}, and the curve passes there: {reached}")
 }
 
-func _check_point(curve: CubicBezier, height: Float, x_wanted: Float): Boolean {
-    var steps = 0
-    var found = false
-    while steps <= 10000 and not found {
-        var amount: Float = steps
-        amount = amount / 10000.0
-        var point = curve.point_at(amount)
-        var across = point.x - x_wanted
-        var up = point.y - height
-        found = across.absolute() < 0.001 and up.absolute() < 0.002
-        steps = steps + 1
-    }
-    return found
-}
-
 func easings() {
     var amounts = [0.0, 0.25, 0.5, 0.75, 1.0]
     amounts.each(show_easing)
@@ -117,4 +102,19 @@ func near(value: Float): Float {
 
 func near_vector(vector: Vector2<Float>): String {
     return "({near(vector.x)}, {near(vector.y)})"
+}
+
+func _check_point(curve: CubicBezier, height: Float, x_wanted: Float): Boolean {
+    var steps = 0
+    var found = false
+    while steps <= 10000 and not found {
+        var amount: Float = steps
+        amount = amount / 10000.0
+        var point = curve.point_at(amount)
+        var across = point.x - x_wanted
+        var up = point.y - height
+        found = across.absolute() < 0.001 and up.absolute() < 0.002
+        steps = steps + 1
+    }
+    return found
 }

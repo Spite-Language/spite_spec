@@ -1,4 +1,5 @@
 var total: Long = 0
+
 var _count_limit = 3000000
 
 func count() {

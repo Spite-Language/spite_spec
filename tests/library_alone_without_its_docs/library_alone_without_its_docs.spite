@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var copy = ".spite/library_alone"
 var program_copy = ".spite/library_alone/alone"
 

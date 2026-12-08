@@ -1,4 +1,5 @@
 var console = Console()
+
 var _large_hash: UnsignedInteger = 4000000000
 var _large_amount = 2000000000
 

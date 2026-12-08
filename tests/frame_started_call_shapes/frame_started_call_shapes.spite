@@ -1,9 +1,10 @@
 var console = Console()
 var program = Program()
+var beacon = Beacon()
+
 var holder = Holder()
 var waiter = Waiter()
 var waiters = List<Waiter>()
-var beacon = Beacon()
 var frames = 0
 
 func FrameStartedCallShapes() {

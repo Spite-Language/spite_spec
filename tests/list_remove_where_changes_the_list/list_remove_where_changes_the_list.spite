@@ -1,4 +1,5 @@
 var console = Console()
+
 var numbers = List<Integer>()
 
 func ListRemoveWhereChangesTheList() {

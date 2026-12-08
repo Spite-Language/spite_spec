@@ -10,6 +10,7 @@ union Rounded {
 }
 
 var console = Console()
+
 var picked: Shape
 
 func Pen() {

@@ -1,7 +1,9 @@
 var console = Console()
 var program = Program()
+
 var frame = 0
 var running = true
+
 var _frame_limit = 200
 
 func FrameLoop() {

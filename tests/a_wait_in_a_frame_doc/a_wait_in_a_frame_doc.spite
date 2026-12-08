@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var backup = Backup()
 var redraws = 0
 

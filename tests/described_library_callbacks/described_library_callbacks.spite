@@ -9,6 +9,7 @@ type CRuntime {
 var user32 = DynamicLibrary<User32>("user32.dll")
 var c_runtime = DynamicLibrary<CRuntime>("msvcrt.dll")
 var console = Console()
+
 var windows_seen = 0
 
 func DescribedLibraryCallbacks() {

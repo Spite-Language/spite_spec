@@ -1,8 +1,9 @@
 var total: Long = 0
 var notes = List<Integer>()
-var _rounds = 200
 var seed: Integer
 var cost: Integer
+
+var _rounds = 200
 
 func Job(starting_seed: Integer, starting_cost: Integer) {
     seed = starting_seed

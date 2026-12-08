@@ -8,6 +8,7 @@ type Pending {
 }
 
 var console = Console()
+
 var last: Component.Requested = Component.Requested(0)
 var size: Component.Requested.Size = 'large'
 

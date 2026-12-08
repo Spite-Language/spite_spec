@@ -1,4 +1,5 @@
 var console = Console()
+
 var repositories = List<Repository>()
 
 func MemberTemplateFilterText() {

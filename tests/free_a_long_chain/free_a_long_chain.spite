@@ -4,6 +4,7 @@ union Holder {
 }
 
 var console = Console()
+
 var _links = 1000000
 var _depth = 200000
 

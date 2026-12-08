@@ -1,4 +1,5 @@
 var console = Console()
+
 var made: Piece? = null
 
 func AndInExpression() {

@@ -1,6 +1,7 @@
 singleton
 
 var console = Console()
+
 var ratio: Float
 
 func Gauge(starting_ratio: Float) {

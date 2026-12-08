@@ -1,4 +1,5 @@
 var console = Console()
+
 var ratio = 0.5
 
 func NullIntoAPlainNumber() {

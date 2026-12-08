@@ -1,8 +1,9 @@
+var console = Console()
+
 var node = Node(this)
 var rows = 2
 var columns = 2
 var typing = true
-var console = Console()
 
 func ATakenBackTagAmongPassedChildrenLosesWhatItWasHanded() {
     <Orbit>

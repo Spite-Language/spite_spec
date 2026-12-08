@@ -4,6 +4,7 @@ union Shape {
 }
 
 var console = Console()
+
 var favorite: Shape? = null
 
 func ClassTest() {

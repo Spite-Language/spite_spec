@@ -1,4 +1,5 @@
 var turns = 0
+
 var _laps: Long = 3000000
 
 func Endless(from: String): Endless? {

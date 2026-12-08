@@ -3,6 +3,7 @@ type Shown {
 }
 
 var console = Console()
+
 var gadget = Gadget()
 
 func SatisfiesTypeOfAClassACallAnswers() {

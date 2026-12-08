@@ -4,6 +4,7 @@ union Pet {
 }
 
 var power = 3
+
 var _charge = 5
 var _pet: Pet? = null
 

@@ -1,6 +1,7 @@
 var console = Console()
 var clock = Clock()
 var program = Program()
+
 var _passes = 100
 var _just_under_a_millisecond = 999
 var _just_over_a_millisecond = 1999

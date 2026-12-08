@@ -1,4 +1,5 @@
 var console = Console()
+
 var nickname: String? = null
 
 func AndNarrowing() {

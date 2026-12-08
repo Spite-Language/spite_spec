@@ -5,9 +5,11 @@ union Shape {
 
 var console = Console()
 var program = Program()
+
 var kept_sum: Sum? = null
 var kept_shape: Shape? = null
 var sums = List<Sum>()
+
 var _sum_count = 1000
 
 func AClassWordNothingReadsIsLeftOut() {

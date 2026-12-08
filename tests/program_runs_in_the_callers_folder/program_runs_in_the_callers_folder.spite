@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var folder = ".spite/callers_folder"
 
 func ProgramRunsInTheCallersFolder() {

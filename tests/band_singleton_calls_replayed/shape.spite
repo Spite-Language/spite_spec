@@ -1,9 +1,11 @@
-var total = 0
-var _corner_count = 40
 var journal = Journal()
 var rules = Rules()
+
+var total = 0
 var seed: Integer
 var weights: Weights
+
+var _corner_count = 40
 
 func Shape(starting_seed: Integer, starting_weights: Weights) {
     seed = starting_seed

@@ -1,8 +1,10 @@
 var console = Console()
 var build = Build()
 var program = Program()
+
 var worker = Worker()
 var frames = 0
+
 var _reload_seconds = 5
 
 func HotReloadWaitsForAStoppedCall() {

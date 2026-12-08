@@ -3,8 +3,9 @@ union Entry {
     Folder
 }
 
-var entries = List<Entry>()
 var console = Console()
+
+var entries = List<Entry>()
 var name: String
 
 func Folder(new_name: String) {

@@ -1,8 +1,9 @@
 var total: Long = 0
-var _bump_rounds = 200
-var _name_kinds = 5000
 var names = List<String>()
 var step: Integer
+
+var _bump_rounds = 200
+var _name_kinds = 5000
 
 func Counter(seed: Integer) {
     step = seed % 5 + 1

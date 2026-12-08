@@ -1,4 +1,5 @@
 var console = Console()
+
 var base = 10
 
 func add(number: Integer): Integer {

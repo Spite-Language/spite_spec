@@ -4,8 +4,9 @@ enum Phase {
     'update'
 }
 
-var system = $system_type()
 var console = Console()
+
+var system = $system_type()
 var shape = $system_type.argument_count("<phase>_each")
 
 func run() {

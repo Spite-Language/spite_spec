@@ -1,6 +1,8 @@
 var console = Console()
+
 var position = 0
 var items = [0, 0, 0]
+
 var _assigned = 7
 
 func AssignmentValueBeforeItsIndex() {

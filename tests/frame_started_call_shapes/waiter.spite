@@ -1,4 +1,5 @@
 var program = Program()
+
 var done = false
 
 func go() {

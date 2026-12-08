@@ -1,5 +1,7 @@
 var console = Console()
+
 var repositories = List<Repository>()
+
 var _missing_star_count = 999
 
 func MemberTemplates() {
