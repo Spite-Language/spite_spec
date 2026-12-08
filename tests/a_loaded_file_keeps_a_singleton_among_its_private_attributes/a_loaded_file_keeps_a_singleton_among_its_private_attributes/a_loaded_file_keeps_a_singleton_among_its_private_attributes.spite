@@ -1,0 +1,9 @@
+var console = Console()
+
+var kit = Kit()
+
+func ALoadedFileKeepsASingletonAmongItsPrivateAttributes() {
+    load "../kit"
+    kit.show()
+    console.print("done")
+}
