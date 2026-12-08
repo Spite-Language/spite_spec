@@ -44,12 +44,12 @@ func present(): Short? {
 
 func half(): Float? {
     fallback kept == seen.count()
-    var one: Float = 0.5
+    var one = 0.5
     return one
 }
 
 func no_half(): Float? {
     fallback kept == seen.count() + kept
-    var one: Float = 0.5
+    var one = 0.5
     return one
 }

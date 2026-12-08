@@ -1,0 +1,8 @@
+var node = Node(this)
+var children = List<String>()
+var console = Console()
+
+func show() {
+    var joined = children.join("")
+    console.print(joined)
+}

@@ -1,5 +1,5 @@
 var parent: JsxAGetterReadIsFollowed.Piece? = null
-var blue: Float = 0.0
+var blue = 0.0
 
 func describe(): String {
     return "blue {blue}"

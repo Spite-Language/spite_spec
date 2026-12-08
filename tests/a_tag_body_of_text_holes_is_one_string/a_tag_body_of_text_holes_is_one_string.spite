@@ -1,0 +1,13 @@
+var node = Node(this)
+
+func ATagBodyOfTextHolesIsOneString() {
+    <Leaf />
+    <Mixed />
+    <FullName />
+    var texts = node.find(Text)
+    texts.each(show_one)
+}
+
+func show_one(text: Text) {
+    text.show()
+}
