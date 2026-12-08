@@ -1,8 +1,8 @@
 var console = Console()
 
-func ListedFunctionHasNoOwner() {
+func ListedFunctionHasNoInstance() {
     var troll = Monster()
     var roar = troll.functions["roar"]
     crash roar
-    console.debug(roar.owner)
+    console.debug(roar.instance)
 }

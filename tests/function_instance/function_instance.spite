@@ -1,14 +1,14 @@
 var console = Console()
 var label = "the program"
 
-func FunctionOwner() {
+func FunctionInstance() {
     var change = shouted
-    var owner = change.owner
+    var instance = change.instance
     var quiet = change("quiet")
-    console.print(owner.label, quiet)
+    console.print(instance.label, quiet)
     var shouter = Shouter("the shouter")
     var shout = shouter.shout
-    var bound = shout.owner
+    var bound = shout.instance
     var loud = shout("loud")
     console.print(bound.label, loud)
 }

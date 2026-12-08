@@ -1,8 +1,8 @@
 var console = Console()
 
-func AttributeOwnerPrintedWithoutToString() {
+func AttributeInstancePrintedWithoutToString() {
     var gauge = Gauge()
     var found = gauge.attributes["level"]
     console.print(found.value)
-    console.print(found.owner)
+    console.print(found.instance)
 }
