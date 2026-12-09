@@ -1,13 +1,12 @@
 var console = Console()
-var plain = DynamicLibrary(
-    "tests/foreign_callback_owner_drops_before_its_attributes/fixture.dll",
-    {"click": DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("count", Integer)], Nothing)},
-)
-
+var plain = DynamicLibrary()
 var _first = 1
 var _second = 2
 
 func ForeignCallbackOwnerDropsBeforeItsAttributes() {
+    var plain_opened = plain.load("tests/foreign_callback_owner_drops_before_its_attributes/fixture.dll")
+    crash plain_opened
+    plain.functions["click"] = DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("count", Integer)], Nothing)
     make_and_lose_a_speaker()
     console.print("the owner is gone")
     click(_second)

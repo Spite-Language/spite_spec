@@ -1,11 +1,9 @@
-var library = DynamicLibrary(
-    "fixture.dll",
-    {
-        "keep": DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long), DynamicLibrary.Argument("context", Long)], Nothing)
-    },
-)
+var library = DynamicLibrary()
 
 func ForeignCallbackTextResult() {
+    var library_opened = library.load("fixture.dll")
+    crash library_opened
+    library.functions["keep"] = DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long), DynamicLibrary.Argument("context", Long)], Nothing)
     var namer = Namer()
     var calling = ForeignCallback(namer.label, 'context_last')
     keep(calling.address, calling.context)

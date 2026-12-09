@@ -1,12 +1,10 @@
 var console = Console()
-var plain = DynamicLibrary(
-    "tests/foreign_missing_symbol/fixture.dll",
-    {
-        "ring_bell": DynamicLibrary.FunctionDeclaration("ring_bell", [DynamicLibrary.Argument("times", Integer)], Nothing)
-    },
-)
+var plain = DynamicLibrary()
 
 func ForeignMissingSymbol() {
+    var plain_opened = plain.load("tests/foreign_missing_symbol/fixture.dll")
+    crash plain_opened
+    plain.functions["ring_bell"] = DynamicLibrary.FunctionDeclaration("ring_bell", [DynamicLibrary.Argument("times", Integer)], Nothing)
     console.print("before the library is used")
     ring_bell(1)
     console.print("never printed")

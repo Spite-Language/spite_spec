@@ -1,13 +1,11 @@
 var console = Console()
-var plain = DynamicLibrary(
-    "tests/foreign_callback_after_call/fixture.dll",
-    {
-        "keep_click": DynamicLibrary.FunctionDeclaration("keep_click", [DynamicLibrary.Argument("clicking", Function<Integer, Nothing>)], Nothing)
-        "click": DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("count", Integer)], Nothing)
-    },
-)
+var plain = DynamicLibrary()
 
 func ForeignCallbackAfterCall() {
+    var plain_opened = plain.load("tests/foreign_callback_after_call/fixture.dll")
+    crash plain_opened
+    plain.functions["keep_click"] = DynamicLibrary.FunctionDeclaration("keep_click", [DynamicLibrary.Argument("clicking", Function<Integer, Nothing>)], Nothing)
+    plain.functions["click"] = DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("count", Integer)], Nothing)
     var keeping = DynamicLibrary.Call(plain.functions["keep_click"])
     keeping.arguments["clicking"] = clicked
     keeping.call()

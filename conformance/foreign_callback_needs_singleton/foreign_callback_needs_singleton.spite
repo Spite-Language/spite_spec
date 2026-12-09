@@ -1,9 +1,9 @@
-var library = DynamicLibrary(
-    "fixture.dll",
-    {"keep": DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long)], Nothing)},
-)
+var library = DynamicLibrary()
 
 func ForeignCallbackNeedsSingleton() {
+    var library_opened = library.load("fixture.dll")
+    crash library_opened
+    library.functions["keep"] = DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long)], Nothing)
     var counter = Counter()
     var calling = ForeignCallback(counter.counted, 'no_context')
     keep(calling.address)

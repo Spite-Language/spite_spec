@@ -1,13 +1,11 @@
 var console = Console()
-var fixture = DynamicLibrary(
-    "tests/foreign_exception_through_a_callback/fixture.dll",
-    {
-        "throwing": DynamicLibrary.FunctionDeclaration("throw_now", [DynamicLibrary.Argument("count", Integer)], Nothing)
-        "call_and_catch": DynamicLibrary.FunctionDeclaration("call_and_catch", [DynamicLibrary.Argument("callback", Function<Integer, Nothing>)], Integer)
-    },
-)
+var fixture = DynamicLibrary()
 
 func ForeignExceptionThroughACallback() {
+    var fixture_opened = fixture.load("tests/foreign_exception_through_a_callback/fixture.dll")
+    crash fixture_opened
+    fixture.functions["throwing"] = DynamicLibrary.FunctionDeclaration("throw_now", [DynamicLibrary.Argument("count", Integer)], Nothing)
+    fixture.functions["call_and_catch"] = DynamicLibrary.FunctionDeclaration("call_and_catch", [DynamicLibrary.Argument("callback", Function<Integer, Nothing>)], Integer)
     console.print("before the throw")
     var answer = call_and_catch(throwing)
     console.print("never printed", answer)
