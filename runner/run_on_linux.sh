@@ -2,7 +2,7 @@
 # run_on_linux.sh [FOLDER]: on Linux, runs every test of FOLDER (default: here; linux_suite.sh gives the copied .linux_suite) built
 # for Linux (tests/<name>/.spite/build/<name>.exe, or tests/<name>/<name>/.spite/...), and compares its exit code and
 # both streams with expected_exit_code.txt and expected_output.txt as the runner does (trimmed, `...` stands for any
-# text). Prints FAIL per failing test and a count; exits 1 on a failure. ../README.md#the-suite-on-linux
+# text; arguments.txt is split with the shell's quoting). Prints FAIL per failing test and a count; exits 1 on a failure. ../README.md#the-suite-on-linux
 cd "${1:-.}" || exit 1
 limit=${SPITE_TIME_LIMIT:-120}
 failed=0
@@ -52,7 +52,8 @@ for wanted_file in tests/*/expected_exit_code.txt; do
   [ -f "$folder/input.txt" ] && input=$folder/input.txt
   arguments=""
   [ -f "$folder/arguments.txt" ] && arguments=$(tr -d '\r\n' < "$folder/arguments.txt")
-  output=$(timeout "$limit" "$executable" $arguments < "$input" 2>&1)
+  eval "set -- $arguments"
+  output=$(timeout "$limit" "$executable" "$@" < "$input" 2>&1)
   code=$?
   written=$(tr -d '\r\n' < "$wanted_file")
   wanted=$(( (written % 256 + 256) % 256 ))
@@ -64,10 +65,12 @@ for wanted_file in tests/*/expected_exit_code.txt; do
     printf '%s\n' "$output" | head -5 | sed 's/^/  /'
     failed=$((failed + 1)); continue
   fi
-  if [ -f "$folder/expected_output.txt" ]; then
-    if ! printf '%s\n' "$output" | awk "$compare" - "$folder/expected_output.txt"; then
+  expected=$folder/expected_output.txt
+  [ -f "$folder/expected_output_on_linux.txt" ] && expected=$folder/expected_output_on_linux.txt
+  if [ -f "$expected" ]; then
+    if ! printf '%s\n' "$output" | awk "$compare" - "$expected"; then
       echo "FAIL $folder: the output differs"
-      echo "  expected: $(tr -d '\r' < "$folder/expected_output.txt")"
+      echo "  expected: $(tr -d '\r' < "$expected")"
       echo "  got:      $output"
       failed=$((failed + 1)); continue
     fi

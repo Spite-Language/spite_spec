@@ -37,6 +37,7 @@ change is checked by the tests it touches and not by one long run of everything.
     tests/<name>/flags.txt                    the compiler's flags after the folder (optional)
     tests/<name>/arguments.txt                what the program is run with (optional)
     tests/<name>/runs_on.txt                  the system it runs on, when not the runner's own (optional, `linux`)
+    tests/<name>/expected_output_on_linux.txt what it prints on Linux, where that differs (optional)
     tests/<name>/same_bytes_in_another_folder.txt   built again in a deeper folder, and its .exe, .crashes and
                                               .functions must be the same bytes (optional, empty)
     conformance/<name>/<name>.spite           a program that must fail to compile
@@ -77,7 +78,8 @@ Linux: the refusals decide. Any other failed build fails. A built test is copied
 machine `ssh <host>` reaches (into `~/spite/linux_suite`, or `SPITE_LINUX_FOLDER`, made fresh), and runs
 `sh run_on_linux.sh .` there: each test's exit code and both streams are compared with its expected files as the
 runner does (trimmed, `...` for any text). Linux keeps an exit code's last 8 bits, so `expected_exit_code.txt` is
-compared by them there (1000 is 232). It exits 1 when a build or a run fails.
+compared by them there (1000 is 232), `arguments.txt` is split by the shell's quoting, and a test whose output
+names the system it was built on keeps what Linux prints in `expected_output_on_linux.txt`. It exits 1 when a build or a run fails.
 
 ### A fixed program is compiled again
 
