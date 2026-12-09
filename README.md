@@ -81,8 +81,9 @@ beside this one; a test whose `flags.txt` names `--standard-library-path` keeps 
 
 ## Running them
 
-The runner is a Spite program, `runner/runner.spite`, built by the compiler it runs the tests with (build
-the compiler first with `bash scripts/bootstrap.sh` in `../spite_compiler`). Run from this folder:
+The runner is a Spite program, `runner/runner.spite`, built by the compiler it runs the tests with: install the compiler as
+[getting_started.md](https://github.com/Spite-Language/spite_documentation/blob/master/getting_started.md#install-the-compiler)
+says, in `../spite_compiler/.spite/` (`bash scripts/bootstrap.sh` there then rebuilds it from source). Run from this folder:
 
     (cd runner && ../../spite_compiler/.spite/spite.exe --build)
     runner/.spite/build/runner.exe
