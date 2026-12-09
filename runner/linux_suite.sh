@@ -9,6 +9,8 @@ folder=${SPITE_LINUX_FOLDER:-spite/linux_suite}
 case "$folder" in
   ""|/*|.|*..*|*" "*) echo "SPITE_LINUX_FOLDER must be a folder under the home folder, not '$folder'"; exit 1 ;;
 esac
+rm -rf -- .linux_suite
+[ -e .linux_suite ] && { echo "the last .linux_suite could not be removed"; exit 1; }
 runner/.spite/build/runner.exe --linux "$@"
 built=$?
 [ -d .linux_suite/tests ] || { echo "nothing was built for Linux"; exit 1; }

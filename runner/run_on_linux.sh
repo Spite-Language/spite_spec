@@ -49,7 +49,7 @@ for wanted_file in tests/*/expected_exit_code.txt; do
   [ -d "$folder/$name/.spite" ] && project=$folder/$name
   executable=$project/.spite/build/$name.exe
   if [ ! -f "$executable" ]; then
-    if [ "$(tr -d '\r\n' < "$folder/runs_on.txt" 2>/dev/null)" = linux ]; then
+    if [ -f "$folder/runs_on.txt" ] && [ "$(tr -d '\r\n' < "$folder/runs_on.txt")" = linux ]; then
       echo "FAIL $folder: $executable was not built (run the runner for Linux on Windows first)"; failed=$((failed + 1))
     fi
     continue
