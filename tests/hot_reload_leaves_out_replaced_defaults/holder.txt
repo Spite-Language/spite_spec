@@ -1,0 +1,9 @@
+var helper = Helper("default")
+
+func Holder(given: Helper) {
+    helper = given
+}
+
+func word(): String {
+    return helper.word
+}
