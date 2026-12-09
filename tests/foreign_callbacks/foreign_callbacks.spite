@@ -1,25 +1,20 @@
 var console = Console()
-var plain = DynamicLibrary(
-    "tests/foreign_callbacks/fixture.dll",
-    {
-        "sum_mapped": DynamicLibrary.FunctionDeclaration("sum_mapped", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("mapping", Function<Integer, Integer>)], Integer)
-        "visit_each": DynamicLibrary.FunctionDeclaration("visit_each", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("visitor", Long), DynamicLibrary.Argument("context", Long)], Integer)
-        "run_on_thread": DynamicLibrary.FunctionDeclaration("run_on_thread", [DynamicLibrary.Argument("reporter", Long), DynamicLibrary.Argument("context", Long), DynamicLibrary.Argument("value", Integer)], Nothing)
-    },
-)
-var declared = DynamicLibrary(
-    "tests/foreign_callbacks/fixture.dll",
-    {
-        "declared_sum_mapped": DynamicLibrary.FunctionDeclaration("sum_mapped", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("mapping", Function<Integer, Integer>)], Integer)
-        "keep_procedure": DynamicLibrary.FunctionDeclaration("keep_procedure", [DynamicLibrary.Argument("procedure", Long)], Nothing)
-        "send_message": DynamicLibrary.FunctionDeclaration("send_message", [DynamicLibrary.Argument("window", Long), DynamicLibrary.Argument("message", UnsignedInteger), DynamicLibrary.Argument("parameter", Long)], Long)
-    },
-)
+var plain = DynamicLibrary()
+var declared = DynamicLibrary()
+var scale = 3
 var windows = Windows()
 
-var scale = 3
-
 func ForeignCallbacks() {
+    var declared_opened = declared.load("tests/foreign_callbacks/fixture.dll")
+    crash declared_opened
+    declared.functions["declared_sum_mapped"] = DynamicLibrary.FunctionDeclaration("sum_mapped", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("mapping", Function<Integer, Integer>)], Integer)
+    declared.functions["keep_procedure"] = DynamicLibrary.FunctionDeclaration("keep_procedure", [DynamicLibrary.Argument("procedure", Long)], Nothing)
+    declared.functions["send_message"] = DynamicLibrary.FunctionDeclaration("send_message", [DynamicLibrary.Argument("window", Long), DynamicLibrary.Argument("message", UnsignedInteger), DynamicLibrary.Argument("parameter", Long)], Long)
+    var plain_opened = plain.load("tests/foreign_callbacks/fixture.dll")
+    crash plain_opened
+    plain.functions["sum_mapped"] = DynamicLibrary.FunctionDeclaration("sum_mapped", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("mapping", Function<Integer, Integer>)], Integer)
+    plain.functions["visit_each"] = DynamicLibrary.FunctionDeclaration("visit_each", [DynamicLibrary.Argument("count", Integer), DynamicLibrary.Argument("visitor", Long), DynamicLibrary.Argument("context", Long)], Integer)
+    plain.functions["run_on_thread"] = DynamicLibrary.FunctionDeclaration("run_on_thread", [DynamicLibrary.Argument("reporter", Long), DynamicLibrary.Argument("context", Long), DynamicLibrary.Argument("value", Integer)], Nothing)
     var mapped = sum_mapped(4, scaled)
     var declared_mapped = declared_sum_mapped(2, scaled)
     console.print(mapped, declared_mapped)

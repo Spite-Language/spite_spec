@@ -1,10 +1,10 @@
 var console = Console()
-var library = DynamicLibrary(
-    "fixture.dll",
-    {"store": DynamicLibrary.FunctionDeclaration("store", [DynamicLibrary.Argument("value", Console)], Integer)},
-)
+var library = DynamicLibrary()
 
 func ForeignCallMistakes() {
+    var library_opened = library.load("fixture.dll")
+    crash library_opened
+    library.functions["store"] = DynamicLibrary.FunctionDeclaration("store", [DynamicLibrary.Argument("value", Console)], Integer)
     call_through(library)
     var stored = store(console)
     console.print(stored, library.fixture_answer)
