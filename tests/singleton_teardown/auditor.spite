@@ -6,9 +6,9 @@ var plain = DynamicLibrary()
 var ledger = Ledger()
 
 func Auditor() {
-    var plain_opened = plain.load("tests/foreign_library/fixture.dll")
+    var plain_opened = plain.load_file("tests/foreign_library/fixture.dll")
     crash plain_opened
-    plain.functions["sum_of"] = DynamicLibrary.FunctionDeclaration("add_numbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
+    plain.declarations["sum_of"] = DynamicLibrary.FunctionDeclaration("add_numbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
 }
 
 func check(): Integer {
@@ -23,7 +23,7 @@ func drop() {
 }
 
 func sum_of(first: Integer, second: Integer): Integer {
-    var call = DynamicLibrary.Call(plain.functions["sum_of"])
+    var call = DynamicLibrary.Call(plain.declarations["sum_of"])
     call.arguments["first"] = first
     call.arguments["second"] = second
     return call.call()
