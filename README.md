@@ -62,9 +62,22 @@ holds the whole test folder, so the `spite` folder stays the test's own and is n
 
 A test whose `runs_on.txt` names another system than the one the runner was built for (`linux`, with
 `--target-operating-system=linux` in its `flags.txt`) is built like any test, and passes when its executable is
-there; it is not run, since this machine cannot run it. On that system, `sh runner/run_on_linux.sh` runs each built
-one and compares its exit code and its output with the test's expected files, both streams together, as the runner
-does: build the tests on Windows first (`runner.exe --tests=tests/<name>,...`), copy the folder over, and run it there.
+there; it is not run, since this machine cannot run it. The suite on Linux runs it.
+
+### The suite on Linux
+
+`runner.exe --linux` (with `--tests=...` to choose, as always) builds each test of `tests/` for Linux instead of
+running it: its `flags.txt` plus `--target-operating-system=linux`. A test whose build is refused for what a Linux
+build lacks (the compiler's or the library's Linux refusals: files, sockets, processes, threads of their own, foreign
+libraries, hot reload, the REPL ...) is Windows' only and is counted apart, so no file marks which tests run on
+Linux: the refusals decide. Any other failed build fails. A built test is copied, with its expected files, into
+`.linux_suite/tests/<name>`.
+
+`SPITE_LINUX_HOST=<host> bash runner/linux_suite.sh [--tests=...]` does that, copies `.linux_suite` to the Linux
+machine `ssh <host>` reaches (into `~/spite/linux_suite`, or `SPITE_LINUX_FOLDER`, made fresh), and runs
+`sh run_on_linux.sh .` there: each test's exit code and both streams are compared with its expected files as the
+runner does (trimmed, `...` for any text). Linux keeps an exit code's last 8 bits, so `expected_exit_code.txt` is
+compared by them there (1000 is 232). It exits 1 when a build or a run fails.
 
 ### A fixed program is compiled again
 
