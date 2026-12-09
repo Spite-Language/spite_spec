@@ -39,6 +39,7 @@ func RangeWalks() {
     var empty_count = empty.count()
     var is_none = empty.is_empty()
     console.print(empty_total, empty_count, is_none)
+    (1..2).each(show_number)
 }
 
 func show(walked: Range) {
@@ -67,4 +68,8 @@ func is_even(number: Integer): Boolean {
 
 func is_odd(number: Integer): Boolean {
     return number % 2 != 0
+}
+
+func show_number(number: Integer) {
+    console.print("number", number)
 }
