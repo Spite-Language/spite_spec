@@ -2,20 +2,20 @@ var console = Console()
 var fixture = DynamicLibrary()
 
 func MemoryCHandsOut() {
-    var opened = fixture.load("tests/memory_c_hands_out/fixture.dll")
+    var opened = fixture.load_file("tests/memory_c_hands_out/fixture.dll")
     crash opened
-    fixture.functions["map_block"] = DynamicLibrary.FunctionDeclaration(
+    fixture.declarations["map_block"] = DynamicLibrary.FunctionDeclaration(
         "map_block",
         [DynamicLibrary.Argument("size", DynamicLibrary.CSize), DynamicLibrary.Argument("data", DynamicLibrary.CMemory)],
         DynamicLibrary.CInt,
     )
-    fixture.functions["block_sum"] = DynamicLibrary.FunctionDeclaration(
+    fixture.declarations["block_sum"] = DynamicLibrary.FunctionDeclaration(
         "block_sum",
         [DynamicLibrary.Argument("count", DynamicLibrary.CInt)],
         DynamicLibrary.CInt,
     )
-    fixture.functions["block_address"] = DynamicLibrary.FunctionDeclaration("block_address", [], DynamicLibrary.CPointer)
-    fixture.functions["no_block"] = DynamicLibrary.FunctionDeclaration("no_block", [], DynamicLibrary.CPointer)
+    fixture.declarations["block_address"] = DynamicLibrary.FunctionDeclaration("block_address", [], DynamicLibrary.CPointer)
+    fixture.declarations["no_block"] = DynamicLibrary.FunctionDeclaration("no_block", [], DynamicLibrary.CPointer)
     var mapped = DynamicLibrary.CMemory(16)
     var answer = map_block(16, mapped)
     var bytes: Buffer? = mapped
@@ -41,24 +41,24 @@ func MemoryCHandsOut() {
 }
 
 func map_block(size: Long, data: DynamicLibrary.CMemory): Integer {
-    var call = DynamicLibrary.Call(fixture.functions["map_block"])
+    var call = DynamicLibrary.Call(fixture.declarations["map_block"])
     call.arguments["size"] = size
     call.arguments["data"] = data
     return call.call()
 }
 
 func block_sum(count: Integer): Integer {
-    var call = DynamicLibrary.Call(fixture.functions["block_sum"])
+    var call = DynamicLibrary.Call(fixture.declarations["block_sum"])
     call.arguments["count"] = count
     return call.call()
 }
 
 func block_address(): DynamicLibrary.CPointer {
-    var call = DynamicLibrary.Call(fixture.functions["block_address"])
+    var call = DynamicLibrary.Call(fixture.declarations["block_address"])
     return call.call()
 }
 
 func no_block(): DynamicLibrary.CPointer {
-    var call = DynamicLibrary.Call(fixture.functions["no_block"])
+    var call = DynamicLibrary.Call(fixture.declarations["no_block"])
     return call.call()
 }

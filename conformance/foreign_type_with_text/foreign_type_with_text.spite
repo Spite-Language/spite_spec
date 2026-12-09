@@ -16,7 +16,7 @@ func ForeignTypeWithText() {
 }
 
 func store(labelled: Labelled): Integer {
-    var call = DynamicLibrary.Call(library.functions["store"])
+    var call = DynamicLibrary.Call(library.declarations["store"])
     call.arguments["labelled"] = labelled
     return call.call()
 }

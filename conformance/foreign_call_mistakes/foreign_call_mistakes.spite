@@ -2,9 +2,9 @@ var console = Console()
 var library = DynamicLibrary()
 
 func ForeignCallMistakes() {
-    var library_opened = library.load("fixture.dll")
+    var library_opened = library.load_file("fixture.dll")
     crash library_opened
-    library.functions["store"] = DynamicLibrary.FunctionDeclaration("store", [DynamicLibrary.Argument("value", Console)], Integer)
+    library.declarations["store"] = DynamicLibrary.FunctionDeclaration("store", [DynamicLibrary.Argument("value", Console)], Integer)
     call_through(library)
     var stored = store(console)
     console.print(stored, library.fixture_answer)
@@ -16,7 +16,7 @@ func call_through(passed: DynamicLibrary) {
 }
 
 func store(value: Console): Integer {
-    var call = DynamicLibrary.Call(library.functions["store"])
+    var call = DynamicLibrary.Call(library.declarations["store"])
     call.arguments["value"] = value
     return call.call()
 }

@@ -14,9 +14,9 @@ var user32 = DynamicLibrary()
 var console = Console()
 
 func ForeignStructByValueInUser32() {
-    var opened = user32.load("user32.dll")
+    var opened = user32.load_file("user32.dll")
     crash opened
-    user32.functions["point_in_rectangle"] = DynamicLibrary.FunctionDeclaration(
+    user32.declarations["point_in_rectangle"] = DynamicLibrary.FunctionDeclaration(
         "PtInRect",
         [DynamicLibrary.Argument("rectangle", Rectangle), DynamicLibrary.Argument("point", DynamicLibrary.CValue<Point>)],
         DynamicLibrary.CBool,
@@ -34,7 +34,7 @@ func ForeignStructByValueInUser32() {
 }
 
 func point_in_rectangle(rectangle: Rectangle, point: Point): Boolean {
-    var call = DynamicLibrary.Call(user32.functions["point_in_rectangle"])
+    var call = DynamicLibrary.Call(user32.declarations["point_in_rectangle"])
     call.arguments["rectangle"] = rectangle
     call.arguments["point"] = point
     return call.call()

@@ -18,7 +18,7 @@ func ForeignTypeWithAList() {
 }
 
 func length_of(labelled: Labelled): Integer {
-    var call = DynamicLibrary.Call(c_runtime.functions["length_of"])
+    var call = DynamicLibrary.Call(c_runtime.declarations["length_of"])
     call.arguments["labelled"] = labelled
     return call.call()
 }
