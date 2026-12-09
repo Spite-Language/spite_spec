@@ -3,6 +3,7 @@ type Held {
 }
 
 var console = Console()
+
 var held: Held
 
 func Holder(starting_held: Held) {

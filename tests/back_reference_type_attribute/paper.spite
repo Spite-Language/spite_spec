@@ -1,5 +1,6 @@
-var holder: BackReferenceTypeAttribute.Holding? = null
 var console = Console()
+
+var holder: BackReferenceTypeAttribute.Holding? = null
 var name: String
 
 func Paper(new_name: String) {

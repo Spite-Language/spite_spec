@@ -1,4 +1,5 @@
 var console = Console()
+
 var _seed: Long = 7
 var _draws = 700
 

@@ -1,4 +1,5 @@
 var ledger = Ledger()
+
 var count: Integer
 
 func Poster(new_count: Integer) {

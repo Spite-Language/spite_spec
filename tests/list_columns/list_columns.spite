@@ -6,11 +6,12 @@ type Moving {
 }
 
 var console = Console()
-var runner = Runner<Moving>()
-var mover = Mover()
 var positions = Column<Position>()
 var velocities = Column<Velocity>()
 var trails = Column<Trail>()
+
+var runner = Runner<Moving>()
+var mover = Mover()
 
 func ListColumns() {
     var entity = 0

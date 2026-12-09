@@ -1,6 +1,7 @@
 generic $row_type
 
 var world = World()
+
 var missing = false
 
 func run(mover: Mover) {

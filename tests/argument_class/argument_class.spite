@@ -1,5 +1,6 @@
 var console = Console()
 var healths = Column<Health>()
+
 var runner = Runner<HealSystem>()
 
 func ArgumentClass() {

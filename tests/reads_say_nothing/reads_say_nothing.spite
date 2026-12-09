@@ -1,4 +1,5 @@
 var console = Console()
+
 var _letter_h_code: Byte = 104
 var _invalid_utf8_byte: Byte = 255
 

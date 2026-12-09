@@ -1,4 +1,5 @@
 var console = Console()
+
 var values = List<Integer>()
 
 func BoundBaseAtMost65Limit() {

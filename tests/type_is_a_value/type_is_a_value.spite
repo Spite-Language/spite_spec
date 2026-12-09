@@ -8,6 +8,7 @@ type Listed {
 }
 
 var console = Console()
+
 var kept: Spite.Type = Listed
 
 func TypeIsAValue() {

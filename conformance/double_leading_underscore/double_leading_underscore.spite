@@ -1,4 +1,5 @@
 var console = Console()
+
 var __strike = 1
 
 func DoubleLeadingUnderscore() {

@@ -1,5 +1,6 @@
 var console = Console()
 var clock = Clock()
+
 var small_count = 1000
 var large_count = 100000
 var asked_count = 200000

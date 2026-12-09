@@ -5,6 +5,7 @@ union Task {
 
 var console = Console()
 var program = Program()
+
 var finished = false
 var flag = false
 var calls = 0

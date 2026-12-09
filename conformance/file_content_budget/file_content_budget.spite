@@ -4,6 +4,7 @@ enum Shade {
 }
 
 var console = Console()
+
 var total = 0
 
 # ../../../spite_documentation/style.md#the-file-content-budget

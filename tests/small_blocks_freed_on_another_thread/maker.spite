@@ -1,6 +1,7 @@
 var points = List<Point>()
-var _points_made = 20000
 var step: Integer
+
+var _points_made = 20000
 
 func Maker(new_step: Integer) {
     step = new_step

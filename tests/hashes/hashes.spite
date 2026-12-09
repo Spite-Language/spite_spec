@@ -2,7 +2,9 @@ var console = Console()
 var argon2 = Argon2()
 var random = SecureRandom()
 var sha256 = Sha256()
+
 var digits = "0123456789abcdef"
+
 var _long_key_length = 131
 var _long_key_byte: Byte = 170
 

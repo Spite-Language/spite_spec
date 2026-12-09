@@ -1,6 +1,7 @@
-var _far_distance = 500
 var across: Integer
 var down: Integer
+
+var _far_distance = 500
 
 func Point(starting_across: Integer, starting_down: Integer) {
     across = starting_across

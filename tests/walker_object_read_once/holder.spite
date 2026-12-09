@@ -1,4 +1,5 @@
 var reads = 0
+
 var _registry = Registry()
 
 func get_registry(): Registry {

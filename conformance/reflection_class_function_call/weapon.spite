@@ -1,4 +1,5 @@
 var console = Console()
+
 var damage = 2
 
 func debug() {

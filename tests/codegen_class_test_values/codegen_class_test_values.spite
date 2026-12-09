@@ -4,6 +4,7 @@ enum Shade {
 }
 
 var console = Console()
+
 var _ready = true
 
 func CodegenClassTestValues() {

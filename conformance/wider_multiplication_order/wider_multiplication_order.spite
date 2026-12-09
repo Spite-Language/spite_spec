@@ -1,4 +1,5 @@
 var console = Console()
+
 var _large_total: Long = 5000000000
 
 func WiderMultiplicationOrder() {

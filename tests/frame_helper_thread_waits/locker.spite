@@ -1,4 +1,5 @@
 var taken = false
+
 var _lock_path = ".spite/frame_helper_thread_waits.lock"
 
 func take() {

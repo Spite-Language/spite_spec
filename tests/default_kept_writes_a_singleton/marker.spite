@@ -1,4 +1,5 @@
 var board = Board()
+
 var marks: Boolean
 
 func Marker(starting: Boolean) {

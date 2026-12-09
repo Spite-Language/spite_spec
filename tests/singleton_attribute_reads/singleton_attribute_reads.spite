@@ -1,5 +1,6 @@
 var console = Console()
 var registry = Registry()
+
 var kept = List<String>()
 
 func SingletonAttributeReads() {

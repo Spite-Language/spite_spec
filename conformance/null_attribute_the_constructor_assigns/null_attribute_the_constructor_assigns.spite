@@ -3,6 +3,7 @@ type Weapon {
 }
 
 var console = Console()
+
 var weapon: Weapon = null
 
 func NullAttributeTheConstructorAssigns() {

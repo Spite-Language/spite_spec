@@ -1,4 +1,5 @@
 var console = Console()
+
 var rows = [10, 20, 30]
 
 func DefaultAnswerFixed() {

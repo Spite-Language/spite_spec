@@ -4,6 +4,7 @@ union Pet {
 }
 
 var console = Console()
+
 var missing_names = List<String?>()
 
 func NullableValueCallsWhatNullAnswers() {

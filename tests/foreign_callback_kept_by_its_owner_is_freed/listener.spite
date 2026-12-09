@@ -7,10 +7,12 @@ var plain = DynamicLibrary(
         "forget_tick": DynamicLibrary.FunctionDeclaration("forget_tick", [], Nothing)
     },
 )
+
 var heard = 0
+var name: String
+
 var _ticking: ForeignCallback? = null
 var _last = 9
-var name: String
 
 func Listener(starting_name: String) {
     name = starting_name

@@ -1,4 +1,5 @@
 var program = Program()
+
 var total = 0
 
 func add_after_waiting() {

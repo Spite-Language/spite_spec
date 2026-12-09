@@ -1,6 +1,8 @@
 var console = Console()
+
 var level: Tiny = 100
 var port: UnsignedShort = 8080
+
 var _sample_short: Short = 30000
 var _sample_long: Long = 3000000000
 var _large_byte: Byte = 250

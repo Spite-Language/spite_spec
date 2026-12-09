@@ -1,5 +1,7 @@
 var console = Console()
+
 var kept = List<List<Integer>>()
+
 var _list_count = 2000
 
 func LocalListsShareTheirRoom() {

@@ -1,4 +1,5 @@
 var console = Console()
+
 var paint: Color = "no colour"
 
 func LiteralConversionAsAttribute() {

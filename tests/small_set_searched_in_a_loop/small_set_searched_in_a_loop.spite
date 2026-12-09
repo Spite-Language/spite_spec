@@ -1,5 +1,6 @@
 var console = Console()
 var clock = Clock()
+
 var searches = 3000000
 var asked_kinds = 8
 var slowest_percent = 125

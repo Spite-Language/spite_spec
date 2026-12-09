@@ -13,6 +13,7 @@ type Named {
 }
 
 var console = Console()
+
 var favourite: Pet = Cat()
 var diet: Diet = 'meat'
 

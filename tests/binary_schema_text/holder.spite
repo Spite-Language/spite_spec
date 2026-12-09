@@ -3,11 +3,13 @@ enum Mood {
     'angry'
 }
 
+var console = Console()
+
 var name = ""
 var mood: Mood = 'calm'
 var scores = Dictionary<String, Integer>()
+
 var _cache = 0
-var console = Console()
 
 func describe(): String {
     var count = scores.count()

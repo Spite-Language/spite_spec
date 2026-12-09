@@ -1,4 +1,5 @@
 var console = Console()
+
 var top = Level4()
 
 func MemoryReplacedDepth4() {

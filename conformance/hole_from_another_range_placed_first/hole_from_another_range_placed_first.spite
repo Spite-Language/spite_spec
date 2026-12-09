@@ -2,8 +2,9 @@ type Runnable {
     run: Function<Nothing>
 }
 
-var runners = List<Runnable>()
 var console = Console()
+
+var runners = List<Runnable>()
 
 func HoleFromAnotherRangePlacedFirst() {
     System.nested_classes.each(add_system)

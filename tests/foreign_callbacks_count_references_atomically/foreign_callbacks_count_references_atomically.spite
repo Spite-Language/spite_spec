@@ -6,6 +6,7 @@ var fixture = DynamicLibrary(
         "report_from_threads": DynamicLibrary.FunctionDeclaration("report_from_threads", [DynamicLibrary.Argument("threads", Integer), DynamicLibrary.Argument("calls", Integer), DynamicLibrary.Argument("report", Long), DynamicLibrary.Argument("context", Long)], Nothing)
     },
 )
+
 var _threads = 4
 var _calls = 2000
 

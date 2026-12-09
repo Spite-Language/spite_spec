@@ -1,4 +1,5 @@
 var program = Program()
+
 var ready = false
 var reached_the_end = false
 var finished = false

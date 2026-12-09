@@ -1,6 +1,8 @@
 var console = Console()
 var program = Program()
+
 var server = Tcp.Server()
+
 var _port = 47331
 var _most_writes = 100
 var _euro_first_byte = 226

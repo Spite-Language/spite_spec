@@ -1,5 +1,6 @@
 var console = Console()
 var tally = Tally()
+
 var bumper = Bumper()
 var reader = Reader()
 

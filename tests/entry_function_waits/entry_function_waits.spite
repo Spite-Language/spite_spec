@@ -1,6 +1,7 @@
-var greeter = Greeter()
 var console = Console()
 var program = Program()
+
+var greeter = Greeter()
 
 func EntryFunctionWaits() {
     var load_waits = EntryFunctionWaits.function_waits("load_level")

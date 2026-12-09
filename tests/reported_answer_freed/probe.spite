@@ -1,4 +1,5 @@
 var console = Console()
+
 var value: Integer
 
 func Probe(seed: Integer) {

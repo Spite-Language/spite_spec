@@ -1,4 +1,5 @@
 var console = Console()
+
 var answers = List<Boolean?>()
 var seen = List<String>()
 

@@ -3,6 +3,7 @@ type Shown {
 }
 
 var console = Console()
+
 var kept = List<Shown>()
 
 func SwitchOnATypeValue() {

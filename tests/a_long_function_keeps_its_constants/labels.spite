@@ -1,5 +1,6 @@
-var _most_kept = 1000
 var made = List<Label>()
+
+var _most_kept = 1000
 
 func made_from(stem: String) {
     var first = "{stem}$band_split"

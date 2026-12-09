@@ -1,5 +1,6 @@
 var job = Job(0, 0)
 var seen = List<Integer>()
+
 var _rounds = 50
 
 func Worker(starting_job: Job) {

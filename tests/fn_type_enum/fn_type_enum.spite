@@ -8,6 +8,7 @@ type Shown {
 }
 
 var console = Console()
+
 var _today: Weather = 'rainy'
 
 func FnTypeEnum() {

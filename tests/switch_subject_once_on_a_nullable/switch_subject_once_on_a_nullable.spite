@@ -4,6 +4,7 @@ union Kind {
 }
 
 var console = Console()
+
 var thing = Popped()
 
 func SwitchSubjectOnceOnANullable() {

@@ -1,7 +1,8 @@
 var console = Console()
-var chosen = "fixture"
 var wrong_naming = DynamicLibrary("fixture", {})
 var not_literal = DynamicLibrary(chosen, {})
+
+var chosen = "fixture"
 
 func ForeignLibraryMistakes() {
     console.print(chosen)

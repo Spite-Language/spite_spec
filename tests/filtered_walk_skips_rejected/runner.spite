@@ -1,4 +1,5 @@
 var console = Console()
+
 var total = 0
 
 func update_each(amount: Integer, label: String) {

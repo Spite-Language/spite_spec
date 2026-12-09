@@ -7,6 +7,7 @@ type Styling {
 }
 
 var console = Console()
+
 var pieces = List<Component>()
 
 func AWalkOverAValueHeldAsAType() {

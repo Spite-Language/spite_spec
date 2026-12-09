@@ -1,8 +1,10 @@
 var console = Console()
 var program = Program()
-var _port = 47327
+
 var greeting = "hello"
 var turns = 0
+
+var _port = 47327
 
 func ReplPortBuild() {
     var client = Tcp.Client()

@@ -1,6 +1,7 @@
 singleton
 
 var registry = Registry()
+
 var kept = List<Filler>()
 
 func touch() {

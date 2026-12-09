@@ -3,6 +3,7 @@ type Listener {
 }
 
 var console = Console()
+
 var bell = Bell()
 
 func AFunctionAttributeCalledThroughAType() {

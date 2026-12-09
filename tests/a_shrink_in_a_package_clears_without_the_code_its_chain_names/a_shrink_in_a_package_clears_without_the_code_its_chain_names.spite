@@ -1,4 +1,5 @@
 var console = Console()
+
 var scores = [3, 4]
 
 func AShrinkInAPackageClearsWithoutTheCodeItsChainNames() {

@@ -1,4 +1,5 @@
 var console = Console()
+
 var add: Function<Integer, Integer> = doubled
 var label: Function<String> = named
 var ping: Function<Nothing> = pinged

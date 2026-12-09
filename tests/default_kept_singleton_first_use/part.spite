@@ -1,4 +1,5 @@
 var settings = Settings()
+
 var value: Integer
 
 func Part(starting: Integer) {

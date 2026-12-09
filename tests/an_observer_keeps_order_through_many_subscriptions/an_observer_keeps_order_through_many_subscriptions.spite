@@ -1,6 +1,8 @@
 var console = Console()
+
 var heard = Observer<Integer>()
 var shown: List<Integer> = []
+
 var _kitchen = 1000
 var _many = 200
 

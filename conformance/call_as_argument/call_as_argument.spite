@@ -1,4 +1,5 @@
 var console = Console()
+
 var source = "12 apples"
 var tokens = List<Token>()
 var counts = List<Integer>()

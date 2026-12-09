@@ -6,6 +6,7 @@ var library = DynamicLibrary(
         "magnitude": DynamicLibrary.FunctionDeclaration("abs", [DynamicLibrary.Argument("value", Integer)], Integer)
     },
 )
+
 var _ten = 10
 
 func ASplitCopyKeepsItsOwnInstructions() {

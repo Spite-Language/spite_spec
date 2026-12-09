@@ -1,5 +1,7 @@
 var program = Program()
+
 var ready = false
+
 var _pause_milliseconds = 3
 
 func Slowpoke() {

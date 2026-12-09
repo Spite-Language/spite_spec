@@ -1,9 +1,11 @@
 var console = Console()
 var program = Program()
+
 var finished = false
 var position = 0
 var items = [0, 0, 0]
 var box = Box()
+
 var _pause_milliseconds = 3
 var _assigned = 7
 

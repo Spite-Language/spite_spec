@@ -1,5 +1,4 @@
 var console = Console()
-
 var build = Build()
 
 func FinalClassesSpiteClassReopened() {

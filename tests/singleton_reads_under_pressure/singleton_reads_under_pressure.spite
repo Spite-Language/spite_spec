@@ -1,4 +1,5 @@
 var console = Console()
+
 var _wrap = 100003
 
 func SingletonReadsUnderPressure() {

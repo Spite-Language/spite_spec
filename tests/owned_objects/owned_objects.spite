@@ -3,11 +3,12 @@ type Task {
 }
 
 var console = Console()
+var shelf = Shelf()
+var rack = Rack()
+
 var drum = Drum()
 var bass = Bass()
 var echo = Echo()
-var shelf = Shelf()
-var rack = Rack()
 var shelf_work = ShelfWork()
 var rack_work = RackWork()
 

@@ -1,5 +1,6 @@
 var console = Console()
 var registry = Registry()
+
 var _all_textures = 4000
 
 func SingletonLockCalls() {
