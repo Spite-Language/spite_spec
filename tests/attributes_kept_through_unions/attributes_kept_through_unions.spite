@@ -18,10 +18,10 @@ func AttributesKeptThroughUnions() {
 }
 
 func add_up(figure: Figure, limit: Integer) {
-    var step = 0
-    while step < limit {
+    var step = limit - 1
+    while step >= 0 {
         figure.add(step)
-        step = step + 1
+        step = step - 1
     }
 }
 
