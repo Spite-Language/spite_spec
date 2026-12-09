@@ -1,0 +1,11 @@
+first.psd
+1 constructions of Psd
+Psd maker.spite 2 first.psd
+2 constructions of Psd
+Psd maker.spite 2 first.psd
+Psd maker.spite 4 second.psd
+3 constructions of Psd
+Psd maker.spite 2 first.psd
+Psd maker.spite 4 second.psd
+Psd maker.spite 10 third.psd
+make_another declared true
