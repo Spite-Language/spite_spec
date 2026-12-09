@@ -69,7 +69,7 @@ there; it is not run, since this machine cannot run it. The suite on Linux runs 
 
 `runner.exe --linux` (with `--tests=...` to choose, as always) builds each test of `tests/` for Linux instead of
 running it: its `flags.txt` plus `--target-operating-system=linux`. A test whose build is refused for what a Linux
-build lacks (the compiler's or the library's Linux refusals: files, sockets, processes, threads of their own, foreign
+build lacks (the compiler's or the library's Linux refusals: files, sockets, processes, foreign
 libraries, hot reload, the REPL ...) is Windows' only and is counted apart, so no file marks which tests run on
 Linux: the refusals decide. Any other failed build fails. A built test is copied, with its expected files, into
 `.linux_suite/tests/<name>`.
