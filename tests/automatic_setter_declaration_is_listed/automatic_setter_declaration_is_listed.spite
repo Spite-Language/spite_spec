@@ -1,6 +1,6 @@
 var console = Console()
 
-func AutomaticSetterDeclarationOnlyCalled() {
+func AutomaticSetterDeclarationIsListed() {
     var kept = Watched()
     show_attributes(kept)
 }

@@ -1,0 +1,9 @@
+var console = Console()
+
+# Dial writes set_turns and not get_turns: inside set_turns the call by name runs the getter the compiler writes.
+func CompilerWrittenGetterCalledInAWrittenSetter() {
+    var dial = Dial()
+    dial.turns = 3
+    dial.turns = 5
+    console.print(dial.turns, dial.climbed)
+}
