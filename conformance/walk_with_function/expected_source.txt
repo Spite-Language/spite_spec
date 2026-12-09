@@ -12,15 +12,7 @@ func WalkWithFunction() {
 }
 
 func lengths(names: List<String>): List<Integer> {
-    var measured = List<Integer>()
-    var index = 0
-    while index < names.count() {
-        var name = names[index]
-        var length = measure(name)
-        measured.append(length)
-        index = index + 1
-    }
-    return measured
+    return names.map(measure)
 }
 
 func short_names(names: List<String>): List<String> {
