@@ -81,7 +81,14 @@ runner does (trimmed, `...` for any text). Linux keeps an exit code's last 8 bit
 compared by them there (1000 is 232), `arguments.txt` is split by the shell's quoting, and a test whose output
 names the system it was built on keeps what Linux prints in `expected_output_on_linux.txt`. A line `allocations: A frees: F`
 with A equal to F asks only that nothing is left over there, since each system's library makes objects of its own
-(Windows' console holds a `kernel32.dll` library). It exits 1 when a build or a run fails.
+(Windows' console holds a `kernel32.dll` library). It exits 1 when a build or a run fails. The tests run in
+`.linux_suite`, which holds a `.spite` folder as `spite_spec` does, so a test's `.spite/...` files land there.
+
+On the Linux machine alone, with the repositories side by side there and a compiler built for Linux,
+`sh runner/suite_on_linux.sh <compiler> [tests/<name> ...]` from `spite_spec` does both halves: it builds each test as
+`runner.exe --linux` does (a fresh copy in `.copies/<name>`, `SPITE_JOBS` at a time, default 4, a Linux refusal
+counted apart), then runs `.linux_suite` with `run_on_linux.sh`. No Windows machine is needed, so a train can prove
+the Linux suite on the Linux machine while Windows proves the rest.
 
 ### A fixed program is compiled again
 

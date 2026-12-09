@@ -5,6 +5,7 @@
 # text; an `allocations: A frees: F` line with A equal to F asks only that, as the system's own library objects differ;
 # arguments.txt is split with the shell's quoting; the copy's folder named in built_in.txt reads as the test's). Prints FAIL per failing test and a count; exits 1 on a failure. ../README.md#the-suite-on-linux
 cd "${1:-.}" || exit 1
+mkdir -p .spite
 limit=${SPITE_TIME_LIMIT:-120}
 failed=0
 passed=0
