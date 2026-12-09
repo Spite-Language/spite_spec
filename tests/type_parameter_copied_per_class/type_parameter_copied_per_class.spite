@@ -8,6 +8,7 @@ type Sounding {
 
 var console = Console()
 var program = Program()
+
 var written = ""
 
 func TypeParameterCopiedPerClass() {

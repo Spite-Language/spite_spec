@@ -3,6 +3,7 @@ type Sized {
 }
 
 var console = Console()
+
 var wanted = "Wide"
 
 func ReflectedTestNotDecided() {

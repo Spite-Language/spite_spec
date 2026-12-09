@@ -1,4 +1,5 @@
 var console = Console()
+
 var kept: Function<Integer, Integer?> = halved
 
 func FunctionValueNullableAnswer() {

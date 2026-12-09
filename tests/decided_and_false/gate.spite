@@ -1,4 +1,5 @@
 var console = Console()
+
 var is_open: Boolean
 var is_forced: Boolean
 

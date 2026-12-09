@@ -1,10 +1,11 @@
 var total = 0
 var place = 0
+var seed: Integer
+var weights: Weights
+
 var _corner_count = 40
 var _rare = 997
 var _second_rare = 500
-var seed: Integer
-var weights: Weights
 
 func Shape(starting_seed: Integer, starting_weights: Weights) {
     seed = starting_seed

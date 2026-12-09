@@ -1,4 +1,5 @@
 var console = Console()
+
 var _largest_byte: Byte = 255
 
 func NumbersAreClasses() {

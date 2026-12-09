@@ -1,4 +1,5 @@
 var world = World()
+
 var id: Integer
 
 func Entity(new_id: Integer) {

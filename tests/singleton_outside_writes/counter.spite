@@ -1,4 +1,5 @@
 var tally = Tally()
+
 var _counted_times = 200000
 
 func count_many(): Integer {

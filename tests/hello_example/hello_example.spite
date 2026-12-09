@@ -1,4 +1,5 @@
 var console = Console()
+
 var greeting = "Hello, Spite!"
 var count = 0
 

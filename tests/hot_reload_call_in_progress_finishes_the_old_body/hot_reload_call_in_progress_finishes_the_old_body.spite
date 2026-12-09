@@ -1,6 +1,8 @@
 var console = Console()
 var program = Program()
+
 var greeter = Greeter()
+
 var _most_waits = 600
 
 func HotReloadCallInProgressFinishesTheOldBody() {

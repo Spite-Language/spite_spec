@@ -2,6 +2,7 @@ var console = Console()
 var positions = Column<Position>()
 var velocities = Column<Velocity>()
 var trails = Column<Trail>()
+
 var drifting = Runner<System.Drift>()
 var moving = Runner<System.Move>()
 var marking = Runner<System.Mark>()

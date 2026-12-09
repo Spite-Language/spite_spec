@@ -1,5 +1,6 @@
-var children = List<Child>()
 var console = Console()
+
+var children = List<Child>()
 var name: String
 
 func Parent(new_name: String) {

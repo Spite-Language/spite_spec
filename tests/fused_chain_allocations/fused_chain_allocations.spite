@@ -1,4 +1,5 @@
 var console = Console()
+
 var teams = List<Team>()
 
 func FusedChainAllocations() {

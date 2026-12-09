@@ -1,4 +1,5 @@
 var title = ""
+
 var _body: Integer? = null
 
 func wire(loader: Loader) {

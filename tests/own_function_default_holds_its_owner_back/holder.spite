@@ -1,4 +1,5 @@
 var console = Console()
+
 var name = "nobody"
 var act: Function<Nothing> = rest
 

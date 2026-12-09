@@ -4,6 +4,7 @@ union Shape {
 }
 
 var console = Console()
+
 var shapes = List<Shape>()
 var favorite: Shape? = null
 

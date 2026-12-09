@@ -1,4 +1,5 @@
 var console = Console()
+
 var number = 7
 var clerks = List<Clerk>()
 

@@ -1,5 +1,6 @@
-var items = List<BackReferenceTypeItems.Named>()
 var console = Console()
+
+var items = List<BackReferenceTypeItems.Named>()
 var name: String
 
 func Box(new_name: String) {

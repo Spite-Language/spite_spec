@@ -1,4 +1,5 @@
 var console = Console()
+
 var _secret = 1
 
 func PrivateAttributeUnread() {

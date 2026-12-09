@@ -1,6 +1,7 @@
 var before: Link? = null
-var _pull_rounds = 200
 var value: Long
+
+var _pull_rounds = 200
 
 func Link(seed: Integer) {
     value = seed

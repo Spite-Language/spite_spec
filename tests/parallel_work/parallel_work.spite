@@ -1,5 +1,7 @@
 var console = Console()
+
 var names = List<String>()
+
 var _large_sum_limit = 3000000
 
 func ParallelWork() {

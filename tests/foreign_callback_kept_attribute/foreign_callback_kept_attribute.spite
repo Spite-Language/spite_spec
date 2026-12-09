@@ -6,6 +6,7 @@ var plain = DynamicLibrary(
     },
 )
 var clicks = Clicks()
+
 var clicking: ForeignCallback? = null
 
 func ForeignCallbackKeptAttribute() {

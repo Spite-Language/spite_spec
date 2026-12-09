@@ -1,5 +1,6 @@
-var team: Team? = null
 var console = Console()
+
+var team: Team? = null
 var name: String
 
 func Player(new_name: String) {

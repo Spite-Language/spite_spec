@@ -1,4 +1,5 @@
 var program = Program()
+
 var naps = 0
 
 func rest() {

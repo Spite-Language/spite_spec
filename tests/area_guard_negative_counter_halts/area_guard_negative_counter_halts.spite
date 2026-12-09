@@ -1,4 +1,5 @@
 var console = Console()
+
 var cells = List<Integer>()
 
 func AreaGuardNegativeCounterHalts() {

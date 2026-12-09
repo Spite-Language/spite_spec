@@ -1,4 +1,5 @@
 var console = Console()
+
 var _near_top = 120
 
 func TinyAdditionOverflowHalts() {

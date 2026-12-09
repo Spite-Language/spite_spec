@@ -1,9 +1,11 @@
 var console = Console()
 var program = Program()
+
 var locker = Locker()
 var gate = Gate()
 var scribe = Scribe()
 var frames = 0
+
 var _frames_held = 20
 var _port = 47321
 var _lock_path = ".spite/frame_helper_thread_waits.lock"

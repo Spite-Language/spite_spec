@@ -1,10 +1,12 @@
 var console = Console()
 var program = Program()
+
 var first = Batch()
 var second = Batch()
 var launched = 0
 var most_in_first = 0
 var most_in_second = 0
+
 var _both_waves = 120
 
 func FrameSiteGrowsOnDemand() {

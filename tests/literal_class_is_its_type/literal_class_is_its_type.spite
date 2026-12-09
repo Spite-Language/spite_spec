@@ -1,13 +1,14 @@
-type Labeled {
-    label: String
-}
-
 union Readout {
     Widget
     Gauge
 }
 
+type Labeled {
+    label: String
+}
+
 var console = Console()
+
 var held: Labeled = {label: "held"}
 var readout: Readout = Gauge()
 

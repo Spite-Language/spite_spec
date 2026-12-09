@@ -6,7 +6,9 @@ var fixture = DynamicLibrary(
     },
 )
 var hits = Hits()
+
 var counting = ForeignCallback(hits.hit, 'no_context')
+
 var _threads = 4
 var _calls = 5000
 

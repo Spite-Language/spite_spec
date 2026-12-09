@@ -1,4 +1,5 @@
 var console = Console()
+
 var act: Function<Nothing> = rest
 var label: String
 

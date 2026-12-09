@@ -4,6 +4,7 @@ type Eyed {
 }
 
 var console = Console()
+
 var watched = List<Eyed>()
 
 func UnknownTypeInShape() {

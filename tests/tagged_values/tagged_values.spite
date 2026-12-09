@@ -8,7 +8,9 @@ type Tagged {
 }
 
 var console = Console()
+
 var kinds = List<String>()
+
 var _sample_total: Long = 40000000000
 
 func TaggedValues() {

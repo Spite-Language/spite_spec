@@ -1,4 +1,5 @@
 var console = Console()
+
 var _first_number = 6
 var _second_number = 2
 

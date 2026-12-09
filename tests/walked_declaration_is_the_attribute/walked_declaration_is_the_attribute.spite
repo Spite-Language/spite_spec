@@ -1,4 +1,5 @@
 var console = Console()
+
 var price = Price()
 var copy = Price()
 

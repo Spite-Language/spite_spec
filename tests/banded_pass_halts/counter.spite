@@ -1,6 +1,7 @@
 var total = 0
-var _last_seed = 4095
 var step: Integer
+
+var _last_seed = 4095
 
 func Counter(seed: Integer) {
     step = 1

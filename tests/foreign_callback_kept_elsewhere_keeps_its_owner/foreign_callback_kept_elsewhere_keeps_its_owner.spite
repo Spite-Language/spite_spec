@@ -6,6 +6,7 @@ var plain = DynamicLibrary(
         "forget_tick": DynamicLibrary.FunctionDeclaration("forget_tick", [], Nothing)
     },
 )
+
 var _first = 1
 var _second = 2
 

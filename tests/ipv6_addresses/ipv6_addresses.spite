@@ -1,6 +1,8 @@
 var console = Console()
+
 var ipv4 = Tcp.Server()
 var ipv6 = Tcp.Server()
+
 var _ipv4_tcp_port = 47321
 var _ipv6_tcp_port = 47322
 var _unused_port = 47323

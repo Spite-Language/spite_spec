@@ -1,8 +1,10 @@
 var console = Console()
 var program = Program()
+var build = Build()
+
 var echoer = Echoer()
 var frames = 0
-var build = Build()
+
 var _most_frames = 5000
 
 func FrameWaitsReturnedParameter() {

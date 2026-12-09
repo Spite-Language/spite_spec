@@ -1,5 +1,6 @@
 var letters = List<Letter>()
 var kept_total = 0
+
 var _sorting_rounds = 300
 
 func Archive() {

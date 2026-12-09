@@ -4,6 +4,7 @@ enum Light {
 }
 
 var console = Console()
+
 var held: Item? = null
 
 func WhileAndInnerOrProvesNothing() {

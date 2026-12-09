@@ -1,4 +1,5 @@
 var greeter = Greeter()
+
 var name: String
 
 func Room(new_name: String) {

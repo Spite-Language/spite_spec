@@ -1,4 +1,5 @@
 var program = Program()
+
 var label = "start"
 
 func relabel_later() {

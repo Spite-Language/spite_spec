@@ -1,4 +1,5 @@
 var console = Console()
+
 var gauges = Holder<Gauge>()
 var counts = Holder<Integer>()
 var words = Holder<List<String>>()

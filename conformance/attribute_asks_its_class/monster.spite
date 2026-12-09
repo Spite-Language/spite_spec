@@ -1,4 +1,5 @@
 var console = Console()
+
 var health = 3
 
 func hurt(amount: Integer) {

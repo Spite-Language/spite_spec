@@ -1,4 +1,5 @@
 var console = Console()
+
 var _first_song_seconds = 185
 var _second_song_seconds = 240
 

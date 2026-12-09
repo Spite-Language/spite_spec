@@ -1,4 +1,5 @@
 var console = Console()
+
 var _wide_short: Short = 300
 var _hundred: Short = 100
 var _two_hundred: Short = 200

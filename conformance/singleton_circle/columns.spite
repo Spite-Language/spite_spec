@@ -1,7 +1,8 @@
 singleton
 
-var count = 0
 var world = World()
+
+var count = 0
 
 func Columns() {
     var counted = world.parent_count()

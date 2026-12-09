@@ -1,10 +1,12 @@
 var console = Console()
+
 var nodes = List<Node>()
 var changed = false
 var visiting = ""
 var pending = List<String>()
 var remembered_for = -1
 var remembered_weight = 0
+
 var _node_count = 40
 var _far = 1000000
 var _weight_spread = 7

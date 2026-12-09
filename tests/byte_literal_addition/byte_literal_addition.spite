@@ -1,4 +1,5 @@
 var console = Console()
+
 var _byte_below_the_top: Byte = 254
 
 func ByteLiteralAddition() {

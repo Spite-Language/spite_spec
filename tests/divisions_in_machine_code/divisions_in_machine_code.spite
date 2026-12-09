@@ -1,4 +1,5 @@
 var console = Console()
+
 var _big_divisor_below_largest: UnsignedLong = 9223372036854775806
 var _prime_divisor: UnsignedLong = 1000000007
 var _third_of_largest_divisor: UnsignedLong = 6148914691236517205

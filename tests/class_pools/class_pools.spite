@@ -1,5 +1,7 @@
 var console = Console()
+
 var points = List<Point>()
+
 var _points_added_per_round = 500
 
 func ClassPools() {

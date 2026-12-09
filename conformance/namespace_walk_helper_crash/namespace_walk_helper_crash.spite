@@ -1,4 +1,5 @@
 var console = Console()
+
 var first = Proofs.First.Proof()
 var second = Proofs.Second.Study()
 var rule = Rules.One.Validator()

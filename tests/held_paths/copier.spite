@@ -1,6 +1,7 @@
+var shelf = Shelf()
+
 var marks = List<Integer>()
 var current = Pair()
-var shelf = Shelf()
 
 func Copier() {
     var index = 0

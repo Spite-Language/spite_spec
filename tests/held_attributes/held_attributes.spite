@@ -1,4 +1,5 @@
 var console = Console()
+
 var _first_charge = 120
 
 func HeldAttributes() {

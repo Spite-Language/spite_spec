@@ -4,6 +4,7 @@ union Shape {
 }
 
 var console = Console()
+
 var kept = List<Shape>()
 
 func UnionIdentity() {

@@ -1,6 +1,7 @@
 var console = Console()
 var build = Build()
 var journal = Journal()
+
 var _element_count = 20000
 
 func BandSingletonCallsReplayed() {
