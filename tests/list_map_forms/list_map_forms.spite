@@ -1,4 +1,5 @@
 var console = Console()
+
 var greeter = Greeter()
 
 func ListMapForms() {
@@ -20,8 +21,8 @@ func ListMapForms() {
     console.print(joined_loud)
     var empty = List<String>()
     var nothing = empty.map(length_of)
-    var none = nothing.count()
-    console.print("empty:", none)
+    var mapped_count = nothing.count()
+    console.print("empty:", mapped_count)
     var doubled = lengths.map(doubled_of).map(doubled_of)
     var joined_doubled = doubled.join(" ")
     console.print(joined_doubled)
