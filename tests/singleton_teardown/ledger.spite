@@ -1,6 +1,7 @@
 singleton
 
 var console = Console()
+
 var entries = List<String>()
 
 func note(entry: String) {

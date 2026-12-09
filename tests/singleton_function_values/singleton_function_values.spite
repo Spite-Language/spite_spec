@@ -1,5 +1,6 @@
 var console = Console()
 var rows = Row<Health>()
+
 var _least_health = 250
 var _filled_rows = 400
 var _high_health = 300

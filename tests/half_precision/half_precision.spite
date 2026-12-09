@@ -1,4 +1,5 @@
 var console = Console()
+
 var _pi_float_bits: UnsignedInteger = 1078530011
 var _one_and_a_half_double_bits: UnsignedLong = 4609434218613702656
 
@@ -23,7 +24,7 @@ func HalfPrecision() {
     show(infinite)
     var nothing = Float.NotANumber()
     show(nothing)
-    var one: Float = 1.0
+    var one = 1.0
     console.print("bits of 1.0 {one.bits()}")
     var pattern: UnsignedInteger = _pi_float_bits
     console.print("1078530011 as a Float {pattern.bits_as_float()}")

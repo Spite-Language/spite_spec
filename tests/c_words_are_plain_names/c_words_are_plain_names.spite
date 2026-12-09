@@ -1,4 +1,5 @@
 var console = Console()
+
 var destroy = 1
 var discard = 2
 var default = 3

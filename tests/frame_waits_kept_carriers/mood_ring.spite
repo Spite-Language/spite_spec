@@ -4,6 +4,7 @@ enum Mood {
 }
 
 var program = Program()
+
 var mood: Mood = 'calm'
 
 func change_later() {

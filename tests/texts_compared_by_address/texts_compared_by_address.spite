@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var seen = List<String>()
 var counts = List<Integer>()
 var kinds = Dictionary<String, String>()
@@ -7,6 +8,7 @@ var mixed = List<String>()
 var tallies = Dictionary<String, Tally>()
 var measures = Dictionary<String, Double>()
 var last_site = ""
+
 var _rounds = 3
 
 func TextsComparedByAddress() {

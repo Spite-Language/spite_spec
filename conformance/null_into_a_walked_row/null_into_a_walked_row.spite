@@ -3,6 +3,7 @@ type Placed {
 }
 
 var world = World()
+
 var runner = Runner<Placed>()
 
 func NullIntoAWalkedRow() {

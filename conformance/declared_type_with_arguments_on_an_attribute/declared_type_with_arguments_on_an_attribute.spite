@@ -3,8 +3,9 @@ enum Phase {
     'angry'
 }
 
-var held: Phase<Integer>? = null
 var console = Console()
+
+var held: Phase<Integer>? = null
 
 func DeclaredTypeWithArgumentsOnAnAttribute() {
     if held {

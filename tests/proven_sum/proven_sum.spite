@@ -1,4 +1,5 @@
 var console = Console()
+
 var _price_steps = 250
 
 func ProvenSum() {

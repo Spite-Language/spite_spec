@@ -1,4 +1,5 @@
 var console = Console()
+
 var player = Player("hero")
 var monsters = List<Monster>()
 var target: Monster? = null

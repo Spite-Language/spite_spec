@@ -3,6 +3,7 @@ var build = Build()
 var program = Program()
 var reload = Reload()
 var environment = Environment()
+
 var _most_waits = 600
 
 func HotReloadReadsTheSettingsAgain() {

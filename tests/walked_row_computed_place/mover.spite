@@ -1,4 +1,5 @@
 var console = Console()
+
 var moved = 0
 
 func update_each(moving: WalkedRowComputedPlace.Moving) {

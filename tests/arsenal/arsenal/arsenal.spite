@@ -3,7 +3,7 @@ var environment = Environment()
 
 func Arsenal() {
     load "../spite"
-    var sword = Weapon<Integer>(10, true)
+    var sword = Weapon(10, true)
     sword.hit()
     if environment.name == "server" {
         console.print("environment is server")

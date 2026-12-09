@@ -1,4 +1,5 @@
 var console = Console()
+
 var age = 3
 
 func get_age(): Integer {

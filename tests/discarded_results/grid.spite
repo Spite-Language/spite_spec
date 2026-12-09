@@ -1,5 +1,6 @@
 var total = 0
 var changes = 0
+
 var _label = "none"
 
 func get_at(index: Integer): Integer? {

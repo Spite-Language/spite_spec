@@ -1,6 +1,7 @@
 var console = Console()
-var names = ["ada"]
 var program = Program()
+
+var names = ["ada"]
 
 func AnObserverLetsGoOfFreedReaders() {
     var before = program.live_allocations()

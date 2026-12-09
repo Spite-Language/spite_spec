@@ -3,6 +3,7 @@ type Component {
 }
 
 var console = Console()
+
 var held: Component? = null
 var shown = List<String>()
 

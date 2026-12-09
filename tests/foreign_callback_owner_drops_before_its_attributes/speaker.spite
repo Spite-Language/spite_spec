@@ -1,8 +1,10 @@
 var console = Console()
 var plain = DynamicLibrary()
 var clicks = Clicks()
+
 var clicking = ForeignCallback(clicks.clicked, 'no_context')
 var heard = 1
+
 var _last = 9
 
 func Speaker() {

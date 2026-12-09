@@ -9,6 +9,9 @@ var kernel = DynamicLibrary(
     "kernel32.dll",
     {"current_process_identifier": DynamicLibrary.FunctionDeclaration("GetCurrentProcessId", [], Integer)},
 )
+var environment = Environment()
+var build = Build()
+
 var compiler = "..\\spite_compiler\\.spite\\spite.exe"
 var library = "../spite_standard_library"
 var documentation_folder = "../spite_documentation"
@@ -24,8 +27,6 @@ var copies_folder = ".copies"
 var elsewhere_folder = ".copies_elsewhere/in/another/folder"
 var runners_folder = ".spite/runner"
 var runner_folder = ""
-var environment = Environment()
-var build = Build()
 var running = List<Child>()
 var waiting = List<String>()
 var started_count = 0

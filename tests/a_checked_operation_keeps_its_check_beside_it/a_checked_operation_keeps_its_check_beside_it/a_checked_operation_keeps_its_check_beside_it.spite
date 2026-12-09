@@ -1,7 +1,9 @@
 var console = Console()
 var environment = Environment()
 var program = Program()
+
 var written = ""
+
 var _start_near_the_largest_integer = 2147483000
 
 func ACheckedOperationKeepsItsCheckBesideIt() {

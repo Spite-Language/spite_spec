@@ -1,8 +1,9 @@
 var total = 0
-var _corner_count = 40
-var _kinds = 11
 var seed: Integer
 var weights: Weights
+
+var _corner_count = 40
+var _kinds = 11
 
 func Shape(starting_seed: Integer, starting_weights: Weights) {
     seed = starting_seed

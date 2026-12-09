@@ -4,6 +4,7 @@ enum Job {
 }
 
 var console = Console()
+
 var name = "Ada"
 var job: Job = 'knight'
 var reward: Game.Reward = Gem()

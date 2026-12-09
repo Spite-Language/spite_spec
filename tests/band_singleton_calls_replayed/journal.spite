@@ -1,6 +1,7 @@
 singleton
 
 var console = Console()
+
 var lines = List<String>()
 var notes = 0
 

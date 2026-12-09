@@ -7,11 +7,12 @@ type Moving {
 
 var console = Console()
 var world = World()
+var positions = Column<Position>()
+var journals = ReferenceColumn<Journal>()
+
 var runner = Runner<Moving>()
 var hoisted_runner = HoistedRunner<Moving>()
 var mover = Mover()
-var positions = Column<Position>()
-var journals = ReferenceColumn<Journal>()
 
 func SparseRows() {
     var first = world.spawn()

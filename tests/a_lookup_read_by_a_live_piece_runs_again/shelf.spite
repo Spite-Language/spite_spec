@@ -1,5 +1,6 @@
-var node = Node(this)
 var console = Console()
+
+var node = Node(this)
 
 func Shelf() {
     <Lamp />

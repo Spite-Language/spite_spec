@@ -1,4 +1,5 @@
 var console = Console()
+
 var handlers = List<Function<Integer, Nothing>>()
 
 func FunctionValuesInAList() {

@@ -1,6 +1,7 @@
 var console = Console()
 var fixture = DynamicLibrary()
 var adder = Adder()
+
 var adding = ForeignCallback(adder.add_one, 'no_context')
 
 func ForeignFaultUnderAFunctionEndingInAStop() {

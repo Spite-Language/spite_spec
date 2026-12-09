@@ -1,7 +1,8 @@
 var console = Console()
+var build = Build()
+
 var badges = List<Badge>()
 var spots = List<Spot>()
-var build = Build()
 
 func OptimizationReport() {
     keep_badge()

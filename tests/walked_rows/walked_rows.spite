@@ -5,6 +5,7 @@ type Moving {
 
 var console = Console()
 var world = World()
+
 var runner = Runner<Moving>()
 var mover = Mover()
 

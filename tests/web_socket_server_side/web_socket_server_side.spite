@@ -1,6 +1,9 @@
 var console = Console()
+
 var http = Http.Server()
 var sockets = WebSocket.Server(http)
+var clients = List<Tcp.Client>()
+
 var _port = 47931
 var _sample_key = "dGhlIHNhbXBsZSBub25jZQ=="
 var _medium_size = 300
@@ -13,7 +16,6 @@ var _final_pong = 138
 var _reserved_bit_text = 193
 var _unknown_opcode = 131
 var _continuation = 128
-var clients = List<Tcp.Client>()
 var _unmasked_bytes: List<Integer> = [129, 5, 104, 101, 108, 108, 111]
 var _long_form_bytes: List<Integer> = [129, 254, 0, 5, 0, 0, 0, 0, 104, 101, 108, 108, 111]
 var _longest_bytes: List<Integer> = [129, 255, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0]

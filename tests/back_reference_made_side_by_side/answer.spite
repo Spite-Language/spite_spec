@@ -1,4 +1,5 @@
 var console = Console()
+
 var question: Question? = null
 var text: String
 

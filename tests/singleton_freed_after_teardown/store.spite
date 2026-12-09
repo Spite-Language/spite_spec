@@ -3,6 +3,7 @@ singleton
 generic $item_type
 
 var registry = Registry()
+
 var items = List<Integer>()
 
 func record(key: String) {

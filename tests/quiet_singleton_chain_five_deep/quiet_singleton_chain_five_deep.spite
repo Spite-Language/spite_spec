@@ -1,5 +1,6 @@
 var console = Console()
 var first = First()
+
 var rounds = 1000
 
 func QuietSingletonChainFiveDeep() {

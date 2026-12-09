@@ -1,5 +1,6 @@
 var console = Console()
 var clock = Clock()
+
 var _ninety_milliseconds = 90
 var _fifty_milliseconds = 50
 

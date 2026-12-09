@@ -1,4 +1,5 @@
 var console = Console()
+
 var _atlas_pages = 120
 var _novel_pages = 300
 

@@ -1,5 +1,6 @@
 var total: Long = 0
 var loud = List<Integer>()
+
 var _loud_threshold = 995
 
 func record(sample: Integer) {

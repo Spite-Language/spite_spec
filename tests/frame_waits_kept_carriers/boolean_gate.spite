@@ -1,4 +1,5 @@
 var program = Program()
+
 var open = false
 
 func flip_later() {

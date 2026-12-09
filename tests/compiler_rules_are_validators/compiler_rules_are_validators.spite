@@ -1,9 +1,7 @@
 var console = Console()
+
 var root = "../spite_compiler/compiler"
 var broken = 0
-var _lines_from_an_error_to_its_exit = 3
-var _problems_of_the_deciding_validator = 3
-var _problems_of_the_stopping_validator = 3
 var printer_validator = [
     "enum Mistake \{"
     "    'unclosed_brace'"
@@ -68,6 +66,10 @@ var system_calls = [
 ]
 var stops = ["Diagnostics.Failure(", ".stop(", ".stop_at(", ".stop_inside(", ".stop_every(", ".tell("]
 var rewrites = ["is_fix = true", ".found_later(", ".replaced_later(", ".cut_later(", ".removed_later(", ".moved_later("]
+
+var _lines_from_an_error_to_its_exit = 3
+var _problems_of_the_deciding_validator = 3
+var _problems_of_the_stopping_validator = 3
 
 # ../../../spite_compiler/ARCHITECTURE.md#validators
 func CompilerRulesAreValidators() {

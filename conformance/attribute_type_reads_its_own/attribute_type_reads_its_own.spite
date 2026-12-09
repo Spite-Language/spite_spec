@@ -1,4 +1,5 @@
 var console = Console()
+
 var _first = _second.next()
 var _second = _first.next()
 

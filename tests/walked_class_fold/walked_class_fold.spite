@@ -3,6 +3,7 @@ type Given {
 }
 
 var console = Console()
+
 var walked_given: Given? = null
 var found = List<String>()
 

@@ -1,4 +1,5 @@
 var console = Console()
+
 var _two_byte_lead = 195
 var _overlong_two_byte_lead = 192
 var _slash_continuation = 175

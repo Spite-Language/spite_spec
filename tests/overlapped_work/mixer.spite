@@ -1,4 +1,5 @@
 var console = Console()
+
 var _prime_modulus = 1000003
 
 func blend(seed: Integer): Double {

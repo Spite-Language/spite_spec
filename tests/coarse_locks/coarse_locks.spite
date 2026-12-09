@@ -1,6 +1,7 @@
 var console = Console()
 var tally = Tally()
 var mailbox = Mailbox()
+
 var _rounds_per_counter = 20000
 var _post_count = 500
 

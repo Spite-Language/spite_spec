@@ -1,6 +1,8 @@
 var console = Console()
+
 var position = 0
 var boxes = [Box(), Box(), Box()]
+
 var _assigned = 7
 
 func AssignmentValueBeforeAnIndexedObject() {

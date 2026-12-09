@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var copy = ".spite/library_alone"
 var program_copy = ".spite/library_alone/alone"
 
@@ -56,7 +57,7 @@ func copy_a_folder(from: String, to: String) {
 
 func copy_a_subfolder(folder: Directory, to: String) {
     var name = folder.folder_name
-    fallback not name.starts_with(".") and name != "docs"
+    fallback not name.starts_with(".")
     copy_a_folder(folder.path, "{to}/{name}")
 }
 

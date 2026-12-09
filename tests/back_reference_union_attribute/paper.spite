@@ -3,8 +3,9 @@ union Holder {
     Shelf
 }
 
-var holder: Holder? = null
 var console = Console()
+
+var holder: Holder? = null
 var name: String
 
 func Paper(new_name: String) {

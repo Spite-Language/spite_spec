@@ -1,9 +1,10 @@
 singleton
 
-var positions = List<Position>()
 var tick = Tick()
 var column = Column<Position>()
 var panel = Ui.Panel()
+
+var positions = List<Position>()
 
 func spawn(across: Integer, along: Integer) {
     var made = Position(across, along)

@@ -1,7 +1,9 @@
 var console = Console()
 var build = Build()
+
 var attribute_total = 0
 var many = List<Integer>()
+
 var _thousand = 1000
 var _hundred = 100
 

@@ -1,5 +1,7 @@
 var program = Program()
+
 var finished = false
+
 var _pause_milliseconds = 2
 
 func run() {

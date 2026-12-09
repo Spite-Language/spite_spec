@@ -14,6 +14,7 @@ type Named {
 }
 
 var console = Console()
+
 var kept = List<Creature>()
 
 func TypeTestOnAUnion() {

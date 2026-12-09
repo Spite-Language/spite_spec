@@ -4,6 +4,7 @@ enum Phase {
 }
 
 var console = Console()
+
 var count = 0
 
 func add(part: Class) {

@@ -2,6 +2,7 @@ var console = Console()
 var counter = HitCounter()
 var journal = Journal()
 var settings = Settings()
+
 var _worker_rounds = 5000
 
 func SingletonForms() {

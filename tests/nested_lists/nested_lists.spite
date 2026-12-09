@@ -1,4 +1,5 @@
 var console = Console()
+
 var buckets = List<List<Word>>()
 var shelves = List<List<Integer>>()
 var kept = List<List<String>>()

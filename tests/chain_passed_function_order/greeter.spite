@@ -1,4 +1,5 @@
 var console = Console()
+
 var greeting: String
 
 func Greeter(starting_greeting: String) {

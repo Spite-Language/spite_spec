@@ -1,9 +1,10 @@
 var distance = 0
 var reach = 0
-var _far = 1000000
-var _last_position = 39
 var name: String
 var position: Integer
+
+var _far = 1000000
+var _last_position = 39
 
 func Node(starting_position: Integer) {
     position = starting_position

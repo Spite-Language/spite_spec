@@ -1,9 +1,11 @@
 var program = Program()
 var fixture = DynamicLibrary()
 var waiter = Waiter()
+
 var blocking = ForeignCallback(waiter.block, 'no_context')
 var done = false
 var length = 0
+
 var _rounds = 400000000
 var _kept = 2
 var _links = 100000

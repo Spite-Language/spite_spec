@@ -1,4 +1,5 @@
 var console = Console()
+
 var steps = List<Function<Integer, Integer>>()
 
 func FnFunctionValueListUnproven() {

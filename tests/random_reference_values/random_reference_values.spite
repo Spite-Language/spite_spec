@@ -1,6 +1,7 @@
 var console = Console()
+
 var _reference_seed: Long = 1234567
-var _float_steps: Float = 16777216.0
+var _float_steps = 16777216.0
 
 func RandomReferenceValues() {
     splitmix_fills_the_state()

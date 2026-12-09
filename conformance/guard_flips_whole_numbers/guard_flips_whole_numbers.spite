@@ -1,4 +1,5 @@
 var console = Console()
+
 var limit = 10
 var highest = 1000.0
 

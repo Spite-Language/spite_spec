@@ -1,4 +1,5 @@
 var console = Console()
+
 var _first_byte: Byte = 7
 
 func ListOfBytesMapped() {

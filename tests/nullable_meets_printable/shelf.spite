@@ -5,6 +5,7 @@ type Printable {
 }
 
 var console = Console()
+
 var items = List<$item_type>()
 
 func add(item: $item_type) {

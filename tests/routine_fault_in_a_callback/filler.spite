@@ -2,6 +2,7 @@ singleton
 
 var program = Program()
 var console = Console()
+
 var _links = 100000
 
 func fill() {

@@ -1,6 +1,7 @@
 generic $value_type
 
 var console = Console()
+
 var _values = List<$value_type>()
 
 func show_all(value: $value_type) {

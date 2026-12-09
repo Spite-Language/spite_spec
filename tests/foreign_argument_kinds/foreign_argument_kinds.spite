@@ -52,7 +52,7 @@ func boolean_and_enum_arguments() {
 }
 
 func floats_without_a_header() {
-    var narrow: Float = 2.5
+    var narrow = 2.5
     var wide: Double = 2.5
     var from_float = whole_of_float(narrow)
     var from_double = whole_of_double(wide)

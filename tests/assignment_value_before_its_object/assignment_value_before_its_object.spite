@@ -1,5 +1,7 @@
 var console = Console()
+
 var box = Box()
+
 var _assigned = 7
 
 func AssignmentValueBeforeItsObject() {

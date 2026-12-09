@@ -1,4 +1,5 @@
 var console = Console()
+
 var _far_distance = 1500
 
 func PlainCounts() {

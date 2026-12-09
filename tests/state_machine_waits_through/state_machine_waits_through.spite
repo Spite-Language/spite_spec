@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var runner = Runner()
 var frames = 0
 

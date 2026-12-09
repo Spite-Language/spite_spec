@@ -1,6 +1,7 @@
 singleton
 
 var program = Program()
+
 var _entries = List<String>()
 
 func record(name: String) {

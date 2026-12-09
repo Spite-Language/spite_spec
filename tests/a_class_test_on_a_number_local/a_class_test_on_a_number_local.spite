@@ -1,9 +1,9 @@
-var console = Console()
-
 enum Shade {
     'light'
     'dark'
 }
+
+var console = Console()
 
 func AClassTestOnANumberLocal() {
     var count = 5

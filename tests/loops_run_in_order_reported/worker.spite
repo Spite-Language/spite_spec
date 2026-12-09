@@ -1,5 +1,6 @@
 var shape = Shape(0)
 var seen = List<Integer>()
+
 var _rounds = 200
 
 func Worker(starting_shape: Shape) {

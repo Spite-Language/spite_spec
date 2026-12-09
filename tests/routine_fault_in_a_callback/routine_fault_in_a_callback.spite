@@ -1,6 +1,7 @@
 var console = Console()
 var fixture = DynamicLibrary()
 var filler = Filler()
+
 var filling = ForeignCallback(filler.fill, 'no_context')
 
 func RoutineFaultInACallback() {

@@ -1,4 +1,5 @@
 var console = Console()
+
 var stage = Stages.First()
 var first = Proofs.One.Proof()
 var second = Proofs.Two.Proof()

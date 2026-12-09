@@ -1,6 +1,8 @@
 var console = Console()
+
 var passes: Long = 0
 var running = true
+
 var _pass_limit: Long = 300000000
 
 func BusyLoop() {

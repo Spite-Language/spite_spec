@@ -1,7 +1,9 @@
 var console = Console()
 var fixture = DynamicLibrary()
 var waiter = Waiter()
+
 var blocking = ForeignCallback(waiter.block, 'no_context')
+
 var _rounds = 400000000
 var _kept = 2
 

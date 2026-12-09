@@ -3,6 +3,7 @@ type Component {
 }
 
 var console = Console()
+
 var components = List<Component>()
 
 func add_component(component: Component) {

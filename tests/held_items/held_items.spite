@@ -4,6 +4,7 @@ type Pair {
 }
 
 var console = Console()
+
 var points = List<Point>()
 var spare = List<Point>()
 var marks = List<Integer>()

@@ -1,4 +1,5 @@
 var console = Console()
+
 var scores = Dictionary<String, Integer>()
 var ages = Dictionary<String, Integer>()
 var title = "show"

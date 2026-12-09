@@ -1,4 +1,5 @@
 var console = Console()
+
 var place: String
 
 func Display(starting_place: String) {

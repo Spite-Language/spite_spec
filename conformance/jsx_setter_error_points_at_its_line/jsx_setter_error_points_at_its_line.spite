@@ -1,4 +1,5 @@
 var console = Console()
+
 var padding_text = "twelve"
 
 func JsxSetterErrorPointsAtItsLine() {

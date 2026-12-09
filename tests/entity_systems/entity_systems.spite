@@ -4,8 +4,10 @@ union Combatant {
 }
 
 var console = Console()
+
 var fighters = List<Combatant>()
 var monsters = List<Monster>()
+
 var _monster_count = 200000
 
 func EntitySystems() {

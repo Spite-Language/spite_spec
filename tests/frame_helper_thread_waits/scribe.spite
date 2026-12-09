@@ -1,5 +1,7 @@
 var console = Console()
+
 var finished = false
+
 var _note_path = ".spite/frame_helper_thread_waits.txt"
 
 func copy_a_line() {

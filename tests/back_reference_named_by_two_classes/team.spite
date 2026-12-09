@@ -1,5 +1,6 @@
-var players = List<Player>()
 var console = Console()
+
+var players = List<Player>()
 var name: String
 
 func Team(new_name: String) {

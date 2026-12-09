@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var root = ".spite/load_git_local_repository"
 
 func LoadGitLocalRepository() {
