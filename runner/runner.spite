@@ -635,6 +635,11 @@ func build_for_linux(folder: String) {
     var shipped = "{linux_folder}/{folder}"
     fallback mirrored(folder, shipped)
     fallback build_moved_back(copy, shipped)
+    var working = absolute_working()
+    var forward_working = working.replace("\\", "/")
+    var windows_copy = copy.replace("/", "\\")
+    var built_in = file_at("{shipped}/built_in.txt")
+    crash built_in.write_string("{forward_working}/{copy}\n{working}\\{windows_copy}\n{copy}\n")
     passed = passed + 1
 }
 
