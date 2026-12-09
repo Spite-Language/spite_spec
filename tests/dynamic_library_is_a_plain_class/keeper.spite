@@ -1,13 +1,13 @@
 var library = DynamicLibrary()
 
 func Keeper() {
-    var library_opened = library.load("ucrtbase.dll")
+    var library_opened = library.load_file("ucrtbase.dll")
     crash library_opened
-    library.functions["text_length"] = DynamicLibrary.FunctionDeclaration("strlen", [DynamicLibrary.Argument("text", String)], Integer)
+    library.declarations["text_length"] = DynamicLibrary.FunctionDeclaration("strlen", [DynamicLibrary.Argument("text", String)], Integer)
 }
 
 func text_length(text: String): Integer {
-    var call = DynamicLibrary.Call(library.functions["text_length"])
+    var call = DynamicLibrary.Call(library.declarations["text_length"])
     call.arguments["text"] = text
     return call.call()
 }

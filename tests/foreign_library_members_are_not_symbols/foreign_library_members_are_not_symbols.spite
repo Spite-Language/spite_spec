@@ -4,9 +4,9 @@ var kernel = DynamicLibrary()
 var libraries = List<DynamicLibrary>()
 
 func ForeignLibraryMembersAreNotSymbols() {
-    var kernel_opened = kernel.load("kernel32.dll")
+    var kernel_opened = kernel.load_file("kernel32.dll")
     crash kernel_opened
-    var c_runtime_opened = c_runtime.load("ucrtbase.dll")
+    var c_runtime_opened = c_runtime.load_file("ucrtbase.dll")
     crash c_runtime_opened
     libraries.append(c_runtime)
     libraries.append(kernel)

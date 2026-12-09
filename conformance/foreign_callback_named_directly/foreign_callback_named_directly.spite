@@ -2,16 +2,16 @@ var library = DynamicLibrary()
 var counter = Counter()
 
 func ForeignCallbackNamedDirectly() {
-    var library_opened = library.load("fixture.dll")
+    var library_opened = library.load_file("fixture.dll")
     crash library_opened
-    library.functions["keep"] = DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long)], Nothing)
+    library.declarations["keep"] = DynamicLibrary.FunctionDeclaration("keep", [DynamicLibrary.Argument("procedure", Long)], Nothing)
     var chosen = counter.counted
     var calling = ForeignCallback(chosen, 'no_context')
     keep(calling.address)
 }
 
 func keep(procedure: Long) {
-    var call = DynamicLibrary.Call(library.functions["keep"])
+    var call = DynamicLibrary.Call(library.declarations["keep"])
     call.arguments["procedure"] = procedure
     call.call()
 }

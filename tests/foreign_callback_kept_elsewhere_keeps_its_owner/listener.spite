@@ -4,9 +4,9 @@ var _ticking: ForeignCallback? = null
 var name: String
 
 func Listener(starting_name: String) {
-    var plain_opened = plain.load("tests/foreign_callback_kept_by_its_owner_is_freed/fixture.dll")
+    var plain_opened = plain.load_file("tests/foreign_callback_kept_by_its_owner_is_freed/fixture.dll")
     crash plain_opened
-    plain.functions["keep_tick"] = DynamicLibrary.FunctionDeclaration("keep_tick", [DynamicLibrary.Argument("ticking", Long), DynamicLibrary.Argument("context", Long)], Nothing)
+    plain.declarations["keep_tick"] = DynamicLibrary.FunctionDeclaration("keep_tick", [DynamicLibrary.Argument("ticking", Long), DynamicLibrary.Argument("context", Long)], Nothing)
     name = starting_name
     var ticking = ForeignCallback(ticked, 'context_last')
     _ticking = ticking
@@ -23,7 +23,7 @@ func ticked(count: Integer) {
 }
 
 func keep_tick(ticking: Long, context: Long) {
-    var call = DynamicLibrary.Call(plain.functions["keep_tick"])
+    var call = DynamicLibrary.Call(plain.declarations["keep_tick"])
     call.arguments["ticking"] = ticking
     call.arguments["context"] = context
     call.call()

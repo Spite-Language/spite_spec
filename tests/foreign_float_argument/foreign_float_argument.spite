@@ -2,10 +2,10 @@ var console = Console()
 var windows = DynamicLibrary()
 
 func ForeignFloatArgument() {
-    var windows_opened = windows.load("tests/foreign_float_argument/fixture.dll")
+    var windows_opened = windows.load_file("tests/foreign_float_argument/fixture.dll")
     crash windows_opened
-    windows.functions["scaled"] = DynamicLibrary.FunctionDeclaration("Scaled", [DynamicLibrary.Argument("factor", Float), DynamicLibrary.Argument("count", Integer)], Integer)
-    windows.functions["wide_sum"] = DynamicLibrary.FunctionDeclaration("WideSum", [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", UnsignedLong)], Long)
+    windows.declarations["scaled"] = DynamicLibrary.FunctionDeclaration("Scaled", [DynamicLibrary.Argument("factor", Float), DynamicLibrary.Argument("count", Integer)], Integer)
+    windows.declarations["wide_sum"] = DynamicLibrary.FunctionDeclaration("WideSum", [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", UnsignedLong)], Long)
     var factor = 1.5
     var from_a_float = scaled(factor, 4)
     var from_a_literal = scaled(2.5, 4)
@@ -18,14 +18,14 @@ func ForeignFloatArgument() {
 }
 
 func scaled(factor: Float, count: Integer): Integer {
-    var call = DynamicLibrary.Call(windows.functions["scaled"])
+    var call = DynamicLibrary.Call(windows.declarations["scaled"])
     call.arguments["factor"] = factor
     call.arguments["count"] = count
     return call.call()
 }
 
 func wide_sum(first: Long, second: UnsignedLong): Long {
-    var call = DynamicLibrary.Call(windows.functions["wide_sum"])
+    var call = DynamicLibrary.Call(windows.declarations["wide_sum"])
     call.arguments["first"] = first
     call.arguments["second"] = second
     return call.call()
