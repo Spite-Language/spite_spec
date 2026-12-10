@@ -1,1 +1,0 @@
-conformance/described_library_no_export/described_library_no_export.spite:9: error: 'fixture.dll' exports no function whose Spite name is 'added_numbers', and the nearest it exports are AddNumbers ('add_numbers'): name the member by the naming rule, from one of these (in DescribedLibraryNoExport.DescribedLibraryNoExport)
