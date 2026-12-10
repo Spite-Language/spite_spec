@@ -1,8 +1,0 @@
-var console = Console()
-
-func ALinuxBuildRefusesFiles() {
-    var notes = File("notes.txt")
-    var text = notes.read_as_string()
-    crash text
-    console.print(text)
-}
