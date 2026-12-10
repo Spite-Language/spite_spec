@@ -1,16 +1,24 @@
 var console = Console()
 var hits = Hits()
-var fixture = DynamicLibrary(
-    "tests/foreign_callbacks_count_references_atomically/fixture.dll",
-    {
-        "report_from_threads": DynamicLibrary.FunctionDeclaration("report_from_threads", [DynamicLibrary.Argument("threads", Integer), DynamicLibrary.Argument("calls", Integer), DynamicLibrary.Argument("report", Long), DynamicLibrary.Argument("context", Long)], Nothing)
-    },
-)
+
+var fixture = DynamicLibrary()
 
 var _threads = 4
 var _calls = 2000
 
 func ForeignCallbacksCountReferencesAtomically() {
+    var fixture_opened = fixture.load_file("tests/foreign_callbacks_count_references_atomically/fixture.dll")
+    crash fixture_opened
+    fixture.declarations["report_from_threads"] = DynamicLibrary.FunctionDeclaration(
+        "report_from_threads",
+        [
+            DynamicLibrary.Argument("threads", Integer)
+            DynamicLibrary.Argument("calls", Integer)
+            DynamicLibrary.Argument("report", Long)
+            DynamicLibrary.Argument("context", Long)
+        ],
+        Nothing,
+    )
     var ledger = Ledger("ledger")
     var reporting = ForeignCallback(ledger.report, 'context_first')
     report_from_threads(_threads, _calls, reporting.address, reporting.context)
@@ -18,7 +26,7 @@ func ForeignCallbacksCountReferencesAtomically() {
 }
 
 func report_from_threads(threads: Integer, calls: Integer, report: Long, context: Long) {
-    var call = DynamicLibrary.Call(fixture.functions["report_from_threads"])
+    var call = DynamicLibrary.Call(fixture.declarations["report_from_threads"])
     call.arguments["threads"] = threads
     call.arguments["calls"] = calls
     call.arguments["report"] = report

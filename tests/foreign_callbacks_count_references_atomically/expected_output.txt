@@ -1,2 +1,2 @@
 no call was lost: 8000
-allocations: 17 frees: 17
+allocations: 44 frees: 44

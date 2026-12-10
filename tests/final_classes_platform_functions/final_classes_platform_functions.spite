@@ -11,6 +11,6 @@ func FinalClassesPlatformFunctions() {
     var printed = File(printed_path)
     var text = printed.read_as_string()
     crash text
-    var from_windows = text.contains("ucrtbase.dll")
+    var from_windows = text.contains("Windows.Ucrt()")
     console.print("exists:", found, "the printed File holds the platform's calls:", from_windows)
 }
