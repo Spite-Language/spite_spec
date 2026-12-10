@@ -1,7 +1,7 @@
 var helper = Helper("default")
 
-func Holder(given: Helper) {
-    helper = given
+func Holder() {
+    helper = Helper("first")
 }
 
 func word(): String {
