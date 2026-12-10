@@ -4,6 +4,7 @@ type Drawn {
 
 var console = Console()
 var program = Program()
+
 var written = ""
 
 func SharedTypeCompilesAsACopy() {

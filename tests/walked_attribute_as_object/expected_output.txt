@@ -1,22 +1,22 @@
 reading 3
-declared _secret
-taken _secret
-equal to its name: false
-copy _secret 0 Integer
-members 8
 declared level
 taken level
 equal to its name: true
-copy level 1 Integer
+copy level 0 Integer
 members 8
-bound _secret
+declared _secret
 taken _secret
 equal to its name: false
-copy _secret 0 Integer
-members 9
+copy _secret 1 Integer
+members 8
 bound level
 taken level
 equal to its name: true
-copy level 1 Integer
+copy level 0 Integer
+members 9
+bound _secret
+taken _secret
+equal to its name: false
+copy _secret 1 Integer
 members 9
 kept 2

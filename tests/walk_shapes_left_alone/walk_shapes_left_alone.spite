@@ -1,5 +1,7 @@
 var console = Console()
+
 var items = List<Item>()
+var names = List<String>()
 
 func WalkShapesLeftAlone() {
     var apple = Item("apple", 3, true)
@@ -17,8 +19,6 @@ func is_cheap(item: Item): Boolean {
 func price_of(item: Item): Integer {
     return item.price
 }
-
-var names = List<String>()
 
 func walk(): String {
     var first = counter_read_after()

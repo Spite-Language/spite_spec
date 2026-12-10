@@ -1,4 +1,5 @@
 var console = Console()
+
 var _almost_a_day: Long = 86399
 
 func TimeZoneOffsetLimit() {

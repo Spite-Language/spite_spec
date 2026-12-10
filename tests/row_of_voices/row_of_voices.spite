@@ -3,6 +3,7 @@ type Voice {
 }
 
 var console = Console()
+
 var sine = Sine()
 var saw = Saw()
 var voices = List<Voice>()

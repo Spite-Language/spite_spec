@@ -1,4 +1,5 @@
 var console = Console()
+
 var _body: Body? = null
 
 func ACallWhereAFunctionValueIsNeeded() {

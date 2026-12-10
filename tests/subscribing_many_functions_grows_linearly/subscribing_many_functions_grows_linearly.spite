@@ -1,6 +1,8 @@
 var console = Console()
 var clock = Clock()
+
 var readers: List<Reader> = []
+
 var _fewer = 8000
 var _more = 32000
 var _quadratic_growth_left_out = 8

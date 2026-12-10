@@ -1,4 +1,5 @@
 var console = Console()
+
 var hit_count = 0
 
 func DoubledUnderscore() {
@@ -7,10 +8,10 @@ func DoubledUnderscore() {
     console.print(hit_count)
 }
 
-func _strike(amount: Integer) {
+func strike(amount: Integer) {
     hit_count = hit_count + amount
 }
 
-func strike(amount: Integer) {
+func _strike(amount: Integer) {
     hit_count = hit_count + amount
 }

@@ -1,4 +1,5 @@
 var console = Console()
+
 var visits = 0
 var monster = Monster("Goblin")
 

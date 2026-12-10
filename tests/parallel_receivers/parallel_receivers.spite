@@ -1,6 +1,8 @@
 var console = Console()
-var owner = Owner()
 var station = Station()
+
+var owner = Owner()
+
 var _churned_names = 2000
 
 func ParallelReceivers() {

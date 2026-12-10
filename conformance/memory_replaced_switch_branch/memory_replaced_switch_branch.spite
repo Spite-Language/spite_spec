@@ -4,6 +4,7 @@ enum Mode {
 }
 
 var console = Console()
+
 var layouts = [Layout()]
 
 func MemoryReplacedSwitchBranch() {

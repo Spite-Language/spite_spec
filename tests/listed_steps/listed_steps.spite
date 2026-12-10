@@ -1,4 +1,5 @@
 var console = Console()
+
 var _base_price = 1250
 
 func ListedSteps() {

@@ -1,5 +1,6 @@
-var kept: Shelf? = null
 var console = Console()
+
+var kept: Shelf? = null
 
 func ACheckAfterUndoingStays() {
     console.print("fallback_after_an_earlier_attribute")

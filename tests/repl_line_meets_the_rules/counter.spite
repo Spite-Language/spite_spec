@@ -1,14 +1,10 @@
 var count = 0
+
 var _steps = 0
 
 func step() {
     _steps = _steps + 1
     count = _steps
-}
-
-func _reset() {
-    _steps = 0
-    count = 0
 }
 
 func clear() {
@@ -17,4 +13,9 @@ func clear() {
 
 func shown(): String {
     return "{count} counted"
+}
+
+func _reset() {
+    _steps = 0
+    count = 0
 }

@@ -1,4 +1,5 @@
 var program = Program()
+
 var said = List<String>()
 var last = ""
 

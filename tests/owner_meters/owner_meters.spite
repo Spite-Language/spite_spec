@@ -3,6 +3,7 @@ type Track {
 }
 
 var console = Console()
+
 var drum = Drum()
 var bass = Bass()
 var tracks = List<Track>()

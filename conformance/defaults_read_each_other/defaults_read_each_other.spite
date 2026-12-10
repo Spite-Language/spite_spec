@@ -1,4 +1,5 @@
 var console = Console()
+
 var _first: Integer = _second + 1
 var _second: Integer = later()
 

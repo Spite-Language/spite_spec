@@ -1,7 +1,9 @@
 var console = Console()
 var program = Program()
+
 var named = ""
 var kept: List<String> = ["first"]
+
 var _rounds = 1000
 
 func ShortTextStoredAllocations() {

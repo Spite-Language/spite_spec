@@ -1,5 +1,6 @@
-var loader = Loader()
 var console = Console()
+
+var loader = Loader()
 
 func update_each(loaded: ParameterWriteRows.Loaded, moving: ParameterWriteRows.Moving) {
     var library = loaded.library

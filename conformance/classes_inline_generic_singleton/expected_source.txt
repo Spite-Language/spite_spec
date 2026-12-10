@@ -1,5 +1,4 @@
 var column = Column<Health>()
-
 var console = Console()
 
 func ClassesInlineGenericSingleton() {

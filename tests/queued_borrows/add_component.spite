@@ -3,6 +3,7 @@ type Component {
 }
 
 var positions = Column<Position>()
+
 var component: Component?
 var entity: Integer
 

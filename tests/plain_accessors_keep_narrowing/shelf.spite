@@ -1,4 +1,5 @@
 var console = Console()
+
 var label: String? = null
 
 func set_label(value: String?) {

@@ -2,9 +2,11 @@ singleton
 
 generic $item_type
 
+var census = Census()
+
 var stamp = 0
 var items = List<$item_type>()
-var census = Census()
+
 var _spin_limit = 20000000
 
 func Shelf() {

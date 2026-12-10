@@ -1,4 +1,5 @@
 var console = Console()
+
 var lamps = List<Lamp>()
 
 func TemplateUnknownValue() {

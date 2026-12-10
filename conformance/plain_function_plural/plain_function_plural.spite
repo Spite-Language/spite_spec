@@ -2,16 +2,13 @@ var console = Console()
 var positions = Column<Position>()
 var velocities = Column<Velocity>()
 var trails = Column<Trail>()
+
 var drifting = Runner<System.Drift>()
 var moving = Runner<System.Move>()
 var marking = Runner<System.Mark>()
 
 func PlainFunctionPlural() {
-    var entity = 0
-    while entity < 4 {
-        spawn(entity)
-        entity = entity + 1
-    }
+    (0..3).each(spawn)
     velocities.remove(1)
     var tick = 0
     while tick < 2 {

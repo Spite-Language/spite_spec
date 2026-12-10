@@ -1,4 +1,5 @@
 var console = Console()
+
 var handle = 0
 
 func DefaultGuard() {

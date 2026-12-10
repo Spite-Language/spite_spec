@@ -1,5 +1,6 @@
 var console = Console()
 var answerer = Answerer()
+
 var items = List<Integer>()
 
 func ForeignCallbackKeepsProofs() {

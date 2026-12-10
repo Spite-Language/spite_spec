@@ -1,4 +1,5 @@
 var console = Console()
+
 var _alternations: Long = 1_073_741_850
 var _repeats: Long = 2_147_483_650
 

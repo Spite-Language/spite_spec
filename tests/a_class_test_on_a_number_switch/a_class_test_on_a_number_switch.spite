@@ -3,6 +3,7 @@ type Shown {
 }
 
 var console = Console()
+
 var turns = 0
 
 func AClassTestOnANumberSwitch() {

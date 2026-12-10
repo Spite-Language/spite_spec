@@ -1,4 +1,5 @@
 var console = Console()
+
 var layouts = [Layout()]
 var counts = Dictionary<String, Integer>()
 var lookup = Lookup()

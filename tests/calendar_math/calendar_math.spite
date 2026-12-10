@@ -1,4 +1,5 @@
 var console = Console()
+
 var _leap_year = 2024
 var _common_year = 2023
 var _century_common_year = 1900

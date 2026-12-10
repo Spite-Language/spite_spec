@@ -1,11 +1,12 @@
 var console = Console()
 var program = Program()
+var build = Build()
+
 var gate = BooleanGate()
 var note = TextNote()
 var ring = MoodRing()
 var maker = FreshMaker()
 var running = RunningTotal()
-var build = Build()
 var frames = 0
 
 func FrameWaitsKeptCarriers() {

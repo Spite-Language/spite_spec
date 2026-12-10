@@ -1,4 +1,5 @@
 var console = Console()
+
 var _wrap = 1000003
 
 func ResultsJoinTheOperandTheyEnd() {

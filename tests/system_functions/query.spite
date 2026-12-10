@@ -2,9 +2,10 @@ singleton
 
 generic $row_type
 
+var world = World()
+
 var rows = List<$row_type>()
 var matched = true
-var world = World()
 
 func refresh() {
     rows.clear()

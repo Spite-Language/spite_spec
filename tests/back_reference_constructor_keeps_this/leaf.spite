@@ -1,4 +1,5 @@
 var console = Console()
+
 var tree: Tree
 
 func Leaf(starting_tree: Tree) {

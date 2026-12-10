@@ -5,6 +5,7 @@ enum Shade {
 }
 
 var console = Console()
+
 var thing = Popped()
 
 func SwitchSubjectOnceOnAnEnum() {

@@ -1,6 +1,7 @@
 singleton
 
 var console = Console()
+
 var lit: Boolean
 
 func Lamp(starting_lit: Boolean) {

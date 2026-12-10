@@ -5,8 +5,10 @@ var plain = DynamicLibrary(
         "keep_tick": DynamicLibrary.FunctionDeclaration("keep_tick", [DynamicLibrary.Argument("ticking", Long), DynamicLibrary.Argument("context", Long)], Nothing)
     },
 )
-var _ticking: ForeignCallback? = null
+
 var name: String
+
+var _ticking: ForeignCallback? = null
 
 func Listener(starting_name: String) {
     name = starting_name

@@ -4,6 +4,7 @@ enum job_kind {
 }
 
 var console = Console()
+
 var playerName = ""
 var msg = "hello"
 var item_cnt = 0

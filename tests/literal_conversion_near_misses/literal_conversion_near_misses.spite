@@ -12,7 +12,7 @@ func LiteralConversionNearMisses() {
     var read: Integer? = good_local
     crash read
     console.print(read)
-    var plain: Integer = 7
+    var plain = 7
     var cast: Long = plain
     console.print(cast)
 }

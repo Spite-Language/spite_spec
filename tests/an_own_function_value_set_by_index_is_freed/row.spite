@@ -1,4 +1,5 @@
 var console = Console()
+
 var acts: List<Function<Integer, Nothing>> = []
 
 func Row() {

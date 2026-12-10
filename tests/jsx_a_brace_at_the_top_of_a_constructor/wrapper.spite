@@ -1,5 +1,6 @@
 var parent: JsxABraceAtTheTopOfAConstructor.Piece? = null
 var children = List<JsxABraceAtTheTopOfAConstructor.Piece>()
+
 var _passed = List<JsxABraceAtTheTopOfAConstructor.Piece>()
 
 func Wrapper() {

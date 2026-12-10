@@ -1,4 +1,5 @@
 var console = Console()
+
 var base = Thing().reset()
 
 func AttributeChainWithoutADeclaredAnswer() {

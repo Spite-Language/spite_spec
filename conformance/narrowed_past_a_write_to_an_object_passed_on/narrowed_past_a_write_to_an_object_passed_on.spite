@@ -1,5 +1,6 @@
-var kept: Shelf? = null
 var console = Console()
+
+var kept: Shelf? = null
 
 func NarrowedPastAWriteToAnObjectPassedOn() {
     var first = Item()

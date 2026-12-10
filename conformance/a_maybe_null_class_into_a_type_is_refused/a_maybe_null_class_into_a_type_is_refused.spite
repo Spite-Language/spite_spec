@@ -8,6 +8,7 @@ type Titled {
 }
 
 var console = Console()
+
 var kept: Component = Label()
 
 func AMaybeNullClassIntoATypeIsRefused() {

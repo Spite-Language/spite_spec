@@ -1,8 +1,10 @@
 var console = Console()
 var program = Program()
-var _port = 47362
+
 var client = Tcp.Client()
 var names = List<String>()
+
+var _port = 47362
 var _pauses = 4
 
 # ../../../spite_documentation/repl.md#a-line-that-crashes

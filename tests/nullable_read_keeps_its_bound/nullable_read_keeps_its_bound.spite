@@ -1,6 +1,8 @@
 var console = Console()
-var _largest = 1000
+
 var position = 0
+
+var _largest = 1000
 
 func NullableReadKeepsItsBound() {
     var small = Buffer()

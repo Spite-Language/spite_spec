@@ -4,6 +4,7 @@ enum Shade {
 }
 
 var console = Console()
+
 var _large_byte: Byte = 200
 
 func NumberType() {

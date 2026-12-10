@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var copy = ".spite/broken_layout"
 var compiler_copy = ".spite/broken_layout/spite_compiler/compiler"
 

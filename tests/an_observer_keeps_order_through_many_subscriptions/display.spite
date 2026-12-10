@@ -1,4 +1,5 @@
 var console = Console()
+
 var place: String
 var number: Integer
 var record: List<Integer>

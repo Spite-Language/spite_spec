@@ -1,4 +1,5 @@
 var console = Console()
+
 var _wider_than_byte = 300
 
 func WiderIntegerVariableUnderByte() {

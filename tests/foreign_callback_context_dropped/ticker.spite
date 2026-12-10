@@ -1,4 +1,5 @@
 var console = Console()
+
 var name: String
 
 func Ticker(starting_name: String) {

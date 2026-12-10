@@ -3,6 +3,7 @@ type Piece {
 }
 
 var console = Console()
+
 var children = List<Piece>()
 
 func set_children(given: List<Piece>) {

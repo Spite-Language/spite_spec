@@ -1,4 +1,5 @@
 var console = Console()
+
 var _flags_number = 12
 
 func FnAmpersandBitOperator() {

@@ -1,4 +1,5 @@
 var samples = List<Integer>()
+
 var _sample_count = 500
 
 func step() {

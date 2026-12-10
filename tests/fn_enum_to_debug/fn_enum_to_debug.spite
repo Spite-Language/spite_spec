@@ -4,6 +4,7 @@ enum Weather {
 }
 
 var console = Console()
+
 var _today: Weather = 'rainy'
 
 func FnEnumToDebug() {

@@ -4,6 +4,7 @@ union Place {
 }
 
 var console = Console()
+
 var last: Place? = null
 var remembered: Gitty? = null
 

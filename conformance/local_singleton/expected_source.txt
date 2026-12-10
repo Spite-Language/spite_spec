@@ -1,7 +1,5 @@
 var program = Program()
-
 var build = Build()
-
 var console = Console()
 
 func LocalSingleton() {

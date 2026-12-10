@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var folder = ".spite/a_loaded_package_is_fixed_by_its_own_compile"
 
 func ALoadedPackageIsFixedByItsOwnCompile() {

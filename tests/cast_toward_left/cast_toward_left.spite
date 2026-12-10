@@ -1,11 +1,11 @@
 var console = Console()
 
 func CastTowardLeft() {
-    var measured: Float = 7.75
+    var measured = 7.75
     var whole = whole_part(measured)
     var halved = halve(whole)
     var ratio: Double = 2.5
-    var stored: Integer = 0
+    var stored = 0
     var fitted: Integer? = ratio
     crash fitted
     stored = fitted

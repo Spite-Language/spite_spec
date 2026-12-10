@@ -1,4 +1,5 @@
 var console = Console()
+
 var counter = WalkCounter()
 var holder = WalkHolder()
 var plain = WalkPlain()

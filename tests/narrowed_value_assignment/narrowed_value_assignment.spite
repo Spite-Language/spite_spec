@@ -1,4 +1,5 @@
 var console = Console()
+
 var readings = List<Long>()
 var weights = List<Float>()
 var counts = List<Integer>()

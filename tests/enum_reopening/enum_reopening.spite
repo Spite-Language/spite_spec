@@ -1,5 +1,6 @@
-var today: Weather.Sky = 'rain'
 var console = Console()
+
+var today: Weather.Sky = 'rain'
 
 func EnumReopening() {
     load "package"

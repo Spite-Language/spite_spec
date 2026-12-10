@@ -1,4 +1,5 @@
 var console = Console()
+
 var target: Monster = null
 var holder = Holder<Monster>()
 var names: List<String> = null

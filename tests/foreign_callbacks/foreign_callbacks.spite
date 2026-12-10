@@ -15,8 +15,9 @@ var declared = DynamicLibrary(
         "send_message": DynamicLibrary.FunctionDeclaration("send_message", [DynamicLibrary.Argument("window", Long), DynamicLibrary.Argument("message", UnsignedInteger), DynamicLibrary.Argument("parameter", Long)], Long)
     },
 )
-var scale = 3
 var windows = Windows()
+
+var scale = 3
 
 func ForeignCallbacks() {
     var mapped = sum_mapped(4, scaled)

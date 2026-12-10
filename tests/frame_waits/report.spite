@@ -1,4 +1,5 @@
 var program = Program()
+
 var text = ""
 
 func fetch() {

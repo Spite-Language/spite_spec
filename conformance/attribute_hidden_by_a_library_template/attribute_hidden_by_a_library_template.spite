@@ -1,4 +1,5 @@
 var console = Console()
+
 var gauge = Gauge(3)
 
 func AttributeHiddenByALibraryTemplate() {

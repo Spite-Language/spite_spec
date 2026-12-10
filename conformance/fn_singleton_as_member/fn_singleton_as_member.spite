@@ -1,5 +1,6 @@
-var kind = "rook"
 var console = Console()
+
+var kind = "rook"
 
 func FnSingletonAsMember() {
     var piece = Piece()

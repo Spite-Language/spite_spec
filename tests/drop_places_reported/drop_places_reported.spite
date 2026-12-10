@@ -1,6 +1,7 @@
 var console = Console()
 var program = Program()
 var build = Build()
+
 var kept = List<Badge>()
 
 func DropPlacesReported() {

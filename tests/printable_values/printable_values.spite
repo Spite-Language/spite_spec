@@ -12,6 +12,7 @@ type Labeled {
 }
 
 var console = Console()
+
 var _sample_long: Long = 9000000000
 var _sample_unsigned_long: UnsignedLong = 9000000000000000000
 var _sample_byte: Byte = 200
@@ -20,7 +21,7 @@ func PrintableValues() {
     var count = 3
     var wide: Long = _sample_long
     var ratio = 2.5
-    var small: Float = 0.1
+    var small = 0.1
     var huge: UnsignedLong = _sample_unsigned_long
     var little: Byte = _sample_byte
     console.print(count, -count, wide, ratio, small, huge, little, true, false)

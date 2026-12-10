@@ -1,5 +1,6 @@
-var shelves = List<Shelf>()
 var console = Console()
+
+var shelves = List<Shelf>()
 
 func NarrowedPastACallWritingAnObjectHandedOn() {
     var first = Item()

@@ -1,4 +1,5 @@
 var console = Console()
+
 var _byte_sized_value = 200
 
 func NarrowingOverflow() {

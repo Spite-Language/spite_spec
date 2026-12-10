@@ -1,5 +1,6 @@
 var console = Console()
 var reload = Reload()
+
 var cooked = 0
 
 func Recooking() {

@@ -1,4 +1,5 @@
 var console = Console()
+
 var left = Left()
 var right = Right()
 

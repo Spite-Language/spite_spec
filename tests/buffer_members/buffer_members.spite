@@ -1,4 +1,5 @@
 var console = Console()
+
 var _two_fifty_eight = 258
 
 func BufferMembers() {

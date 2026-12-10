@@ -20,14 +20,7 @@ func append_counted(items: List<Child?>) {
 }
 
 func describe(): String {
-    var parts = List<String>()
-    var index = 0
-    while index < books.count() {
-        var book = books[index]
-        var shown = shown_book(book)
-        parts.append(shown)
-        index = index + 1
-    }
+    var parts = books.map(shown_book)
     var inside = parts.join(", ")
     return "{books.count()} [{inside}] counted {counted}"
 }

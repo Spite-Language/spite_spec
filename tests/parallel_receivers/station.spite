@@ -1,6 +1,7 @@
 singleton
 
 var meter = Meter()
+
 var pump: Siphon? = null
 
 func start() {

@@ -6,6 +6,7 @@ type Moving {
 var console = Console()
 var positions = Column<Position>()
 var velocities = Column<Velocity>()
+
 var runner = Runner<Moving>()
 var mover = Mover()
 

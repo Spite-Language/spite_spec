@@ -1,4 +1,5 @@
 var console = Console()
+
 var _job_count = 20000
 var _heavy_every = 16
 var _heavy_cost = 400

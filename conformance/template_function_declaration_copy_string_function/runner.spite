@@ -1,4 +1,5 @@
 var console = Console()
+
 var task = Task()
 
 func run_phase_each(phase: FunctionDeclaration) {

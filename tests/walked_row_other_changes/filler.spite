@@ -1,6 +1,7 @@
 generic $row_type
 
 var console = Console()
+
 var filled = 0
 
 func fill(index: Integer) {

@@ -2,7 +2,9 @@ var console = Console()
 var build = Build()
 var program = Program()
 var reload = Reload()
+
 var shelf = Shelf()
+
 var _most_waits = 600
 
 func HotReloadKeepsThePassedChildren() {

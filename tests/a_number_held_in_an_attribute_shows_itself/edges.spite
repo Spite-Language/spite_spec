@@ -23,9 +23,10 @@ var low_float = Float.Smallest()
 var high_float = Float.Largest()
 var low_double = Double.Smallest()
 var high_double = Double.Largest()
-var _first_letter = 97
 var low_rune = Rune(_first_letter)
-var _last_letter = 122
 var high_rune = Rune(_last_letter)
 var low_shade: Shade = 'light'
 var high_shade: Shade = 'dark'
+
+var _first_letter = 97
+var _last_letter = 122
