@@ -1,0 +1,11 @@
+var console = Console()
+
+func ATypeOfAnotherClassIsAValue() {
+    var kind: Spite.Type = Holder.Measured
+    console.print(kind.name, kind.name_with_outer_classes, kind.owner)
+    describe(Holder.Measured)
+}
+
+func describe(kind: Spite.Type) {
+    console.print(kind.name, kind.attributes.count())
+}
