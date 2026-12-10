@@ -12,20 +12,20 @@ var _pauses = 4
 # ../../../spite_documentation/repl.md#the-wire-protocol
 func HotReloadAnswersARefusedLine() {
     crash client.connect_locally(_port)
-    ask("greeter.greeting()")
+    ask("greeter.greeting()", "hello")
     save_greeter_from("broken.txt")
-    ask("greeter.greeting()")
+    ask("greeter.greeting()", "missing_name")
     save_greeter_from("unknown_type.txt")
-    ask("greeter.greeting()")
+    ask("greeter.greeting()", "Missing")
     save_greeter_from("good.txt")
-    ask("greeter.greeting()")
+    ask("greeter.greeting()", "hello")
     var told = log_text()
     var ended = told.contains("ended while it answered")
     console.print("the server ended while it answered: {ended}")
     program.exit(0)
 }
 
-func ask(line: String) {
+func ask(line: String, word: String) {
     crash client.write_line(line)
     var waited = Duration(50, 'milliseconds')
     var count = 0
@@ -35,7 +35,9 @@ func ask(line: String) {
     }
     var answer = client.read_line()
     crash answer
-    console.print(answer)
+    var is_ok = answer.contains("\"ok\":true")
+    var names_it = answer.contains(word)
+    console.print("ok {is_ok}, names '{word}' {names_it}")
 }
 
 func save_greeter_from(name: String) {
