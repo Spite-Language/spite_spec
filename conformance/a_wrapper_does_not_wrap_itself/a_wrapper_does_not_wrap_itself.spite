@@ -1,4 +1,5 @@
+var tracer = Tracer()
+
 func AWrapperDoesNotWrapItself() {
-    var tracer = Tracer()
     tracer.console.print("done")
 }

@@ -1,5 +1,6 @@
+var tracer = Tracer()
+
 func AWrapperHasTheWrapperSignature() {
-    var tracer = Tracer()
     var door = Door()
     door.knock()
     tracer.console.print("done")

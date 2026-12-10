@@ -1,10 +1,15 @@
 var console = Console()
+
 var library = DynamicLibrary()
 
 func ForeignCallbackReenteredSite() {
     var library_opened = library.load_file("tests/foreign_callback_reentered_site/fixture.dll")
     crash library_opened
-    library.declarations["call_with"] = DynamicLibrary.FunctionDeclaration("call_with", [DynamicLibrary.Argument("value", Integer), DynamicLibrary.Argument("function", Function<Integer, Integer>)], Integer)
+    library.declarations["call_with"] = DynamicLibrary.FunctionDeclaration(
+        "call_with",
+        [DynamicLibrary.Argument("value", Integer), DynamicLibrary.Argument("function", Function<Integer, Integer>)],
+        Integer,
+    )
     var total = count_down(4)
     console.print("the same call site reached again from inside its own callback:", total)
 }
