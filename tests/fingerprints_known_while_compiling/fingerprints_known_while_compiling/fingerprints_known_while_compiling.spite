@@ -13,16 +13,13 @@ func FingerprintsKnownWhileCompiling() {
     if String.fingerprint == _pinned_string_fingerprint {
         console.print("the fingerprint of String is the one pinned")
     }
-    Monster.functions.each(show)
+    var runner = Runner()
+    runner.run_all()
     var kinds: List<Class> = [Monster, String]
     kinds.append(Integer)
     kinds.each(show_name)
     var kept = reads_a_fingerprint_field()
     console.print("a fingerprint is read while running:", kept)
-}
-
-func show(declared: FunctionDeclaration) {
-    console.print(declared.name, declared.fingerprint)
 }
 
 func show_name(kind: Class) {
