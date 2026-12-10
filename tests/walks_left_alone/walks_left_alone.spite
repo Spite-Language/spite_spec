@@ -11,6 +11,7 @@ func WalksLeftAlone() {
     var spaced = spaced_names()
     var spaced_joined = spaced.join("|")
     console.print(spaced_joined)
+    printed_one_by_one()
 }
 
 func shout(name: String): String {
@@ -55,4 +56,12 @@ func spaced_names(): List<String> {
         index = index + 1
     }
     return result
+}
+
+func printed_one_by_one() {
+    var index = 0
+    while index < 3 {
+        console.print(index)
+        index = index + 1
+    }
 }
