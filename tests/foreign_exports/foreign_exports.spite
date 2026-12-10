@@ -1,4 +1,5 @@
 var console = Console()
+
 var fixture = DynamicLibrary()
 var kernel = DynamicLibrary()
 
@@ -17,7 +18,15 @@ func ForeignExports() {
         )
     }
     var missing = kernel.exports.find_by_name("NoSuchFunction")
-    console.print(found != null, missing == null)
+    var is_found = false
+    if found {
+        is_found = true
+    }
+    var is_missing = true
+    if missing {
+        is_missing = false
+    }
+    console.print(is_found, is_missing)
     var length = length_of("spite")
     console.print(length)
     var address = adding_address()

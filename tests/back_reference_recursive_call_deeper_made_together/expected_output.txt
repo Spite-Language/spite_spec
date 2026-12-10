@@ -1,7 +1,7 @@
 ce holds bee and bee holds ce
 ay is freed
 be is freed
-bee is freed
 ce is freed
+bee is freed
 the chain is out of reach
-allocations: 52 frees: 52
+allocations: 60 frees: 60

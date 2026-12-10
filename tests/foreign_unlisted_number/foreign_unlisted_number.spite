@@ -3,8 +3,9 @@ enum Format {
     'r8g8b8a8_unorm' = 37
 }
 
-var fixture = DynamicLibrary()
 var console = Console()
+
+var fixture = DynamicLibrary()
 
 func ForeignUnlistedNumber() {
     var opened = fixture.load_file("tests/foreign_unlisted_number/fixture.dll")

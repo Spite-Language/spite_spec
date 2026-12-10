@@ -1,12 +1,22 @@
 var console = Console()
+
 var library = DynamicLibrary()
+
 var _ten = 10
 
 func ASplitCopyKeepsItsOwnInstructions() {
     var library_opened = library.load_file("ucrtbase.dll")
     crash library_opened
-    library.declarations["long_magnitude"] = DynamicLibrary.FunctionDeclaration("labs", [DynamicLibrary.Argument("value", Integer)], Integer)
-    library.declarations["magnitude"] = DynamicLibrary.FunctionDeclaration("abs", [DynamicLibrary.Argument("value", Integer)], Integer)
+    library.declarations["long_magnitude"] = DynamicLibrary.FunctionDeclaration(
+        "labs",
+        [DynamicLibrary.Argument("value", Integer)],
+        Integer,
+    )
+    library.declarations["magnitude"] = DynamicLibrary.FunctionDeclaration(
+        "abs",
+        [DynamicLibrary.Argument("value", Integer)],
+        Integer,
+    )
     var plain = Meter(false)
     var squared = Meter(true)
     var start = long_magnitude(-1)

@@ -1,13 +1,19 @@
 var console = Console()
 var program = Program()
+
 var fixture = DynamicLibrary()
+
 var _two = 2
 var _three = 3
 
 func ForeignCallWithoutCallbacksCarriesNoTrampoline() {
     var fixture_opened = fixture.load_file("tests/foreign_call_without_callbacks_carries_no_trampoline/fixture.dll")
     crash fixture_opened
-    fixture.declarations["add_numbers"] = DynamicLibrary.FunctionDeclaration("add_numbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
+    fixture.declarations["add_numbers"] = DynamicLibrary.FunctionDeclaration(
+        "add_numbers",
+        [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)],
+        Integer,
+    )
     var sum = add_numbers(_two, _three)
     console.print("the foreign call answered", sum)
     var path = program.executable_path()

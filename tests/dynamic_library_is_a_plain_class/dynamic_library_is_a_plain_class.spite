@@ -1,4 +1,5 @@
 var console = Console()
+
 var first = DynamicLibrary()
 var second = DynamicLibrary()
 var other_file = DynamicLibrary()

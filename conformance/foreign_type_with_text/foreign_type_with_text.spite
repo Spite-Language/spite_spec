@@ -4,12 +4,17 @@ type Labelled {
 }
 
 var console = Console()
-var library = DynamicLibrary(
-    "fixture.dll",
-    {"store": DynamicLibrary.FunctionDeclaration("store", [DynamicLibrary.Argument("labelled", Labelled)], Integer)},
-)
+
+var library = DynamicLibrary()
 
 func ForeignTypeWithText() {
+    var library_opened = library.load_file("fixture.dll")
+    crash library_opened
+    library.declarations["store"] = DynamicLibrary.FunctionDeclaration(
+        "store",
+        [DynamicLibrary.Argument("labelled", Labelled)],
+        Integer,
+    )
     var labelled: Labelled = {label: "one", count: 1}
     var stored = store(labelled)
     console.print(stored)

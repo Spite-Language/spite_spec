@@ -12,7 +12,3 @@ func greet(times: Integer) {
         index = index + 1
     }
 }
-
-func count(): Integer {
-    return 1
-}

@@ -1,7 +1,7 @@
 var program = Program()
-var fixture = DynamicLibrary()
 var waiter = Waiter()
 
+var fixture = DynamicLibrary()
 var blocking = ForeignCallback(waiter.block, 'no_context')
 var done = false
 var length = 0
@@ -13,7 +13,11 @@ var _links = 100000
 func Worker() {
     var fixture_opened = fixture.load_file("tests/native_fault_in_a_routine_from_a_resumable_function/fixture.dll")
     crash fixture_opened
-    fixture.declarations["start_later"] = DynamicLibrary.FunctionDeclaration("start_later", [DynamicLibrary.Argument("callback", Long)], Nothing)
+    fixture.declarations["start_later"] = DynamicLibrary.FunctionDeclaration(
+        "start_later",
+        [DynamicLibrary.Argument("callback", Long)],
+        Nothing,
+    )
 }
 
 func work() {

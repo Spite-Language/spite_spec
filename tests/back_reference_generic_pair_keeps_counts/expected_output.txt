@@ -2,4 +2,4 @@
 child freed
 parent freed
 linked pair is out of reach
-allocations: 30 frees: 30
+allocations: 36 frees: 36

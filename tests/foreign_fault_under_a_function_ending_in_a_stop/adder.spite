@@ -1,6 +1,7 @@
 singleton
 
 var console = Console()
+
 var fixture = DynamicLibrary()
 
 func Adder() {

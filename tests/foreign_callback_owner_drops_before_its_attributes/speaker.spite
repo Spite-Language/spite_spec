@@ -1,7 +1,7 @@
 var console = Console()
-var plain = DynamicLibrary()
 var clicks = Clicks()
 
+var plain = DynamicLibrary()
 var clicking = ForeignCallback(clicks.clicked, 'no_context')
 var heard = 1
 
@@ -10,8 +10,16 @@ var _last = 9
 func Speaker() {
     var plain_opened = plain.load_file("tests/foreign_callback_owner_drops_before_its_attributes/fixture.dll")
     crash plain_opened
-    plain.declarations["keep_click"] = DynamicLibrary.FunctionDeclaration("keep_click", [DynamicLibrary.Argument("clicking", Long)], Nothing)
-    plain.declarations["click"] = DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("count", Integer)], Nothing)
+    plain.declarations["keep_click"] = DynamicLibrary.FunctionDeclaration(
+        "keep_click",
+        [DynamicLibrary.Argument("clicking", Long)],
+        Nothing,
+    )
+    plain.declarations["click"] = DynamicLibrary.FunctionDeclaration(
+        "click",
+        [DynamicLibrary.Argument("count", Integer)],
+        Nothing,
+    )
     plain.declarations["forget_click"] = DynamicLibrary.FunctionDeclaration("forget_click", [], Nothing)
     keep_click(clicking.address)
 }
