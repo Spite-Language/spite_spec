@@ -12,7 +12,7 @@ func wrap(function: FunctionDeclaration) {
     }
 }
 
-func traced(wrapped: FunctionDeclaration, target: Door, call: Call<Door>): wrapped.returns {
-    console.print(wrapped.name, target)
+func traced(wrapped: Function, call: Call<Door>): wrapped.returns {
+    console.print(wrapped.name, wrapped.owner)
     call.call()
 }

@@ -10,7 +10,7 @@ func wrap(function: FunctionDeclaration) {
     function.wrappers.append(logged)
 }
 
-func logged(wrapped: FunctionDeclaration, target: Door, call: Call<Door>): wrapped.returns {
-    console.print(wrapped.name, target)
+func logged(wrapped: Function, call: Call<Door>): wrapped.returns {
+    console.print(wrapped.name, wrapped.owner)
     call.call()
 }

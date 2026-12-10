@@ -11,7 +11,7 @@ func wrap(function: FunctionDeclaration) {
     function.wrappers.append(traced)
 }
 
-func traced(wrapped: FunctionDeclaration, target: Tracer, call: Call<Tracer>): wrapped.returns {
-    console.print(wrapped.name, target.console)
+func traced(wrapped: Function, call: Call<Tracer>): wrapped.returns {
+    console.print(wrapped.name, wrapped.owner.console)
     call.call()
 }

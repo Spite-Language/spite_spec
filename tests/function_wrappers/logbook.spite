@@ -21,7 +21,8 @@ func wrap_public(function: FunctionDeclaration) {
     function.wrappers.append(logged)
 }
 
-func logged(wrapped: FunctionDeclaration, target: Controlled, call: Call<Controlled>): wrapped.returns {
+func logged(wrapped: Function, call: Call<Controlled>): wrapped.returns {
+    var target = wrapped.owner
     var controller = target.controlled_by()
     console.print("before", wrapped.name, "for", controller)
     calls = calls + 1

@@ -10,7 +10,7 @@ func wrap(function: FunctionDeclaration) {
     function.wrappers.append(traced)
 }
 
-func traced(wrapped: FunctionDeclaration, target: Rock, call: Call<Rock>): wrapped.returns {
-    console.print(wrapped.name, target.weight)
+func traced(wrapped: Function, call: Call<Rock>): wrapped.returns {
+    console.print(wrapped.name, wrapped.owner.weight)
     call.call()
 }
