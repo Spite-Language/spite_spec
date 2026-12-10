@@ -11,6 +11,12 @@ func Greeting() {
     console.print(first)
     var left_out = leaves_its_defaults_out("Holder.Holder")
     console.print("the holder's constructor leaves its defaults out: {left_out}")
+    var shelf = Shelf(3)
+    var shelf_left_out = leaves_its_defaults_out("Shelf.Shelf")
+    console.print("the shelf holds {shelf.crate.size}, its constructor leaves its defaults out: {shelf_left_out}")
+    var counted = Counted()
+    var counted_left_out = leaves_its_defaults_out("Counted.Counted")
+    console.print("the counted holds {counted.number()}, its constructor leaves its defaults out: {counted_left_out}")
     var waited = 0
     while not exists("compile_server") and waited < _most_waits {
         program.sleep(fifty_milliseconds)

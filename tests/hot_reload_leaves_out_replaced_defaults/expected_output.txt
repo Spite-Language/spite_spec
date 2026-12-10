@@ -1,5 +1,9 @@
 first
 the holder's constructor leaves its defaults out: true
+the shelf holds 3, its constructor leaves its defaults out: true
+made a tally
+made a tally
+the counted holds 1, its constructor leaves its defaults out: false
 the compile server listens
 spite: rebuilt Greeting.Holder
 first again
