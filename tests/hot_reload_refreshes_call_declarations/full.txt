@@ -3,6 +3,9 @@ func make(): Psd {
     if first.path.is_empty() {
         return Psd("second.psd")
     }
+    if first.path == "none" {
+        return make_another()
+    }
     return first
 }
 

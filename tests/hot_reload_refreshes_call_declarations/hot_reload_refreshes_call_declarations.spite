@@ -17,6 +17,10 @@ func HotReloadRefreshesCallDeclarations() {
     save_maker_from("full.txt")
     wait_for_calls(3)
     describe()
+    tell_the_functions()
+}
+
+func tell_the_functions() {
     var has_another = Maker.functions.contains("make_another")
     console.print("make_another declared {has_another}")
 }
