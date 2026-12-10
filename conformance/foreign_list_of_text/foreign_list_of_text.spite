@@ -1,12 +1,15 @@
 var console = Console()
-var library = DynamicLibrary(
-    "fixture.dll",
-    {
-        "store_names": DynamicLibrary.FunctionDeclaration("store_names", [DynamicLibrary.Argument("names", List<String>), DynamicLibrary.Argument("count", Integer)], Integer)
-    },
-)
+
+var library = DynamicLibrary()
 
 func ForeignListOfText() {
+    var library_opened = library.load_file("fixture.dll")
+    crash library_opened
+    library.declarations["store_names"] = DynamicLibrary.FunctionDeclaration(
+        "store_names",
+        [DynamicLibrary.Argument("names", List<String>), DynamicLibrary.Argument("count", Integer)],
+        Integer,
+    )
     var names = ["ada", "grace"]
     var count = names.count()
     var stored = store_names(names, count)
@@ -14,7 +17,7 @@ func ForeignListOfText() {
 }
 
 func store_names(names: List<String>, count: Integer): Integer {
-    var call = DynamicLibrary.Call(library.functions["store_names"])
+    var call = DynamicLibrary.Call(library.declarations["store_names"])
     call.arguments["names"] = names
     call.arguments["count"] = count
     return call.call()

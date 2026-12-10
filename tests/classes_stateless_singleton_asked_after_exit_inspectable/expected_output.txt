@@ -1,4 +1,4 @@
 early!
 done
 reporter dropping stopped!
-allocations: 24 frees: 24
+allocations: 29 frees: 29

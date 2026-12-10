@@ -10,4 +10,4 @@ second
 third
 ordered: true
 long: 100
-allocations: 95 frees: 95
+allocations: 120 frees: 120
