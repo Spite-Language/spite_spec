@@ -1,1 +1,0 @@
-conformance/described_library_file_missing/described_library_file_missing.spite:9: error: 'missing_fixture.dll' is read while compiling to find each function in its exports, and it is not beside the program or in C:/Windows/System32, or is not a library: put the library beside the program (in DescribedLibraryFileMissing.DescribedLibraryFileMissing)
