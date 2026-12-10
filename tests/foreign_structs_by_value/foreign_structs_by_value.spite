@@ -21,8 +21,9 @@ type Vector {
     z: Double
 }
 
-var fixture = DynamicLibrary()
 var console = Console()
+
+var fixture = DynamicLibrary()
 
 func ForeignStructsByValue() {
     var opened = fixture.load_file("tests/foreign_structs_by_value/fixture.dll")

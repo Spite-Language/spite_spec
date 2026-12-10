@@ -1,4 +1,5 @@
 var console = Console()
+
 var kernel = DynamicLibrary()
 var c_runtime = DynamicLibrary()
 
@@ -20,9 +21,9 @@ func ForeignCClasses() {
     kernel.declarations["move_file"] = DynamicLibrary.FunctionDeclaration(
         "MoveFileExW",
         [
-            DynamicLibrary.Argument("from", DynamicLibrary.CWideString),
-            DynamicLibrary.Argument("to", DynamicLibrary.CWideString),
-            DynamicLibrary.Argument("flags", DynamicLibrary.CInt),
+            DynamicLibrary.Argument("from", DynamicLibrary.CWideString)
+            DynamicLibrary.Argument("to", DynamicLibrary.CWideString)
+            DynamicLibrary.Argument("flags", DynamicLibrary.CInt)
         ],
         DynamicLibrary.CBool,
     )
@@ -61,7 +62,11 @@ func move_file(from: String, to: String, replace: Boolean): Boolean {
     var call = DynamicLibrary.Call(kernel.declarations["move_file"])
     call.arguments["from"] = from
     call.arguments["to"] = to
-    call.arguments["flags"] = replace ? 1 : 0
+    var flags = 0
+    if replace {
+        flags = 1
+    }
+    call.arguments["flags"] = flags
     return call.call()
 }
 

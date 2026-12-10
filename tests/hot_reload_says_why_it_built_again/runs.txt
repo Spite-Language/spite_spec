@@ -18,3 +18,4 @@ Run-Once 'first run'
 Run-Once 'second run'
 (Get-Content -Raw $source).Replace('quick runs', 'quick runs again') | Set-Content -NoNewline $source
 Run-Once 'after an edit'
+Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'kept_runs' -and $_.CommandLine -match 'compile.server' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }

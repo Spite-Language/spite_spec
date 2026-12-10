@@ -3,4 +3,4 @@ crate has 1
 crate is freed
 apple is freed
 the box is gone
-allocations: 40 frees: 40
+allocations: 47 frees: 47

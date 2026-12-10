@@ -1,19 +1,4 @@
-var kernel = DynamicLibrary(
-    "kernel32.dll",
-    {
-        "create_job_object": DynamicLibrary.FunctionDeclaration("CreateJobObjectA", [DynamicLibrary.Argument("security", Long), DynamicLibrary.Argument("name", Long)], Long)
-        "set_information_job_object": DynamicLibrary.FunctionDeclaration("SetInformationJobObject", [DynamicLibrary.Argument("job", Long), DynamicLibrary.Argument("kind", Integer), DynamicLibrary.Argument("information", Buffer), DynamicLibrary.Argument("size", Integer)], Nothing)
-        "create_process": DynamicLibrary.FunctionDeclaration("CreateProcessA", [DynamicLibrary.Argument("application", Long), DynamicLibrary.Argument("command_line", Buffer), DynamicLibrary.Argument("process_security", Long), DynamicLibrary.Argument("thread_security", Long), DynamicLibrary.Argument("inherits_handles", Integer), DynamicLibrary.Argument("flags", Integer), DynamicLibrary.Argument("environment", Long), DynamicLibrary.Argument("directory", Long), DynamicLibrary.Argument("startup", Buffer), DynamicLibrary.Argument("information", Buffer)], Integer)
-        "assign_process_to_job_object": DynamicLibrary.FunctionDeclaration("AssignProcessToJobObject", [DynamicLibrary.Argument("job", Long), DynamicLibrary.Argument("process", Long)], Nothing)
-        "resume_thread": DynamicLibrary.FunctionDeclaration("ResumeThread", [DynamicLibrary.Argument("thread", Long)], Nothing)
-        "close_handle": DynamicLibrary.FunctionDeclaration("CloseHandle", [DynamicLibrary.Argument("handle", Long)], Nothing)
-        "tick_count": DynamicLibrary.FunctionDeclaration("GetTickCount64", [], Long)
-        "wait_for_single_object": DynamicLibrary.FunctionDeclaration("WaitForSingleObject", [DynamicLibrary.Argument("handle", Long), DynamicLibrary.Argument("milliseconds", Integer)], Integer)
-        "exit_code_of_process": DynamicLibrary.FunctionDeclaration("GetExitCodeProcess", [DynamicLibrary.Argument("process", Long), DynamicLibrary.Argument("code", Buffer)], Integer)
-        "terminate_job_object": DynamicLibrary.FunctionDeclaration("TerminateJobObject", [DynamicLibrary.Argument("job", Long), DynamicLibrary.Argument("code", Integer)], Nothing)
-        "wait_for_process": DynamicLibrary.FunctionDeclaration("WaitForSingleObject", [DynamicLibrary.Argument("handle", Long), DynamicLibrary.Argument("milliseconds", Integer)], Nothing)
-    },
-)
+var kernel = DynamicLibrary()
 var job: Long = 0
 var process: Long = 0
 var started: Long = 0
@@ -28,6 +13,75 @@ var folder: String
 var output_path: String
 
 func Child(starting_folder: String, starting_output_path: String) {
+    var opened = kernel.load_file("kernel32.dll")
+    crash opened
+    kernel.declarations["create_job_object"] = DynamicLibrary.FunctionDeclaration(
+        "CreateJobObjectA",
+        [DynamicLibrary.Argument("security", Long), DynamicLibrary.Argument("name", Long)],
+        Long,
+    )
+    kernel.declarations["set_information_job_object"] = DynamicLibrary.FunctionDeclaration(
+        "SetInformationJobObject",
+        [
+            DynamicLibrary.Argument("job", Long)
+            DynamicLibrary.Argument("kind", Integer)
+            DynamicLibrary.Argument("information", Buffer)
+            DynamicLibrary.Argument("size", Integer)
+        ],
+        Nothing,
+    )
+    kernel.declarations["create_process"] = DynamicLibrary.FunctionDeclaration(
+        "CreateProcessA",
+        [
+            DynamicLibrary.Argument("application", Long)
+            DynamicLibrary.Argument("command_line", Buffer)
+            DynamicLibrary.Argument("process_security", Long)
+            DynamicLibrary.Argument("thread_security", Long)
+            DynamicLibrary.Argument("inherits_handles", Integer)
+            DynamicLibrary.Argument("flags", Integer)
+            DynamicLibrary.Argument("environment", Long)
+            DynamicLibrary.Argument("directory", Long)
+            DynamicLibrary.Argument("startup", Buffer)
+            DynamicLibrary.Argument("information", Buffer)
+        ],
+        Integer,
+    )
+    kernel.declarations["assign_process_to_job_object"] = DynamicLibrary.FunctionDeclaration(
+        "AssignProcessToJobObject",
+        [DynamicLibrary.Argument("job", Long), DynamicLibrary.Argument("process", Long)],
+        Nothing,
+    )
+    kernel.declarations["resume_thread"] = DynamicLibrary.FunctionDeclaration(
+        "ResumeThread",
+        [DynamicLibrary.Argument("thread", Long)],
+        Nothing,
+    )
+    kernel.declarations["close_handle"] = DynamicLibrary.FunctionDeclaration(
+        "CloseHandle",
+        [DynamicLibrary.Argument("handle", Long)],
+        Nothing,
+    )
+    kernel.declarations["tick_count"] = DynamicLibrary.FunctionDeclaration("GetTickCount64", [], Long)
+    kernel.declarations["wait_for_single_object"] = DynamicLibrary.FunctionDeclaration(
+        "WaitForSingleObject",
+        [DynamicLibrary.Argument("handle", Long), DynamicLibrary.Argument("milliseconds", Integer)],
+        Integer,
+    )
+    kernel.declarations["exit_code_of_process"] = DynamicLibrary.FunctionDeclaration(
+        "GetExitCodeProcess",
+        [DynamicLibrary.Argument("process", Long), DynamicLibrary.Argument("code", Buffer)],
+        Integer,
+    )
+    kernel.declarations["terminate_job_object"] = DynamicLibrary.FunctionDeclaration(
+        "TerminateJobObject",
+        [DynamicLibrary.Argument("job", Long), DynamicLibrary.Argument("code", Integer)],
+        Nothing,
+    )
+    kernel.declarations["wait_for_process"] = DynamicLibrary.FunctionDeclaration(
+        "WaitForSingleObject",
+        [DynamicLibrary.Argument("handle", Long), DynamicLibrary.Argument("milliseconds", Integer)],
+        Nothing,
+    )
     folder = starting_folder
     output_path = starting_output_path
 }

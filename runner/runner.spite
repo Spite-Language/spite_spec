@@ -8,10 +8,7 @@ var program = Program()
 var environment = Environment()
 var build = Build()
 
-var kernel = DynamicLibrary(
-    "kernel32.dll",
-    {"current_process_identifier": DynamicLibrary.FunctionDeclaration("GetCurrentProcessId", [], Integer)},
-)
+var kernel = DynamicLibrary()
 var compiler = "..\\spite_compiler\\.spite\\spite.exe"
 var library = "../spite_standard_library"
 var documentation_folder = "../spite_documentation"
@@ -27,15 +24,23 @@ var copies_folder = ".copies"
 var elsewhere_folder = ".copies_elsewhere/in/another/folder"
 var linux_folder = ".linux_suite"
 var refused_for_linux = 0
-var _refused_mark = "refused for Linux:"
 var runners_folder = ".spite/runner"
 var runner_folder = ""
 var running = List<Child>()
 var waiting = List<String>()
 var started_count = 0
 
+var _refused_mark = "refused for Linux:"
+
 func Runner() {
     load "../spite"
+    var opened = kernel.load_file("kernel32.dll")
+    crash opened
+    kernel.declarations["current_process_identifier"] = DynamicLibrary.FunctionDeclaration(
+        "GetCurrentProcessId",
+        [],
+        Integer,
+    )
     if not environment.one_test.is_empty() {
         run_alone(environment.one_test)
         return

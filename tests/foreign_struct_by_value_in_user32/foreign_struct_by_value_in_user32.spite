@@ -10,15 +10,19 @@ type Rectangle {
     bottom: Integer
 }
 
-var user32 = DynamicLibrary()
 var console = Console()
+
+var user32 = DynamicLibrary()
 
 func ForeignStructByValueInUser32() {
     var opened = user32.load_file("user32.dll")
     crash opened
     user32.declarations["point_in_rectangle"] = DynamicLibrary.FunctionDeclaration(
         "PtInRect",
-        [DynamicLibrary.Argument("rectangle", Rectangle), DynamicLibrary.Argument("point", DynamicLibrary.CValue<Point>)],
+        [
+            DynamicLibrary.Argument("rectangle", Rectangle)
+            DynamicLibrary.Argument("point", DynamicLibrary.CValue<Point>)
+        ],
         DynamicLibrary.CBool,
     )
     var area: Rectangle = Area()

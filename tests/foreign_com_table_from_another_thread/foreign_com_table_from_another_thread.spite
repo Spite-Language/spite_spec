@@ -1,7 +1,7 @@
 var console = Console()
-var fixture = DynamicLibrary()
 var voices = Voices()
 
+var fixture = DynamicLibrary()
 var starting = ForeignCallback(voices.started, 'no_context')
 var ending = ForeignCallback(voices.ended, 'no_context')
 
@@ -11,8 +11,16 @@ var _second_voice = 9
 func ForeignComTableFromAnotherThread() {
     var fixture_opened = fixture.load_file("tests/foreign_com_table_from_another_thread/fixture.dll")
     crash fixture_opened
-    fixture.declarations["keep_table"] = DynamicLibrary.FunctionDeclaration("keep_table", [DynamicLibrary.Argument("started", Long), DynamicLibrary.Argument("ended", Long)], Nothing)
-    fixture.declarations["play_on_a_thread"] = DynamicLibrary.FunctionDeclaration("play_on_a_thread", [DynamicLibrary.Argument("voice", Integer)], Nothing)
+    fixture.declarations["keep_table"] = DynamicLibrary.FunctionDeclaration(
+        "keep_table",
+        [DynamicLibrary.Argument("started", Long), DynamicLibrary.Argument("ended", Long)],
+        Nothing,
+    )
+    fixture.declarations["play_on_a_thread"] = DynamicLibrary.FunctionDeclaration(
+        "play_on_a_thread",
+        [DynamicLibrary.Argument("voice", Integer)],
+        Nothing,
+    )
     keep_table(starting.address, ending.address)
     play_on_a_thread(_first_voice)
     play_on_a_thread(_second_voice)
