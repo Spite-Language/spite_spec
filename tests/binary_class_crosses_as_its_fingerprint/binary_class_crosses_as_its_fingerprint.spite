@@ -1,5 +1,7 @@
 var console = Console()
 
+var _fingerprint_of_no_class: Long = 12345
+
 func BinaryClassCrossesAsItsFingerprint() {
     var wardrobe = Wardrobe()
     wardrobe.worn.append(Look.Hair)
@@ -21,7 +23,7 @@ func BinaryClassCrossesAsItsFingerprint() {
     console.print("buff", buff_name, "no favourite:", no_favourite)
     var class_reader = BinaryReader<Class>()
     var unknown = Buffer()
-    unknown.append_long_little_endian(12345)
+    unknown.append_long_little_endian(_fingerprint_of_no_class)
     var unknown_read = class_reader.read(unknown)
     var unknown_fails = not unknown_read
     var library = Buffer()
