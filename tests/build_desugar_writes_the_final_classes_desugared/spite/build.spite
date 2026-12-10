@@ -1,2 +1,2 @@
-var final_classes = ".spite/final_classes_desugared_by_build"
+var final_classes = ".spite/desugared"
 var desugar = true

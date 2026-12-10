@@ -1,6 +1,7 @@
 var console = Console()
 var environment = Environment()
 var program = Program()
+
 var touched_path = ".spite/foreign_symbol_looked_up_touched.txt"
 
 func ForeignSymbolLookedUpAtItsFirstCall() {

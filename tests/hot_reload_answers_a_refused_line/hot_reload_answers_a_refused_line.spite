@@ -70,7 +70,9 @@ func is_an_answer(line: String): Boolean {
 }
 
 func log_text(): String {
-    var file_path: Path? = "{build.program}/.spite/build/hot_reload_answers_a_refused_line.compile_server.log"
+    var executable = program.executable_path()
+    crash executable
+    var file_path: Path? = executable.replace(".exe", ".compile_server.log")
     crash file_path
     var file = File(file_path)
     fallback file.exists()

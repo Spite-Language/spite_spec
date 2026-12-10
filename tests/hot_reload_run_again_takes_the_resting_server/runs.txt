@@ -16,7 +16,7 @@ function Logged([string]$pattern) {
 }
 function Run-Once([string]$step) {
   Push-Location $folder
-  $printed = 'greet(count())' | & $compiler --repl "--standard-library-path=$library" 2>&1 | Out-String
+  $printed = 'greet(1)' | & $compiler --repl "--standard-library-path=$library" 2>&1 | Out-String
   Pop-Location
   $said = (Get-Content -Raw (Join-Path $build 'greeter.build_kept')).Trim()
   $said = $said.Replace('\', '/') -replace '[A-Za-z]:/[^ ]*/', '<folder>/'

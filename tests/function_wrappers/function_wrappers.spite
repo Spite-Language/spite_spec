@@ -1,8 +1,8 @@
 var console = Console()
+var logbook = Logbook()
+var guard = Guard()
 
 func FunctionWrappers() {
-    var logbook = Logbook()
-    var guard = Guard()
     var door = Door()
     var first = door.open(2)
     console.print("first", first)

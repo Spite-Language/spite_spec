@@ -5,8 +5,9 @@ func BuildDesugarWritesTheFinalClassesDesugared() {
     load "../spite"
     var gauge = Gauge()
     gauge.add(7)
-    console.print(gauge.total())
-    var printed_path: Path? = "{build.program}/.spite/final_classes_desugared_by_build/gauge.spite"
+    var total = gauge.total()
+    console.print(total)
+    var printed_path: Path? = "{build.program}/.spite/desugared/gauge.spite"
     crash printed_path
     var printed = File(printed_path)
     var text = printed.read_as_string()

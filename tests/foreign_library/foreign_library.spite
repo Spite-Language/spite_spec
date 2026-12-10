@@ -4,6 +4,7 @@ type PointPair {
 }
 
 var console = Console()
+
 var plain = DynamicLibrary()
 var camel = DynamicLibrary()
 var headerless = DynamicLibrary()
@@ -12,28 +13,80 @@ var windows = DynamicLibrary()
 func ForeignLibrary() {
     var windows_opened = windows.load_file("tests/foreign_library/fixture.dll")
     crash windows_opened
-    windows.declarations["move_point"] = DynamicLibrary.FunctionDeclaration("MovePoint", [DynamicLibrary.Argument("point", PointPair)], Nothing)
-    windows.declarations["declared_wide_sum"] = DynamicLibrary.FunctionDeclaration("WideSum", [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", UnsignedLong)], Long)
-    windows.declarations["scaled_value"] = DynamicLibrary.FunctionDeclaration("Scaled", [DynamicLibrary.Argument("factor", Float), DynamicLibrary.Argument("value", Integer)], Integer)
-    windows.declarations["doubled_handle"] = DynamicLibrary.FunctionDeclaration("HandleTwice", [DynamicLibrary.Argument("handle", Long)], Long)
-    windows.declarations["forget"] = DynamicLibrary.FunctionDeclaration("Forget", [DynamicLibrary.Argument("value", Integer)], Nothing)
+    windows.declarations["move_point"] = DynamicLibrary.FunctionDeclaration(
+        "MovePoint",
+        [DynamicLibrary.Argument("point", PointPair)],
+        Nothing,
+    )
+    windows.declarations["declared_wide_sum"] = DynamicLibrary.FunctionDeclaration(
+        "WideSum",
+        [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", UnsignedLong)],
+        Long,
+    )
+    windows.declarations["scaled_value"] = DynamicLibrary.FunctionDeclaration(
+        "Scaled",
+        [DynamicLibrary.Argument("factor", Float), DynamicLibrary.Argument("value", Integer)],
+        Integer,
+    )
+    windows.declarations["doubled_handle"] = DynamicLibrary.FunctionDeclaration(
+        "HandleTwice",
+        [DynamicLibrary.Argument("handle", Long)],
+        Long,
+    )
+    windows.declarations["forget"] = DynamicLibrary.FunctionDeclaration(
+        "Forget",
+        [DynamicLibrary.Argument("value", Integer)],
+        Nothing,
+    )
     var headerless_opened = headerless.load_file("tests/foreign_library/fixture.dll")
     crash headerless_opened
     headerless.declarations["answer_position"] = DynamicLibrary.FunctionDeclaration("GetAnswerPos", [], Integer)
     var camel_opened = camel.load_file("tests/foreign_library/fixture.dll")
     crash camel_opened
-    camel.declarations["product_of_numbers"] = DynamicLibrary.FunctionDeclaration("multiplyNumbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
+    camel.declarations["product_of_numbers"] = DynamicLibrary.FunctionDeclaration(
+        "multiplyNumbers",
+        [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)],
+        Integer,
+    )
     var plain_opened = plain.load_file("tests/foreign_library/fixture.dll")
     crash plain_opened
-    plain.declarations["sum_of_numbers"] = DynamicLibrary.FunctionDeclaration("add_numbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
-    plain.declarations["half_of"] = DynamicLibrary.FunctionDeclaration("half_of", [DynamicLibrary.Argument("value", Integer)], Double)
+    plain.declarations["sum_of_numbers"] = DynamicLibrary.FunctionDeclaration(
+        "add_numbers",
+        [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)],
+        Integer,
+    )
+    plain.declarations["half_of"] = DynamicLibrary.FunctionDeclaration(
+        "half_of",
+        [DynamicLibrary.Argument("value", Integer)],
+        Double,
+    )
     plain.declarations["big_number"] = DynamicLibrary.FunctionDeclaration("big_number", [], Long)
     plain.declarations["greeting"] = DynamicLibrary.FunctionDeclaration("greeting", [], String)
-    plain.declarations["length_of"] = DynamicLibrary.FunctionDeclaration("text_length", [DynamicLibrary.Argument("text", String)], Integer)
-    plain.declarations["point_sum"] = DynamicLibrary.FunctionDeclaration("sum_point", [DynamicLibrary.Argument("point", PointPair)], Integer)
-    plain.declarations["values_sum"] = DynamicLibrary.FunctionDeclaration("sum_values", [DynamicLibrary.Argument("values", List<Integer>), DynamicLibrary.Argument("count", Integer)], Integer)
-    plain.declarations["double_values"] = DynamicLibrary.FunctionDeclaration("double_values", [DynamicLibrary.Argument("values", List<Integer>), DynamicLibrary.Argument("count", Integer)], Nothing)
-    plain.declarations["guessed_wide_sum"] = DynamicLibrary.FunctionDeclaration("wide_sum", [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", Long)], Long)
+    plain.declarations["length_of"] = DynamicLibrary.FunctionDeclaration(
+        "text_length",
+        [DynamicLibrary.Argument("text", String)],
+        Integer,
+    )
+    plain.declarations["point_sum"] = DynamicLibrary.FunctionDeclaration(
+        "sum_point",
+        [DynamicLibrary.Argument("point", PointPair)],
+        Integer,
+    )
+    plain.declarations["values_sum"] = DynamicLibrary.FunctionDeclaration(
+        "sum_values",
+        [DynamicLibrary.Argument("values", List<Integer>), DynamicLibrary.Argument("count", Integer)],
+        Integer,
+    )
+    plain.declarations["double_values"] = DynamicLibrary.FunctionDeclaration(
+        "double_values",
+        [DynamicLibrary.Argument("values", List<Integer>), DynamicLibrary.Argument("count", Integer)],
+        Nothing,
+    )
+    plain.declarations["guessed_wide_sum"] = DynamicLibrary.FunctionDeclaration(
+        "wide_sum",
+        [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", Long)],
+        Long,
+    )
     var add_numbers = sum_of_numbers(2, 3)
     var multiply_numbers = product_of_numbers(4, 5)
     var windows_answer_position = answer_position()
