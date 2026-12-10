@@ -1,2 +1,2 @@
 tea 100 1.5 hot urgent true
-allocations: 640 frees: 640
+allocations: 646 frees: 646
