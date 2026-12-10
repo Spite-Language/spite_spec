@@ -1,4 +1,5 @@
 var console = Console()
+
 var kernel = DynamicLibrary()
 var c_runtime = DynamicLibrary()
 
@@ -9,24 +10,27 @@ func ForeignRooms() {
     crash c_runtime_opened
     kernel.declarations["current_directory"] = DynamicLibrary.FunctionDeclaration(
         "GetCurrentDirectoryW",
-        [DynamicLibrary.Argument("size", DynamicLibrary.CInt), DynamicLibrary.Argument("room", DynamicLibrary.CWideBuffer)],
+        [
+            DynamicLibrary.Argument("size", DynamicLibrary.CInt)
+            DynamicLibrary.Argument("room", DynamicLibrary.CWideBuffer)
+        ],
         DynamicLibrary.CInt,
     )
     kernel.declarations["module_file_name"] = DynamicLibrary.FunctionDeclaration(
         "GetModuleFileNameW",
         [
-            DynamicLibrary.Argument("module", DynamicLibrary.CPointer),
-            DynamicLibrary.Argument("room", DynamicLibrary.CWideBuffer),
-            DynamicLibrary.Argument("size", DynamicLibrary.CInt),
+            DynamicLibrary.Argument("module", DynamicLibrary.CPointer)
+            DynamicLibrary.Argument("room", DynamicLibrary.CWideBuffer)
+            DynamicLibrary.Argument("size", DynamicLibrary.CInt)
         ],
         DynamicLibrary.CInt,
     )
     c_runtime.declarations["transformed"] = DynamicLibrary.FunctionDeclaration(
         "strxfrm",
         [
-            DynamicLibrary.Argument("room", DynamicLibrary.CBuffer),
-            DynamicLibrary.Argument("text", DynamicLibrary.CString),
-            DynamicLibrary.Argument("size", DynamicLibrary.CSize),
+            DynamicLibrary.Argument("room", DynamicLibrary.CBuffer)
+            DynamicLibrary.Argument("text", DynamicLibrary.CString)
+            DynamicLibrary.Argument("size", DynamicLibrary.CSize)
         ],
         DynamicLibrary.CSize,
     )

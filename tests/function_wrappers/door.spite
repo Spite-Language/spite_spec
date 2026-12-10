@@ -1,4 +1,5 @@
 var console = Console()
+
 var opened = 0
 
 func controlled_by(): Integer {

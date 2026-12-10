@@ -5,6 +5,7 @@ type Controlled {
 }
 
 var console = Console()
+
 var calls = 0
 
 func Logbook() {

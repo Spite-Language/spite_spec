@@ -1,11 +1,20 @@
 var console = Console()
+
 var windows = DynamicLibrary()
 
 func ForeignFloatArgument() {
     var windows_opened = windows.load_file("tests/foreign_float_argument/fixture.dll")
     crash windows_opened
-    windows.declarations["scaled"] = DynamicLibrary.FunctionDeclaration("Scaled", [DynamicLibrary.Argument("factor", Float), DynamicLibrary.Argument("count", Integer)], Integer)
-    windows.declarations["wide_sum"] = DynamicLibrary.FunctionDeclaration("WideSum", [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", UnsignedLong)], Long)
+    windows.declarations["scaled"] = DynamicLibrary.FunctionDeclaration(
+        "Scaled",
+        [DynamicLibrary.Argument("factor", Float), DynamicLibrary.Argument("count", Integer)],
+        Integer,
+    )
+    windows.declarations["wide_sum"] = DynamicLibrary.FunctionDeclaration(
+        "WideSum",
+        [DynamicLibrary.Argument("first", Long), DynamicLibrary.Argument("second", UnsignedLong)],
+        Long,
+    )
     var factor = 1.5
     var from_a_float = scaled(factor, 4)
     var from_a_literal = scaled(2.5, 4)
