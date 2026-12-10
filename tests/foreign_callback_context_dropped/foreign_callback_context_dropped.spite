@@ -1,13 +1,11 @@
 var console = Console()
-var plain = DynamicLibrary(
-    "tests/foreign_callback_context_dropped/fixture.dll",
-    {
-        "keep_tick": DynamicLibrary.FunctionDeclaration("keep_tick", [DynamicLibrary.Argument("ticking", Long), DynamicLibrary.Argument("context", Long)], Nothing)
-        "tick": DynamicLibrary.FunctionDeclaration("tick", [DynamicLibrary.Argument("count", Integer)], Nothing)
-    },
-)
+var plain = DynamicLibrary()
 
 func ForeignCallbackContextDropped() {
+    var plain_opened = plain.load_file("tests/foreign_callback_context_dropped/fixture.dll")
+    crash plain_opened
+    plain.declarations["keep_tick"] = DynamicLibrary.FunctionDeclaration("keep_tick", [DynamicLibrary.Argument("ticking", Long), DynamicLibrary.Argument("context", Long)], Nothing)
+    plain.declarations["tick"] = DynamicLibrary.FunctionDeclaration("tick", [DynamicLibrary.Argument("count", Integer)], Nothing)
     keep_and_tick()
     var second = Ticker("second")
     var replacing = ForeignCallback(second.ticked, 'context_last')
@@ -23,14 +21,14 @@ func keep_and_tick() {
 }
 
 func keep_tick(ticking: Long, context: Long) {
-    var call = DynamicLibrary.Call(plain.functions["keep_tick"])
+    var call = DynamicLibrary.Call(plain.declarations["keep_tick"])
     call.arguments["ticking"] = ticking
     call.arguments["context"] = context
     call.call()
 }
 
 func tick(count: Integer) {
-    var call = DynamicLibrary.Call(plain.functions["tick"])
+    var call = DynamicLibrary.Call(plain.declarations["tick"])
     call.arguments["count"] = count
     call.call()
 }

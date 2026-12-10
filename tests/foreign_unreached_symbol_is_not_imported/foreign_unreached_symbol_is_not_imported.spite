@@ -1,13 +1,11 @@
 var console = Console()
-var library = DynamicLibrary(
-    "tests/foreign_unreached_symbol_is_not_imported/fixture.dll",
-    {
-        "sum_of": DynamicLibrary.FunctionDeclaration("add_numbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
-        "symbol_the_library_does_not_export": DynamicLibrary.FunctionDeclaration("symbol_the_library_does_not_export", [], Nothing)
-    },
-)
+var library = DynamicLibrary()
 
 func ForeignUnreachedSymbolIsNotImported() {
+    var library_opened = library.load_file("tests/foreign_unreached_symbol_is_not_imported/fixture.dll")
+    crash library_opened
+    library.declarations["sum_of"] = DynamicLibrary.FunctionDeclaration("add_numbers", [DynamicLibrary.Argument("first", Integer), DynamicLibrary.Argument("second", Integer)], Integer)
+    library.declarations["symbol_the_library_does_not_export"] = DynamicLibrary.FunctionDeclaration("symbol_the_library_does_not_export", [], Nothing)
     var sum = sum_of(2, 3)
     console.print("the library answered", sum)
 }
@@ -17,13 +15,13 @@ func never_called() {
 }
 
 func sum_of(first: Integer, second: Integer): Integer {
-    var call = DynamicLibrary.Call(library.functions["sum_of"])
+    var call = DynamicLibrary.Call(library.declarations["sum_of"])
     call.arguments["first"] = first
     call.arguments["second"] = second
     return call.call()
 }
 
 func symbol_the_library_does_not_export() {
-    var call = DynamicLibrary.Call(library.functions["symbol_the_library_does_not_export"])
+    var call = DynamicLibrary.Call(library.declarations["symbol_the_library_does_not_export"])
     call.call()
 }

@@ -14,7 +14,7 @@ func ForeignListOfText() {
 }
 
 func store_names(names: List<String>, count: Integer): Integer {
-    var call = DynamicLibrary.Call(library.functions["store_names"])
+    var call = DynamicLibrary.Call(library.declarations["store_names"])
     call.arguments["names"] = names
     call.arguments["count"] = count
     return call.call()

@@ -1,10 +1,10 @@
 var console = Console()
-var fixture = DynamicLibrary(
-    "tests/native_fault_illegal/fixture.dll",
-    {"stop_here": DynamicLibrary.FunctionDeclaration("stop_here", [], Nothing)},
-)
+var fixture = DynamicLibrary()
 
 func NativeFaultIllegal() {
+    var fixture_opened = fixture.load_file("tests/native_fault_illegal/fixture.dll")
+    crash fixture_opened
+    fixture.declarations["stop_here"] = DynamicLibrary.FunctionDeclaration("stop_here", [], Nothing)
     console.print("before the fault")
     halt()
 }
@@ -14,6 +14,6 @@ func halt() {
 }
 
 func stop_here() {
-    var call = DynamicLibrary.Call(fixture.functions["stop_here"])
+    var call = DynamicLibrary.Call(fixture.declarations["stop_here"])
     call.call()
 }

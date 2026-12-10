@@ -14,7 +14,6 @@ var kernel = DynamicLibrary(
         "wait_for_process": DynamicLibrary.FunctionDeclaration("WaitForSingleObject", [DynamicLibrary.Argument("handle", Long), DynamicLibrary.Argument("milliseconds", Integer)], Nothing)
     },
 )
-
 var job: Long = 0
 var process: Long = 0
 var started: Long = 0
@@ -111,14 +110,14 @@ func close() {
 }
 
 func create_job_object(security: Long, name: Long): Long {
-    var call = DynamicLibrary.Call(kernel.functions["create_job_object"])
+    var call = DynamicLibrary.Call(kernel.declarations["create_job_object"])
     call.arguments["security"] = security
     call.arguments["name"] = name
     return call.call()
 }
 
 func set_information_job_object(job: Long, kind: Integer, information: Buffer, size: Integer) {
-    var call = DynamicLibrary.Call(kernel.functions["set_information_job_object"])
+    var call = DynamicLibrary.Call(kernel.declarations["set_information_job_object"])
     call.arguments["job"] = job
     call.arguments["kind"] = kind
     call.arguments["information"] = information
@@ -138,7 +137,7 @@ func create_process(
     startup: Buffer,
     information: Buffer,
 ): Integer {
-    var call = DynamicLibrary.Call(kernel.functions["create_process"])
+    var call = DynamicLibrary.Call(kernel.declarations["create_process"])
     call.arguments["application"] = application
     call.arguments["command_line"] = command_line
     call.arguments["process_security"] = process_security
@@ -153,52 +152,52 @@ func create_process(
 }
 
 func assign_process_to_job_object(job: Long, process: Long) {
-    var call = DynamicLibrary.Call(kernel.functions["assign_process_to_job_object"])
+    var call = DynamicLibrary.Call(kernel.declarations["assign_process_to_job_object"])
     call.arguments["job"] = job
     call.arguments["process"] = process
     call.call()
 }
 
 func resume_thread(thread: Long) {
-    var call = DynamicLibrary.Call(kernel.functions["resume_thread"])
+    var call = DynamicLibrary.Call(kernel.declarations["resume_thread"])
     call.arguments["thread"] = thread
     call.call()
 }
 
 func close_handle(handle: Long) {
-    var call = DynamicLibrary.Call(kernel.functions["close_handle"])
+    var call = DynamicLibrary.Call(kernel.declarations["close_handle"])
     call.arguments["handle"] = handle
     call.call()
 }
 
 func tick_count(): Long {
-    var call = DynamicLibrary.Call(kernel.functions["tick_count"])
+    var call = DynamicLibrary.Call(kernel.declarations["tick_count"])
     return call.call()
 }
 
 func wait_for_single_object(handle: Long, milliseconds: Integer): Integer {
-    var call = DynamicLibrary.Call(kernel.functions["wait_for_single_object"])
+    var call = DynamicLibrary.Call(kernel.declarations["wait_for_single_object"])
     call.arguments["handle"] = handle
     call.arguments["milliseconds"] = milliseconds
     return call.call()
 }
 
 func exit_code_of_process(process: Long, code: Buffer): Integer {
-    var call = DynamicLibrary.Call(kernel.functions["exit_code_of_process"])
+    var call = DynamicLibrary.Call(kernel.declarations["exit_code_of_process"])
     call.arguments["process"] = process
     call.arguments["code"] = code
     return call.call()
 }
 
 func terminate_job_object(job: Long, code: Integer) {
-    var call = DynamicLibrary.Call(kernel.functions["terminate_job_object"])
+    var call = DynamicLibrary.Call(kernel.declarations["terminate_job_object"])
     call.arguments["job"] = job
     call.arguments["code"] = code
     call.call()
 }
 
 func wait_for_process(handle: Long, milliseconds: Integer) {
-    var call = DynamicLibrary.Call(kernel.functions["wait_for_process"])
+    var call = DynamicLibrary.Call(kernel.declarations["wait_for_process"])
     call.arguments["handle"] = handle
     call.arguments["milliseconds"] = milliseconds
     call.call()
