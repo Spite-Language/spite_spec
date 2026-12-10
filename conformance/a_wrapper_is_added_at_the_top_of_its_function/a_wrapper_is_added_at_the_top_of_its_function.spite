@@ -1,0 +1,6 @@
+func AWrapperIsAddedAtTheTopOfItsFunction() {
+    var tracer = Tracer()
+    var door = Door()
+    door.knock()
+    tracer.console.print("done")
+}
