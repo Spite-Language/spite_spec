@@ -27,12 +27,13 @@ var copies_folder = ".copies"
 var elsewhere_folder = ".copies_elsewhere/in/another/folder"
 var linux_folder = ".linux_suite"
 var refused_for_linux = 0
-var _refused_mark = "refused for Linux:"
 var runners_folder = ".spite/runner"
 var runner_folder = ""
 var running = List<Child>()
 var waiting = List<String>()
 var started_count = 0
+
+var _refused_mark = "refused for Linux:"
 
 func Runner() {
     load "../spite"
