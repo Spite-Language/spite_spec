@@ -1,13 +1,18 @@
 var console = Console()
-var plain = DynamicLibrary(
-    "tests/foreign_callback_kept_by_its_owner_is_freed/fixture.dll",
-    {"tick": DynamicLibrary.FunctionDeclaration("tick", [DynamicLibrary.Argument("count", Integer)], Nothing)},
-)
+
+var plain = DynamicLibrary()
 
 var _first = 1
 var _second = 2
 
 func ForeignCallbackKeptByItsOwnerIsFreed() {
+    var plain_opened = plain.load_file("tests/foreign_callback_kept_by_its_owner_is_freed/fixture.dll")
+    crash plain_opened
+    plain.declarations["tick"] = DynamicLibrary.FunctionDeclaration(
+        "tick",
+        [DynamicLibrary.Argument("count", Integer)],
+        Nothing,
+    )
     listen_and_let_go()
     console.print("the listener is gone")
     tick(_second)
@@ -21,7 +26,7 @@ func listen_and_let_go() {
 }
 
 func tick(count: Integer) {
-    var call = DynamicLibrary.Call(plain.functions["tick"])
+    var call = DynamicLibrary.Call(plain.declarations["tick"])
     call.arguments["count"] = count
     call.call()
 }

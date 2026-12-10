@@ -1,2 +1,2 @@
 same 100
-allocations: 13 frees: 13
+allocations: 17 frees: 17

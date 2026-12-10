@@ -37,6 +37,7 @@ change is checked by the tests it touches and not by one long run of everything.
     tests/<name>/flags.txt                    the compiler's flags after the folder (optional)
     tests/<name>/arguments.txt                what the program is run with (optional)
     tests/<name>/runs_on.txt                  the system it runs on, when not the runner's own (optional, `linux`)
+    tests/<name>/expected_output_on_linux.txt what it prints on Linux, where that differs (optional)
     tests/<name>/same_bytes_in_another_folder.txt   built again in a deeper folder, and its .exe, .crashes and
                                               .functions must be the same bytes (optional, empty)
     conformance/<name>/<name>.spite           a program that must fail to compile
@@ -62,9 +63,32 @@ holds the whole test folder, so the `spite` folder stays the test's own and is n
 
 A test whose `runs_on.txt` names another system than the one the runner was built for (`linux`, with
 `--target-operating-system=linux` in its `flags.txt`) is built like any test, and passes when its executable is
-there; it is not run, since this machine cannot run it. On that system, `sh runner/run_on_linux.sh` runs each built
-one and compares its exit code and its output with the test's expected files, both streams together, as the runner
-does: build the tests on Windows first (`runner.exe --tests=tests/<name>,...`), copy the folder over, and run it there.
+there; it is not run, since this machine cannot run it. The suite on Linux runs it.
+
+### The suite on Linux
+
+`runner.exe --linux` (with `--tests=...` to choose, as always) builds each test of `tests/` for Linux instead of
+running it: its `flags.txt` plus `--target-operating-system=linux`. A test whose build is refused for what a Linux
+build lacks (the compiler's or the library's Linux refusals: files, sockets, processes, threads of their own, foreign
+libraries, hot reload, the REPL ...) is Windows' only and is counted apart, so no file marks which tests run on
+Linux: the refusals decide. Any other failed build fails. A built test is copied, with its expected files, into
+`.linux_suite/tests/<name>`.
+
+`SPITE_LINUX_HOST=<host> bash runner/linux_suite.sh [--tests=...]` does that, copies `.linux_suite` to the Linux
+machine `ssh <host>` reaches (into `~/spite/linux_suite`, or `SPITE_LINUX_FOLDER`, made fresh), and runs
+`sh run_on_linux.sh .` there: each test's exit code and both streams are compared with its expected files as the
+runner does (trimmed, `...` for any text). Linux keeps an exit code's last 8 bits, so `expected_exit_code.txt` is
+compared by them there (1000 is 232), `arguments.txt` is split by the shell's quoting, and a test whose output
+names the system it was built on keeps what Linux prints in `expected_output_on_linux.txt`. A line `allocations: A frees: F`
+with A equal to F asks only that nothing is left over there, since each system's library makes objects of its own
+(Windows' console holds a `kernel32.dll` library). It exits 1 when a build or a run fails. The tests run in
+`.linux_suite`, which holds a `.spite` folder as `spite_spec` does, so a test's `.spite/...` files land there.
+
+On the Linux machine alone, with the repositories side by side there and a compiler built for Linux,
+`sh runner/suite_on_linux.sh <compiler> [tests/<name> ...]` from `spite_spec` does both halves: it builds each test as
+`runner.exe --linux` does (a fresh copy in `.copies/<name>`, `SPITE_JOBS` at a time, default 4, a Linux refusal
+counted apart), then runs `.linux_suite` with `run_on_linux.sh`. No Windows machine is needed, so a train can prove
+the Linux suite on the Linux machine while Windows proves the rest.
 
 ### A fixed program is compiled again
 

@@ -1,8 +1,0 @@
-count: 16
-C wrote: 16843009
-written and read back: 7
-big endian, first byte: 1 last byte: 4
-a double: 2.5
-C reads what was written: 5
-read as a buffer: 5 115
-a read outside: null

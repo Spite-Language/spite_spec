@@ -5,11 +5,7 @@ var names = ["ada"]
 
 func AnObserverLetsGoOfFreedReaders() {
     var before = program.live_allocations()
-    var round = 0
-    while round < 1000 {
-        subscribe_a_reader(round)
-        round = round + 1
-    }
+    (0..1000 - 1).each(subscribe_a_reader)
     var after = program.live_allocations()
     var grown = after - before
     console.print("live allocations grown by", grown)
