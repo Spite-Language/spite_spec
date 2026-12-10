@@ -1,0 +1,11 @@
+grr 10
+String 3707695340013835517
+Integer -8347634910149188490
+Monster -5302713137432408906
+the fingerprint of String is the one pinned
+roar 5973355965781952076
+equals 6546780555536271113
+named while running: Monster
+named while running: String
+named while running: Integer
+a fingerprint is read while running: false
