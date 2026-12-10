@@ -2,5 +2,3 @@ type Measured {
     width: Integer
     height: Integer
 }
-
-var width = 0

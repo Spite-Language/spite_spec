@@ -1,2 +1,2 @@
-Measured Holder.Measured Holder
+Measured ATypeOfAnotherClassIsAValue.Holder.Measured Holder
 Measured 2
