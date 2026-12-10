@@ -25,7 +25,8 @@ func AFileMovedDuringTheCompileIsLeftOut() {
     var moved_path: Path? = "{folder}/helper.spite.moved"
     crash moved_path
     var moved = File(moved_path)
-    console.print("checked", checked_code, "unreadable", unreadable, "moved away", moved.exists())
+    var moved_away = moved.exists()
+    console.print("checked", checked_code, "unreadable", unreadable, "moved away", moved_away)
 }
 
 func make_the_folder() {
