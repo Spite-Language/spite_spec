@@ -1,14 +1,21 @@
 var console = Console()
-var plain = DynamicLibrary(
-    "tests/foreign_callback_after_call/fixture.dll",
-    {
-        "keep_click": DynamicLibrary.FunctionDeclaration("keep_click", [DynamicLibrary.Argument("clicking", Function<Integer, Nothing>)], Nothing)
-        "click": DynamicLibrary.FunctionDeclaration("click", [DynamicLibrary.Argument("count", Integer)], Nothing)
-    },
-)
+
+var plain = DynamicLibrary()
 
 func ForeignCallbackAfterCall() {
-    var keeping = DynamicLibrary.Call(plain.functions["keep_click"])
+    var plain_opened = plain.load_file("tests/foreign_callback_after_call/fixture.dll")
+    crash plain_opened
+    plain.declarations["keep_click"] = DynamicLibrary.FunctionDeclaration(
+        "keep_click",
+        [DynamicLibrary.Argument("clicking", Function<Integer, Nothing>)],
+        Nothing,
+    )
+    plain.declarations["click"] = DynamicLibrary.FunctionDeclaration(
+        "click",
+        [DynamicLibrary.Argument("count", Integer)],
+        Nothing,
+    )
+    var keeping = DynamicLibrary.Call(plain.declarations["keep_click"])
     keeping.arguments["clicking"] = clicked
     keeping.call()
     console.print("the call that handed it over has returned")
@@ -20,7 +27,7 @@ func clicked(count: Integer) {
 }
 
 func click(count: Integer) {
-    var call = DynamicLibrary.Call(plain.functions["click"])
+    var call = DynamicLibrary.Call(plain.declarations["click"])
     call.arguments["count"] = count
     call.call()
 }

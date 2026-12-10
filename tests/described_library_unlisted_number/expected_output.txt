@@ -1,1 +1,0 @@
-spite: 'UnknownFormat' answered a number 'DescribedLibraryUnlistedNumber.Format' does not list, at tests/described_library_unlisted_number/described_library_unlisted_number.spite:14 in DescribedLibraryUnlistedNumber.DescribedLibraryUnlistedNumber

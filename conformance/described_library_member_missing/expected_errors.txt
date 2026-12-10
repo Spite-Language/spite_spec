@@ -1,1 +1,0 @@
-conformance/described_library_member_missing/described_library_member_missing.spite:9: error: 'Fixture' declares no 'half_of': add 'name: Function<...>' for it to type 'Fixture', with its arguments and its answer (in DescribedLibraryMemberMissing.DescribedLibraryMemberMissing)

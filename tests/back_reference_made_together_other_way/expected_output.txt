@@ -7,4 +7,4 @@ other is freed
 ay two is freed
 bee two is freed
 both pairs are out of reach
-allocations: 66 frees: 66
+allocations: 77 frees: 77
