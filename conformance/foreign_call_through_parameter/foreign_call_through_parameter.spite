@@ -1,7 +1,9 @@
 var console = Console()
-var library = DynamicLibrary("fixture.dll", {})
+var library = DynamicLibrary()
 
 func ForeignCallThroughParameter() {
+    var library_opened = library.load_file("fixture.dll")
+    crash library_opened
     call_through(library)
 }
 

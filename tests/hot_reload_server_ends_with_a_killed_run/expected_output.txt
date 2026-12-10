@@ -1,3 +1,0 @@
-the compile server listens
-the run is killed
-the compile server is gone

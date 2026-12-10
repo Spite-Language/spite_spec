@@ -1,2 +1,2 @@
 told 1
-allocations: 12 frees: 12
+allocations: 16 frees: 16
