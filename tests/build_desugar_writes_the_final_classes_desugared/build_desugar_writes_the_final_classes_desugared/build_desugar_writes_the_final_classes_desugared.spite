@@ -1,0 +1,24 @@
+var console = Console()
+var build = Build()
+
+func BuildDesugarWritesTheFinalClassesDesugared() {
+    load "../spite"
+    var gauge = Gauge()
+    gauge.add(7)
+    console.print(gauge.total())
+    var printed_path: Path? = "{build.program}/.spite/final_classes_desugared_by_build/gauge.spite"
+    crash printed_path
+    var printed = File(printed_path)
+    var text = printed.read_as_string()
+    crash text
+    var lines = text.split("\n")
+    var index = 0
+    while index < lines.count() {
+        var line = lines[index]
+        if line.contains("sum(") or line.contains("get_at(") {
+            var trimmed = line.trim()
+            console.print("printed:", trimmed)
+        }
+        index = index + 1
+    }
+}

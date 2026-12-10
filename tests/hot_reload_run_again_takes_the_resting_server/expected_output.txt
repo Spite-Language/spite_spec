@@ -1,0 +1,11 @@
+first run greeted: True
+first run kept: built again: there is no kept build (no executable)
+the server rests after the first run: True
+second run greeted: True
+second run kept: started the kept build
+the second run took the same server: True
+the server was taken: True
+no line waited for a full compile: True
+after an edit greeted: True
+after an edit kept: built again: <folder>/greeter.spite changed since the kept build
+the changed build stopped the resting server: True

@@ -3,7 +3,7 @@ var program = Program()
 var build = Build()
 
 # ../../../spite_documentation/repl.md#how-it-works
-func HotReloadServerEndsWithAKilledRun() {
+func HotReloadServerRestsAfterAKilledRun() {
     var outside = "{build.program}/../killed_run"
     var child = "{outside}/lasting"
     make_a_folder(outside)
