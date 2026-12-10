@@ -1,6 +1,7 @@
 generic $system_type
 
 var console = Console()
+
 var system = $system_type()
 
 func run_everything(amount: Integer) {

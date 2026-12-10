@@ -6,8 +6,8 @@ func BackReferenceGenericPairKeepsCounts() {
 }
 
 func link() {
-    var parent = Parent<Integer>(1)
-    var child = Child<Integer>(2)
+    var parent = Parent(1)
+    var child = Child(2)
     child.parent = parent
     parent.children.append(child)
     crash child.parent

@@ -1,4 +1,5 @@
 var console = Console()
+
 var lists = Dictionary<String, List<Integer>>()
 
 func LeavingCountSide() {

@@ -1,9 +1,10 @@
 singleton
 
-var entity_count = 0
 var positions = Components<Position>()
 var velocities = Components<Velocity>()
 var journals = Components<Journal>()
+
+var entity_count = 0
 
 func spawn(): Integer {
     entity_count = entity_count + 1

@@ -1,4 +1,5 @@
 var console = Console()
+
 var count: Integer
 
 func Counter(starting_count: Integer) {

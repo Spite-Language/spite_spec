@@ -1,4 +1,5 @@
 var console = Console()
+
 var _byte_near_the_top: Byte = 250
 var _largest_byte: Byte = 255
 

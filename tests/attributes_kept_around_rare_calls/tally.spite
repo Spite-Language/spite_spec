@@ -3,6 +3,7 @@ var largest = 0
 var weight = 1.0
 var trims = 0
 var rare = List<Integer>()
+
 var _limit = 100000
 
 func count_up(limit: Integer) {

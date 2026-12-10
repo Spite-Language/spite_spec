@@ -1,4 +1,5 @@
 var console = Console()
+
 var _every_bit: UnsignedLong = 18446744073709551615
 
 func UnsignedLongTopLiteral() {

@@ -1,4 +1,5 @@
 var console = Console()
+
 var variables = Dictionary<String, Float>()
 var current_tree: Calculator.Expression? = null
 

@@ -1,4 +1,5 @@
 var console = Console()
+
 var _upper_half_end = 2000
 
 func ParallelInsideParallel() {

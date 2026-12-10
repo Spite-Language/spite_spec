@@ -1,6 +1,8 @@
 var console = Console()
 var registry = Registry()
+
 var target: Marker? = Marker("first")
+
 var _pointer_move = 512
 
 func HotReloadAcceptsWhatAPlainBuildAccepts() {

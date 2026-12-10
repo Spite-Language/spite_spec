@@ -1,4 +1,5 @@
 var table = List<Integer>()
+
 var _table_size = 40
 
 func Weights() {

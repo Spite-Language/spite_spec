@@ -1,4 +1,5 @@
 var console = Console()
+
 var words = ["sea", "a", "tide", "of", "harbour", "is", "salt"]
 var groups = List<List<String>>()
 

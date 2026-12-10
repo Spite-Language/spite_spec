@@ -1,5 +1,7 @@
 var console = Console()
+
 var kept = List<Item>()
+
 var _rounds = 5
 
 func AFunctionTakenAsAValueTakesNothing() {

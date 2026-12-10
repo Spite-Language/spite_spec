@@ -1,4 +1,5 @@
 var console = Console()
+
 var buffers = Dictionary<String, List<String>>()
 
 func ConstructorAsArgument() {

@@ -1,4 +1,5 @@
 var console = Console()
+
 var limit: Float
 
 func Visitor(starting_limit: Double) {

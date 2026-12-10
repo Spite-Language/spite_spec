@@ -1,6 +1,8 @@
 var console = Console()
-var _ticking: ForeignCallback? = null
+
 var name: String
+
+var _ticking: ForeignCallback? = null
 
 func Listener(starting_name: String) {
     name = starting_name

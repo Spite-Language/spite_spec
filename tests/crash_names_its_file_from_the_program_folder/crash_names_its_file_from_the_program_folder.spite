@@ -1,4 +1,5 @@
 var console = Console()
+
 var shelf = Parts.Shelf()
 
 func CrashNamesItsFileFromTheProgramFolder() {

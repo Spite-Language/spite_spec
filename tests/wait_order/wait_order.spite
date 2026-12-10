@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var counter = 0
 var name = "before"
 var current = List<String>()

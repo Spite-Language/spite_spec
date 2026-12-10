@@ -1,5 +1,7 @@
 var console = Console()
+
 var started: Boolean = start()
+
 var _ready: Boolean = started
 
 func DefaultsWriteInACircle() {

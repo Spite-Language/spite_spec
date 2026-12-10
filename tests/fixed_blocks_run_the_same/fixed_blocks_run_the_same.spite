@@ -4,6 +4,7 @@ union Creature {
 }
 
 var console = Console()
+
 var tracker: Tracker? = null
 var unread_label = "unused"
 var only_written = 1

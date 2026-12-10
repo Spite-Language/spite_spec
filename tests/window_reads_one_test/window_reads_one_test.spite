@@ -1,4 +1,5 @@
 var console = Console()
+
 var _value_modulus = 101
 var _last_index = 999
 

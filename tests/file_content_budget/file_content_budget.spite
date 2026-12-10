@@ -1212,6 +1212,7 @@ type Named {
 }
 
 var console = Console()
+
 var total = 0
 var words = [
     "word number 0000 of a long list literal, which is one statement"

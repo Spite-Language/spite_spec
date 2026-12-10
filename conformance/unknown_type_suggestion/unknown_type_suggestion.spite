@@ -4,6 +4,7 @@ type Eyed {
 }
 
 var console = Console()
+
 var watched = List<Eyed>()
 var focused: Server.Component.Eye? = null
 var seen_eyes = List<Server.Component.Eye>()

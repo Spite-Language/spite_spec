@@ -1,4 +1,5 @@
 var console = Console()
+
 var held: Nothing
 
 func NothingHeldAttribute() {

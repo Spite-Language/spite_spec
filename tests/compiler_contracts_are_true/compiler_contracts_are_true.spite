@@ -1,4 +1,5 @@
 var console = Console()
+
 var root = "../spite_compiler/compiler"
 var broken = 0
 var stages = [

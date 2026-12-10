@@ -1,4 +1,5 @@
 var console = Console()
+
 var hero = Hero("Ann")
 var steps = List<Step>()
 

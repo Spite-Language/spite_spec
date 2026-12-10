@@ -1,4 +1,7 @@
 var console = Console()
+
+var seen = List<Integer>()
+
 var _fraction = 3.75
 var _large: Double = 5000000000.5
 var _beyond_a_float: Double = 1000000000000000000000000000000000000000.0
@@ -7,7 +10,6 @@ var _narrow = 100
 var _largest_tiny = 127
 var _wide_count = 300
 var _narrow_count = 100
-var seen = List<Integer>()
 
 func NarrowingIntoANullable() {
     var wide = counted(_wide_count)

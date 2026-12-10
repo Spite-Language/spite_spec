@@ -1,4 +1,5 @@
 var console = Console()
+
 var size: Integer
 
 func Blob(new_size: Integer) {

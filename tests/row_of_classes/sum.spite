@@ -1,4 +1,5 @@
 var total: Long = 0
+
 var _steps = 200000
 
 func run() {

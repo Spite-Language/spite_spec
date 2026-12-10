@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+
 var written = ""
 
 func JsxMatchesHandWritten() {
@@ -31,15 +32,99 @@ func with_tags(count: Integer): View {
 }
 
 func by_hand(count: Integer): View {
-    var view_29 = View()
-    view_29.title = "same"
-    view_29.padding = count
-    var label_30 = Label()
-    label_30.content = "first"
-    var label_31 = Label()
-    label_31.children = ["{count} items"]
-    view_29.children = [label_30, label_31]
-    return view_29
+    if not _taken_view_28 and _taking.runs_a_piece() {
+        _taken_view_28 = Spite.Taken<View>()
+    }
+    var view_28_kept: List<View>? = null
+    if _taken_view_28 {
+        view_28_kept = _taken_view_28.turned()
+    }
+    var view_28_place = -1
+    if view_28_kept {
+        view_28_place = view_28_kept.count() - 1
+    }
+    var view_28_made: View? = null
+    if view_28_place >= 0 and _taken_view_28 {
+        view_28_made = _taken_view_28.take(view_28_place)
+    }
+    if not view_28_made {
+        view_28_made = View()
+        if _taken_view_28 {
+            _taken_view_28.keep(view_28_made)
+        }
+    }
+    crash view_28_made
+    var view_28 = view_28_made
+    var view_28_serial = 0
+    if _taken_view_28 {
+        view_28_serial = _taken_view_28.serial
+    }
+    _taking.enter(view_28_serial)
+    view_28.title = "same"
+    view_28.padding = count
+    if not _taken_label_29 and _taking.runs_a_piece() {
+        _taken_label_29 = Spite.Taken<Label>()
+    }
+    var label_29_kept: List<Label>? = null
+    if _taken_label_29 {
+        label_29_kept = _taken_label_29.turned()
+    }
+    var label_29_place = -1
+    if label_29_kept {
+        label_29_place = label_29_kept.count() - 1
+    }
+    var label_29_made: Label? = null
+    if label_29_place >= 0 and _taken_label_29 {
+        label_29_made = _taken_label_29.take(label_29_place)
+    }
+    if not label_29_made {
+        label_29_made = Label()
+        if _taken_label_29 {
+            _taken_label_29.keep(label_29_made)
+        }
+    }
+    crash label_29_made
+    var label_29 = label_29_made
+    var label_29_serial = 0
+    if _taken_label_29 {
+        label_29_serial = _taken_label_29.serial
+    }
+    _taking.enter(label_29_serial)
+    label_29.content = "first"
+    _taking.leave()
+    if not _taken_label_30 and _taking.runs_a_piece() {
+        _taken_label_30 = Spite.Taken<Label>()
+    }
+    var label_30_kept: List<Label>? = null
+    if _taken_label_30 {
+        label_30_kept = _taken_label_30.turned()
+    }
+    var label_30_place = -1
+    if label_30_kept {
+        label_30_place = label_30_kept.count() - 1
+    }
+    var label_30_made: Label? = null
+    if label_30_place >= 0 and _taken_label_30 {
+        label_30_made = _taken_label_30.take(label_30_place)
+    }
+    if not label_30_made {
+        label_30_made = Label()
+        if _taken_label_30 {
+            _taken_label_30.keep(label_30_made)
+        }
+    }
+    crash label_30_made
+    var label_30 = label_30_made
+    var label_30_serial = 0
+    if _taken_label_30 {
+        label_30_serial = _taken_label_30.serial
+    }
+    _taking.enter(label_30_serial)
+    label_30.children = ["{count} items"]
+    _taking.leave()
+    view_28.children = [label_29, label_30]
+    _taking.leave()
+    return view_28
 }
 
 func body_of(function_name: String): String {
@@ -54,7 +139,8 @@ func body_of(function_name: String): String {
             inside = line.starts_with(prefix)
         } else if inside and not line.contains("proven, no drop written: ") {
             var instruction = instruction_of(line)
-            body.append(instruction)
+            var cold_named = instruction.replace("{function_name}$cold", "$cold")
+            body.append(cold_named)
         }
         index = index + 1
     }

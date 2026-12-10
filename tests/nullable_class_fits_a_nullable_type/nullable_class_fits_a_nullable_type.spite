@@ -13,6 +13,7 @@ type Written {
 }
 
 var console = Console()
+
 var kept: Component? = null
 
 func NullableClassFitsANullableType() {

@@ -1,4 +1,5 @@
 var console = Console()
+
 var alpha = Part.Alpha()
 var beta = Other.Beta()
 var gamma = Part.Inner.Gamma()

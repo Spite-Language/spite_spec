@@ -1,5 +1,6 @@
 var paintings = List<Painting>()
 var hung_total = 0
+
 var _sorting_rounds = 300
 
 func Gallery() {

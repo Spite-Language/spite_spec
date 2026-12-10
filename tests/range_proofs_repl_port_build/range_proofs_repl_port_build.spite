@@ -6,6 +6,7 @@ enum Mode {
 var console = Console()
 var build = Build()
 var program = Program()
+
 var _port = 47331
 
 func RangeProofsReplPortBuild() {

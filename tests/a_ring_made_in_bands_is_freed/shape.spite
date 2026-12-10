@@ -1,9 +1,10 @@
 var total = 0
 var first: Corner? = null
+var seed: Integer
+
 var _corner_count = 40
 var _spins = 200
 var _modulus = 13
-var seed: Integer
 
 func Shape(starting_seed: Integer) {
     seed = starting_seed

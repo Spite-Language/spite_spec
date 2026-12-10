@@ -1,4 +1,5 @@
 var console = Console()
+
 var box = Bunda.Box<Integer>()
 
 func ClassesRepeatedUnionInGenericClass() {

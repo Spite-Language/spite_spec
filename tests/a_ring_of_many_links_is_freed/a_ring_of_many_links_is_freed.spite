@@ -1,4 +1,5 @@
 var console = Console()
+
 var _ring_length = 100000
 
 func ARingOfManyLinksIsFreed() {

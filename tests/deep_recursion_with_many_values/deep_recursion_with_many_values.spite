@@ -1,4 +1,5 @@
 var console = Console()
+
 var _depth = 20000
 
 func DeepRecursionWithManyValues() {

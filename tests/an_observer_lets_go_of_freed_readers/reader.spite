@@ -1,4 +1,5 @@
 var console = Console()
+
 var id: Integer
 
 func Reader(given_id: Integer) {

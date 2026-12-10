@@ -1,5 +1,6 @@
 var console = Console()
 var shelf = Shelf()
+
 var name = "nobody"
 var act: Function<Nothing>? = leave
 

@@ -1,10 +1,11 @@
 var console = Console()
 var program = Program()
+var build = Build()
+
 var tally = Tally()
 var pulse = Pulse()
 var queue = Queue()
 var frames = 0
-var build = Build()
 
 func FrameWaitsKept() {
     var one_millisecond = Duration(1, 'milliseconds')

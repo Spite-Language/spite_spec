@@ -1,8 +1,9 @@
+var console = Console()
+
 var node = Node(this)
 var rows = 2
 var columns = 2
 var typing = true
-var console = Console()
 
 func ATakenBackTagAmongPassedChildrenLosesWhatItWasHanded() {
     <Orbit>
@@ -47,15 +48,8 @@ func report() {
     var index = 0
     while index < boxes.count() {
         var box = boxes[index]
-        var names = List<String>()
         var inside = box.node.children
-        var place = 0
-        while place < inside.count() {
-            var child = inside[place]
-            var name = named(child)
-            names.append(name)
-            place = place + 1
-        }
+        var names = inside.map(named)
         var line = names.join(" ")
         lines.append(line)
         index = index + 1

@@ -12,15 +12,13 @@ folder of blocks is one program), and where SpiteSpec tests the same behaviour.
 A ported program that the compiler gets wrong says why after "fails:"; each of those is a compiler or library gap,
 listed again under [Gaps](#gaps).
 
-Old programs: 975. Covered: 801. Ported: 99. Not applicable:
-75. Ported programs that fail: 2.
+Old programs: 975. Covered: 769. Ported: 102. Not applicable: 78. Removed by a decision: 25. Dropped: 1. Ported
+programs that fail: 0.
 
 ## Gaps
 
-Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line each.
-
-- `tests/pinned_widgets`: a load pinned to a commit (`load "../..@<commit>/..."`) is refused: fetching repositories is not built.
-- `tests/recooking`: the library has no `Reload` singleton (`reload` of a `--hot-reload` build).
+Ported programs the compiler gets wrong, one line each. None today: `tests/pinned_widgets` and `tests/recooking`
+pass since pinned loads are fetched and the library has its `Reload` singleton (checked 2026-12-08).
 
 ## Programs
 
@@ -223,7 +221,7 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | conformance/stage6/json_camel_case | covered | tests/json_camel_case |  |
 | conformance/stage6/json_crash | removed (D1707) | - | read_or_crash went (#23) |
 | conformance/stage6/json_infinity | covered | tests/json_infinity |  |
-| conformance/stage6/json_symbols | covered | tests/json_symbols |  |
+| conformance/stage6/json_symbols | removed (D1701) | - | Symbol went; removed, last at e0b56d34 |
 | conformance/stage6/kebab_setting | covered | tests/kebab_setting |  |
 | conformance/stage6/kept_buffer_address | not applicable (D662) | - | Memory.Address and TypedMemory are hidden |
 | conformance/stage6/kept_templates | covered | tests/kept_templates |  |
@@ -416,7 +414,7 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | conformance/stage6/variadic_answers_in_frame | covered | tests/variadic_answers_in_frame |  |
 | conformance/stage6/variadic_arguments | covered | tests/variadic_arguments |  |
 | conformance/stage6/vector_find_sort | covered | tests/list_find_sort |  |
-| conformance/stage6/vector_items | ported | tests/list_items_run | D662: the arena placement became a plain second Vector ('kept elsewhere 1') |
+| conformance/stage6/vector_items | ported | tests/list_items_run | D662: the arena placement became a plain second List ('kept elsewhere 1') |
 | conformance/stage6/vector_remove_out_of_range | removed (D1707) | - |  |
 | conformance/stage6/vector_rows | covered | tests/list_rows |  |
 | conformance/stage6/wait_index_order | covered | tests/wait_index_order |  |
@@ -509,7 +507,7 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | diagnostics/flag_value | covered | conformance/flag_value |  |
 | diagnostics/folded_build_crash | covered | conformance/folded_build_crash |  |
 | diagnostics/folded_crash | covered | conformance/folded_crash |  |
-| diagnostics/folder_name | covered | conformance/folder_name |  |
+| diagnostics/folder_name | covered | tests/folder_name | a misnamed folder with one right spelling is renamed (spite_compiler#392) |
 | diagnostics/foreign_call_mistakes | covered | conformance/foreign_call_mistakes |  |
 | diagnostics/foreign_callback_mistakes | covered | conformance/foreign_callback_mistakes |  |
 | diagnostics/foreign_library_mistakes | covered | conformance/foreign_library_mistakes |  |
@@ -549,7 +547,7 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | diagnostics/lent_escapes | removed (D1707) | - |  |
 | diagnostics/lent_results | removed (D1707) | - |  |
 | diagnostics/lent_to_calls | removed (D1707) | - |  |
-| diagnostics/library_class_namespace | covered | conformance/library_class_namespace |  |
+| diagnostics/library_class_namespace | not applicable (D3412) | tests/a_folder_named_like_a_library_class | a folder named like a library class is the program's, no longer refused |
 | diagnostics/library_function_mistakes | covered | conformance/library_function_mistakes |  |
 | diagnostics/literal_does_not_fit | covered | conformance/literal_does_not_fit |  |
 | diagnostics/load_as_value | covered | conformance/load_as_value |  |
@@ -572,7 +570,7 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | diagnostics/member_template_mistakes | covered | conformance/member_template_mistakes |  |
 | diagnostics/memory_access | not applicable (D662) | removed | removed; last at 56e86911 (D665) |
 | diagnostics/missing_switch_case | covered | conformance/missing_switch_case |  |
-| diagnostics/named_like_library | covered | conformance/named_like_library |  |
+| diagnostics/named_like_library | not applicable (D3412) | tests/a_class_named_like_a_library_class | a class named like a library class is the program's, no longer refused |
 | diagnostics/namespace_nullable | covered | conformance/namespace_nullable |  |
 | diagnostics/naming | covered | conformance/naming |  |
 | diagnostics/narrowed_name_reassigned | covered | conformance/narrowed_name_reassigned |  |
@@ -629,7 +627,7 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | diagnostics/repeated_branch_call | covered | conformance/repeated_branch_call |  |
 | diagnostics/replaced_items | covered | conformance/replaced_items |  |
 | diagnostics/reserved_signature | covered | conformance/reserved_signature |  |
-| diagnostics/reserved_spite_namespace | covered | conformance/reserved_spite_namespace |  |
+| diagnostics/reserved_spite_namespace | covered | tests/a_program_folder_named_spite_is_refused |  |
 | diagnostics/return_type_colon | covered | conformance/return_type_colon |  |
 | diagnostics/returned_local | covered | conformance/returned_local |  |
 | diagnostics/returned_text | not applicable (D797) | - | returned_text was deleted, its scheme replaced |
@@ -727,7 +725,7 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | docs/classes_and_files.md#shared_member | covered | tests/copy_semantics |  |
 | docs/classes_and_files.md#this_basics | covered | tests/this_passed |  |
 | docs/classes_and_files.md#printing_a_class | ported | tests/printing_a_class |  |
-| docs/classes_and_files.md#own_vector | covered | conformance/named_like_library |  |
+| docs/classes_and_files.md#own_vector | not applicable (D3412) | tests/a_class_named_like_a_library_class | a class named like a library class is the program's, no longer refused |
 | docs/collections.md#dictionary_tasks | covered | tests/dictionaries | has() is contains() there |
 | docs/collections.md#dictionary_literals | covered | tests/dictionary_literals |  |
 | docs/collections.md#number_keys_tasks | covered | tests/number_keys |  |
@@ -910,9 +908,9 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | docs/packages.md#reopen_string | covered | tests/classes_text_binds_singleton_locally |  |
 | docs/packages.md#phase_mod | covered | tests/enum_reopening |  |
 | docs/packages.md#reopen_spite_class | covered | tests/reopen_library |  |
-| docs/packages.md#spite_namespace_error | covered | conformance/reserved_spite_namespace |  |
+| docs/packages.md#spite_namespace_error | covered | tests/a_program_folder_named_spite_is_refused |  |
 | docs/packages.md#load_parentheses_error | covered | conformance/load_parentheses |  |
-| docs/packages.md#pinned_widgets | ported | tests/pinned_widgets | pins the SpiteSpec repository itself (../..@26e6476/tests/namespaces_load/package) instead of the old repository's commit; fails: a load pinned to a commit (`load "../..@<commit>/..."`) is refused: fetching repositories is not built |
+| docs/packages.md#pinned_widgets | ported | tests/pinned_widgets | pins the SpiteSpec repository itself (../..@26e6476/tests/namespaces_load/package) instead of the old repository's commit |
 | docs/programs.md#entry_arguments_error | covered | conformance/entry_constructor_arguments |  |
 | docs/programs.md#raw_arguments | covered | tests/program_arguments, tests/programs_bare_double_dash |  |
 | docs/programs.md#program_settings | covered | tests/environment_settings, tests/kebab_setting |  |
@@ -940,7 +938,7 @@ Ported programs the compiler (`spite_all2`, 2026-10-24) gets wrong, one line eac
 | docs/repl.md#repl_radio | covered | tests/classes_singleton_per_arguments |  |
 | docs/repl.md#hot_counter | ported | tests/hot_counter |  |
 | docs/repl.md#live_party | ported | tests/live_party | the block is gone from spite_documentation's repl.md (74d9068): a reload refused the change for a while (tests/hot_reload_refuses_new_attributes); it moves live objects to new attributes again since D3743 (tests/hot_reload_takes_new_attributes); tests/live_party stays as the plain program |
-| docs/repl.md#recooking | ported | tests/recooking | needs the Reload singleton (not in the new library); fails: the library has no `Reload` singleton (`reload` of a `--hot-reload` build) |
+| docs/repl.md#recooking | ported | tests/recooking | uses the library's `Reload` singleton |
 | docs/standard_library.md#string_members | covered | tests/string_methods |  |
 | docs/standard_library.md#file_tasks | covered | tests/file_text_basics |  |
 | docs/standard_library.md#byte_records | covered | tests/binary_files |  |

@@ -1,0 +1,5 @@
+var node = Node(this)
+
+func Lamp() {
+    <Transform />
+}

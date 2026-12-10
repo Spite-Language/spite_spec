@@ -1,4 +1,5 @@
 var console = Console()
+
 var items = List<String>()
 
 func ProofUndoneByClear() {

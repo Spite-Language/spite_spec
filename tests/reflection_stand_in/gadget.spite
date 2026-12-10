@@ -1,5 +1,6 @@
-var size = 3
 var console = Console()
+
+var size = 3
 var name: String
 
 func Gadget(new_name: String) {

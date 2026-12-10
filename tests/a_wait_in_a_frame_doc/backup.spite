@@ -1,4 +1,5 @@
 var program = Program()
+
 var copied = 0
 
 func copy_next() {

@@ -1,4 +1,5 @@
 var tally = Tally()
+
 var number = 0
 
 func Counted(from: String): Counted? {

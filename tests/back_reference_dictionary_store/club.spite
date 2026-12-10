@@ -1,4 +1,5 @@
 var console = Console()
+
 var members = Dictionary<String, Member>()
 var name: String
 

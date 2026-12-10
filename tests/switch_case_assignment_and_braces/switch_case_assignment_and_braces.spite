@@ -5,6 +5,7 @@ enum Light {
 }
 
 var console = Console()
+
 var seconds = 0
 
 func SwitchCaseAssignmentAndBraces() {

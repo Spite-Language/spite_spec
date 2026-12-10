@@ -4,10 +4,12 @@ type Napping {
 
 var console = Console()
 var program = Program()
+
 var finished = false
 var napper = Napper()
 var snorer = Snorer()
 var chirper = Chirper()
+
 var _pause_milliseconds = 3
 var _passes = 3
 var _start = 4

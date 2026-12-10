@@ -1,4 +1,5 @@
 var console = Console()
+
 var _short_limit_milliseconds = 1500
 
 func ProcessEdges() {

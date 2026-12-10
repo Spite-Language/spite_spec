@@ -1,4 +1,5 @@
 var ledger = Ledger()
+
 var partner: Node? = null
 
 func join(other: Node) {

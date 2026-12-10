@@ -1,4 +1,5 @@
 var console = Console()
+
 var _beyond_an_integer: Long = 4294967296
 
 func ComparisonThatCannotSwap() {

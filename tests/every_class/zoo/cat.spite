@@ -1,4 +1,5 @@
 var console = Console()
+
 var sound = "meow"
 
 func speak() {

@@ -3,4 +3,4 @@ crates 3 4
 cleared true
 after false
 dropped first
-allocations: 56 frees: 56
+allocations: 63 frees: 63

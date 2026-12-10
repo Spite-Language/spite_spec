@@ -1,4 +1,5 @@
 var console = Console()
+
 var _depth = 6
 var _width = 3
 

@@ -2,6 +2,7 @@ var programs = List<DocumentationProgram>()
 var missing_folder = ""
 var programs_folder = ".spite/docs"
 var expected_folder = ".spite/docs_expected"
+
 var _spite_languages = ["gdscript", "spite"]
 var _page = ""
 var _current = Dictionary<String, DocumentationProgram>()

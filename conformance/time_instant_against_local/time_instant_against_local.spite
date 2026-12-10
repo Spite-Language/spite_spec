@@ -1,5 +1,6 @@
 var console = Console()
 var clock = Clock()
+
 var _sample_year = 2024
 
 func TimeInstantAgainstLocal() {

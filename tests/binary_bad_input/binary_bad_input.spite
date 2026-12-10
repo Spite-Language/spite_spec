@@ -1,4 +1,5 @@
 var console = Console()
+
 var reader = BinaryReader<Flag>()
 
 func BinaryBadInput() {

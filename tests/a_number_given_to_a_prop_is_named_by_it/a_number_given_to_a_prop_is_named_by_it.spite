@@ -1,0 +1,13 @@
+var console = Console()
+
+var node = Node(this)
+
+func ANumberGivenToAPropIsNamedByIt() {
+    <Sword attack_speed={1.2} width={146} />
+    var swords = node.find(Sword)
+    swords.each(show)
+}
+
+func show(sword: Sword) {
+    console.print(sword.attack_speed, sword.width)
+}

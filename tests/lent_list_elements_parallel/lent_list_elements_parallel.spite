@@ -6,6 +6,7 @@ type Moving {
 var console = Console()
 var positions = Column<Position>()
 var trails = Column<Trail>()
+
 var _entity_count = 400
 var _half_entity_count = 200
 var _last_entity_index = 399

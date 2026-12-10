@@ -1,4 +1,5 @@
 var console = Console()
+
 var _days_in_400_years = 146097
 
 func MagicNumberExempt() {

@@ -1,4 +1,5 @@
 var console = Console()
+
 var title: String
 
 func Lobby(starting_title: String) {

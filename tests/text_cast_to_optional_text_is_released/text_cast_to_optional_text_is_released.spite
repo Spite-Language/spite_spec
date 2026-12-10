@@ -1,4 +1,5 @@
 var console = Console()
+
 var _big: Long = 1234567890123456789
 
 func TextCastToOptionalTextIsReleased() {

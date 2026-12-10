@@ -1,6 +1,6 @@
 var console = Console()
 
 func DeclaredTypeWithArgumentsOnANumber() {
-    var number: Integer = 1
+    var number = 1
     console.print(number)
 }

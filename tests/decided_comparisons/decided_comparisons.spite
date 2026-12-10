@@ -1,5 +1,7 @@
 var console = Console()
+
 var alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
 var _group_count = 70000
 var _sample_interval = 9973
 var _high_byte_value = 200
