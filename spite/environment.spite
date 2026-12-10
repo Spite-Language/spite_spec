@@ -4,3 +4,4 @@ var one_test = ""
 var tests = ""
 var failed = false
 var documentation = ""
+var linux = false
