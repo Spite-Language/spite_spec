@@ -72,7 +72,7 @@ func run_twin(folder: String): String {
     var no_arguments = List<String>()
     var twin = ".\\twin.exe"
     if build.target_operating_system != "windows" {
-        twin = "./twin.exe"
+        twin = "./twin"
     }
     var process = Process(twin, no_arguments)
     process.working_directory = "{folder}/.spite/build"

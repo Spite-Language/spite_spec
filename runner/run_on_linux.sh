@@ -1,6 +1,6 @@
 #!/bin/sh
 # run_on_linux.sh [FOLDER]: on Linux, runs every test of FOLDER (default: here; linux_suite.sh gives the copied .linux_suite) built
-# for Linux (tests/<name>/.spite/build/<name>.exe, or tests/<name>/<name>/.spite/...), and compares its exit code and
+# for Linux (tests/<name>/.spite/build/<name>, or tests/<name>/<name>/.spite/...), and compares its exit code and
 # both streams with expected_exit_code.txt and expected_output.txt as the runner does (trimmed, `...` stands for any
 # text; an `allocations: A frees: F` line with A equal to F asks only that, as the system's own library objects differ;
 # arguments.txt is split with the shell's quoting; the copy's folder named in built_in.txt, beside the test or in its .spite
@@ -49,14 +49,13 @@ for wanted_file in tests/*/expected_exit_code.txt; do
   name=$(basename "$folder")
   project=$folder
   [ -d "$folder/$name/.spite" ] && project=$folder/$name
-  executable=$project/.spite/build/$name.exe
+  executable=$project/.spite/build/$name
   if [ ! -f "$executable" ]; then
     if [ -f "$folder/runs_on.txt" ] && [ "$(tr -d '\r\n' < "$folder/runs_on.txt")" = linux ]; then
       echo "FAIL $folder: $executable was not built (run the runner for Linux on Windows first)"; failed=$((failed + 1))
     fi
     continue
   fi
-  chmod +x "$executable"
   input=/dev/null
   [ -f "$folder/input.txt" ] && input=$folder/input.txt
   arguments=""

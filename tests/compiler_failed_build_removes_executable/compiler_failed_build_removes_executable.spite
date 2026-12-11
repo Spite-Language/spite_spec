@@ -1,12 +1,13 @@
 var console = Console()
 var program = Program()
+var compiled_for = Build()
 
 var folder = ".spite/removed"
 
 func CompilerFailedBuildRemovesExecutable() {
     var compiler = program.environment("SPITE_COMPILER")
     crash compiler
-    var executable_path: Path? = "{folder}/.spite/build/removed.exe"
+    var executable_path: Path? = "{folder}/.spite/build/removed{executable_ending()}"
     crash executable_path
     var executable = File(executable_path)
     write_the_program("    console.print(\"first\")")
@@ -56,4 +57,11 @@ func write_the_program(statement: String) {
     var entry = File(entry_path)
     var joined = lines.join("\n")
     crash entry.write_string(joined)
+}
+
+func executable_ending(): String {
+    if compiled_for.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

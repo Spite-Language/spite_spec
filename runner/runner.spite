@@ -1076,7 +1076,20 @@ func executable_of(folder: String): String {
     var name = directory.folder_name
     var project = project_in(folder)
     var windows_folder = project.replace("/", "\\")
-    return "{windows_folder}\\.spite\\build\\{name}.exe"
+    var ending = ""
+    if built_for(folder) == "windows" {
+        ending = ".exe"
+    }
+    return "{windows_folder}\\.spite\\build\\{name}{ending}"
+}
+
+# ../README.md#the-suite-on-linux
+func built_for(folder: String): String {
+    var system_file = file_at("{folder}/runs_on.txt")
+    if not system_file.exists() {
+        return build.target_operating_system
+    }
+    return optional_text(folder, "runs_on.txt")
 }
 
 func matches(got: String, wanted: String): Boolean {

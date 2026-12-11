@@ -23,7 +23,8 @@ func PlainCountsInBands() {
 func atomic_counts_in(heading: String): Integer {
     var path = program.executable_path()
     crash path
-    var low_path = path.replace(".exe", ".low_ir.txt")
+    var stem = path.replace(".exe", "")
+    var low_path = "{stem}.low_ir.txt"
     var written_path: Path? = low_path
     crash written_path
     var written = File(written_path).read_as_string()

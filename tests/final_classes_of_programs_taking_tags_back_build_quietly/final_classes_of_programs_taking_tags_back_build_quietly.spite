@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var compiled_for = Build()
 
 var sources = ["jsx_a_brace_takes_back_rows_in_a_tree", "own_taking_classes_beside_tags"]
 var printed_parent = ".spite/final_taking_printed"
@@ -30,7 +31,7 @@ func print_and_build(name: String) {
     var said_while_building = building.read_errors_as_string()
     crash said_while_building
     var board_after = text_at("{printed}/board.spite")
-    var executable = "{printed}/.spite/build/{name}.exe"
+    var executable = "{printed}/.spite/build/{name}{executable_ending()}"
     var no_arguments = List<String>()
     var running = Process(executable, no_arguments)
     var ran_code = running.run()
@@ -93,4 +94,11 @@ func text_at(path: String): String {
     var text = file.read_as_string()
     crash text
     return text
+}
+
+func executable_ending(): String {
+    if compiled_for.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

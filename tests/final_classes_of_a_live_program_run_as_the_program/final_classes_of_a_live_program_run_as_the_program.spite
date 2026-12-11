@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var compiled_for = Build()
 
 var source = "tests/a_live_block_in_a_passed_tag_runs_for_every_set"
 var name = "a_live_block_in_a_passed_tag_runs_for_every_set"
@@ -27,7 +28,7 @@ func FinalClassesOfALiveProgramRunAsTheProgram() {
     var said_while_building = building.read_errors_as_string()
     crash said_while_building
     var twin_after = text_at("{printed}/twin.spite")
-    var executable = "{printed}/.spite/build/{name}.exe"
+    var executable = "{printed}/.spite/build/{name}{executable_ending()}"
     var no_arguments = List<String>()
     var running = Process(executable, no_arguments)
     var ran_code = running.run()
@@ -58,4 +59,11 @@ func text_at(path: String): String {
     var text = file.read_as_string()
     crash text
     return text
+}
+
+func executable_ending(): String {
+    if compiled_for.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

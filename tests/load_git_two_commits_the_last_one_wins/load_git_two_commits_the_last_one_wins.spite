@@ -11,9 +11,18 @@ func LoadGitTwoCommitsTheLastOneWins() {
     reset()
     make_directory("{root}/repo")
     make_directory("{root}/repo/kit")
-    write_file("{root}/repo/kit/circle.spite", "var radius = 1\n\nfunc shape_area(): Integer \{\n    return radius * 3\n}\n")
-    write_file("{root}/repo/kit/square.spite", "var side = 1\n\nfunc shape_area(): Integer \{\n    return side * side\n}\n")
-    write_file("{root}/repo/kit/triangle.spite", "var base = 1\n\nfunc shape_area(): Integer \{\n    return base * 2\n}\n")
+    write_file(
+        "{root}/repo/kit/circle.spite",
+        "var radius = 1\n\nfunc shape_area(): Integer \{\n    return radius * 3\n}\n",
+    )
+    write_file(
+        "{root}/repo/kit/square.spite",
+        "var side = 1\n\nfunc shape_area(): Integer \{\n    return side * side\n}\n",
+    )
+    write_file(
+        "{root}/repo/kit/triangle.spite",
+        "var base = 1\n\nfunc shape_area(): Integer \{\n    return base * 2\n}\n",
+    )
     write_pet(false, false)
     commit_all("{root}/repo")
     var first = head("{root}/repo")

@@ -1,6 +1,7 @@
 var console = Console()
 var program = Program()
 var environment = Environment()
+var build = Build()
 
 var _long_value_length = 5000
 var _buffer_size = 4096
@@ -39,7 +40,7 @@ func where_it_runs() {
     console.print("the working directory holds the test:", found)
     var executable = program.executable_path()
     crash executable
-    var named = executable.ends_with("program_edges.exe")
+    var named = executable.ends_with("program_edges{executable_ending()}")
     console.print("the executable is program_edges.exe:", named)
 }
 
@@ -89,4 +90,11 @@ func long_environment_value() {
     var trimmed = output.trim()
     console.print("the child ended with", code)
     console.print(trimmed)
+}
+
+func executable_ending(): String {
+    if build.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

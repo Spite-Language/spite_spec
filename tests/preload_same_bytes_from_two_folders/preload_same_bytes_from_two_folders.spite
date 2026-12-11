@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var compiled_for = Build()
 
 var root = ".spite/preload_same_bytes_from_two_folders"
 
@@ -24,7 +25,12 @@ func PreloadSameBytesFromTwoFolders() {
     console.print("the same bytes from two folders, but for where the source sits:", same)
     var holds_a_disk_path = holds_anywhere(first, "app/assets")
     var holds_a_volume_path = holds_anywhere(first, "assets://levels/first.txt")
-    console.print("the files are stored by their volume path:", holds_a_volume_path, "and never by the disk's:", not holds_a_disk_path)
+    console.print(
+        "the files are stored by their volume path:",
+        holds_a_volume_path,
+        "and never by the disk's:",
+        not holds_a_disk_path,
+    )
 }
 
 func holds_anywhere(bytes: Buffer, text: String): Boolean {
@@ -78,7 +84,7 @@ func write_the_app(folder: String) {
 }
 
 func executable_of(folder: String): Buffer {
-    var built: Path? = "{folder}/.spite/build/app.exe"
+    var built: Path? = "{folder}/.spite/build/app{executable_ending()}"
     crash built
     var file = File(built)
     var bytes = file.read_as_buffer()
@@ -120,4 +126,11 @@ func compile(folder: String) {
     var code = process.run()
     crash code
     console.print("compile exit", code)
+}
+
+func executable_ending(): String {
+    if compiled_for.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

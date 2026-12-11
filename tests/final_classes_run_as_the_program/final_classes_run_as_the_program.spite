@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var compiled_for = Build()
 
 var folder = ".spite/final_run"
 var printed = ".spite/final_run_printed/final_run"
@@ -28,7 +29,7 @@ func FinalClassesRunAsTheProgram() {
     building.keeps_errors_apart = true
     var built_code = building.run()
     crash built_code
-    var executable = "{here}/{printed}/.spite/build/final_run.exe"
+    var executable = "{here}/{printed}/.spite/build/final_run{executable_ending()}"
     var no_arguments = List<String>()
     var running = Process(executable, no_arguments)
     var ran_code = running.run()
@@ -66,4 +67,11 @@ func write_the_program() {
     crash badge_path
     var badge = File(badge_path)
     crash badge.write_string("var name = \"gold\"\n")
+}
+
+func executable_ending(): String {
+    if compiled_for.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

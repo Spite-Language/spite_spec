@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var compiled_for = Build()
 
 var outer = ".spite/relayed"
 var folder = ".spite/relayed/relayed"
@@ -19,7 +20,9 @@ func CompilerRunsTheProgram() {
     var printed = printed_text.trim()
     console.print(printed)
     console.print("exit code", code)
-    var built = File(".spite/relayed/relayed/.spite/build/relayed.exe")
+    var built_path: Path? = ".spite/relayed/relayed/.spite/build/relayed{executable_ending()}"
+    crash built_path
+    var built = File(built_path)
     var is_built = built.exists()
     console.print("built", is_built)
 }
@@ -64,4 +67,11 @@ func write_the_program() {
     crash settings_path
     var settings = File(settings_path)
     crash settings.write_string("var volume = 1\n")
+}
+
+func executable_ending(): String {
+    if compiled_for.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

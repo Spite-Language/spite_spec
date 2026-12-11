@@ -10,7 +10,10 @@ func ASpiteFolderAtARepositorysTopIsRefused() {
     make_a_folder("{folder}/.git")
     make_a_folder("{folder}/spite")
     write_a_file("{folder}/spite/environment.spite", "var player = \"ada\"\n")
-    write_a_file("{folder}/game.spite", "var console = Console()\nvar environment = Environment()\n\nfunc Game() \{\n    console.print(environment.player)\n}\n")
+    write_a_file(
+        "{folder}/game.spite",
+        "var console = Console()\nvar environment = Environment()\n\nfunc Game() \{\n    console.print(environment.player)\n}\n",
+    )
     var compiler = program.environment("SPITE_COMPILER")
     crash compiler
     var arguments = ["--check"]
@@ -24,7 +27,9 @@ func ASpiteFolderAtARepositorysTopIsRefused() {
     console.print("exit code", code)
     var refused = output.contains("'spite' inside the program's folder is a folder like any other")
     console.print("refused", refused)
-    var says_move_down = output.contains("and beside 'game' is outside its repository: move the program's source down into a folder of its own ('game/game/'), with its 'spite' folder beside it ('game/spite/')")
+    var says_move_down = output.contains(
+        "and beside 'game' is outside its repository: move the program's source down into a folder of its own ('game/game/'), with its 'spite' folder beside it ('game/spite/')",
+    )
     console.print("says to move the source down", says_move_down)
     var beside = Directory(".spite/spite")
     var moved = beside.exists()

@@ -18,17 +18,17 @@ func HotReloadSaysWhyItBuiltAgain() {
     var script = "{outside}/runs.ps1".replace("/", "\\")
     var folder = child.replace("/", "\\")
     var arguments = [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        script,
-        "-compiler",
-        compiler,
-        "-library",
-        library,
-        "-folder",
-        folder,
+        "-NoProfile"
+        "-ExecutionPolicy"
+        "Bypass"
+        "-File"
+        script
+        "-compiler"
+        compiler
+        "-library"
+        library
+        "-folder"
+        folder
     ]
     var running = Process("powershell.exe", arguments)
     var code = running.run()

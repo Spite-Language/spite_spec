@@ -43,7 +43,7 @@ func write_app(commit: String) {
 
 func run_app() {
     var no_arguments = List<String>()
-    var app = "./app.exe"
+    var app = "./app"
     if build.target_operating_system == "windows" {
         app = ".\\app.exe"
     }
