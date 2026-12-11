@@ -11,7 +11,8 @@ func CompilerBuildsItsFolder() {
     }
     var here = program.working_directory()
     crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var arguments = ["--build"]
     var building = Process(compiler, arguments)
     building.working_directory = folder

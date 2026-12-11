@@ -567,6 +567,7 @@ func run_test(folder: String) {
     }
     var program_arguments = optional_text(folder, "arguments.txt")
     var running = Process("{executable} {program_arguments} {input} 2>&1", no_arguments)
+    running.environment_variables["SPITE_COMPILER"] = compiler_under_test()
     var answered = running.run()
     crash answered
     var answer = answered.to_string()
@@ -785,6 +786,12 @@ func entry_of(folder: String): String {
         return "{name}.spite"
     }
     return "{name}/{name}.spite"
+}
+
+# ../README.md#a-test-that-compiles-a-program
+func compiler_under_test(): String {
+    var working = absolute_working()
+    return "{working}\\{compiler}"
 }
 
 func absolute_working(): String {

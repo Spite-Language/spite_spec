@@ -11,9 +11,8 @@ func ASpiteFolderAtARepositorysTopIsRefused() {
     make_a_folder("{folder}/spite")
     write_a_file("{folder}/spite/environment.spite", "var player = \"ada\"\n")
     write_a_file("{folder}/game.spite", "var console = Console()\nvar environment = Environment()\n\nfunc Game() \{\n    console.print(environment.player)\n}\n")
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var arguments = ["--check"]
     var checking = Process(compiler, arguments)
     checking.working_directory = folder

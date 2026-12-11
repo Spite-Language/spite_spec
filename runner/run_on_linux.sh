@@ -3,7 +3,8 @@
 # for Linux (tests/<name>/.spite/build/<name>.exe, or tests/<name>/<name>/.spite/...), and compares its exit code and
 # both streams with expected_exit_code.txt and expected_output.txt as the runner does (trimmed, `...` stands for any
 # text; an `allocations: A frees: F` line with A equal to F asks only that, as the system's own library objects differ;
-# arguments.txt is split with the shell's quoting; the copy's folder named in built_in.txt reads as the test's). Prints FAIL per failing test and a count; exits 1 on a failure. ../README.md#the-suite-on-linux
+# arguments.txt is split with the shell's quoting; the copy's folder named in built_in.txt, beside the test or in its .spite
+# folder, reads as the test's). Prints FAIL per failing test and a count; exits 1 on a failure. ../README.md#the-suite-on-linux
 cd "${1:-.}" || exit 1
 mkdir -p .spite
 limit=${SPITE_TIME_LIMIT:-120}
@@ -63,11 +64,13 @@ for wanted_file in tests/*/expected_exit_code.txt; do
   eval "set -- $arguments"
   output=$(timeout "$limit" "$executable" "$@" < "$input" 2>&1)
   code=$?
-  if [ -f "$folder/built_in.txt" ]; then
+  built_in=$folder/built_in.txt
+  [ -f "$project/.spite/built_in.txt" ] && built_in=$project/.spite/built_in.txt
+  if [ -f "$built_in" ]; then
     output=$(printf '%s\n' "$output" | awk -v folder="$folder" '
       FNR == NR { sub(/\r$/, ""); if ($0 != "") places[++count] = $0; next }
       { for (place = 1; place <= count; place++) while ((at = index($0, places[place])) > 0)
-          $0 = substr($0, 1, at - 1) folder substr($0, at + length(places[place])); print }' "$folder/built_in.txt" -)
+          $0 = substr($0, 1, at - 1) folder substr($0, at + length(places[place])); print }' "$built_in" -)
   fi
   written=$(tr -d '\r\n' < "$wanted_file")
   wanted=$(( (written % 256 + 256) % 256 ))
@@ -84,8 +87,8 @@ for wanted_file in tests/*/expected_exit_code.txt; do
   if [ -f "$expected" ]; then
     if ! printf '%s\n' "$output" | awk "$compare" - "$expected"; then
       echo "FAIL $folder: the output differs"
-      echo "  expected: $(tr -d '\r' < "$expected")"
-      echo "  got:      $output"
+      printf '  expected: %s\n' "$(tr -d '\r' < "$expected")"
+      printf '  got:      %s\n' "$output"
       failed=$((failed + 1)); continue
     fi
   fi

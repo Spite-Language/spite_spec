@@ -5,13 +5,12 @@ var folder = ".spite/moving"
 
 # ../../../spite_documentation/compiler.md#a-file-moved-during-the-compile-was-never-there
 func AFileMovedDuringTheCompileIsLeftOut() {
-    var here = program.working_directory()
-    crash here
     make_the_folder()
     remove_a_file("{folder}/helper.spite.moved")
     write_a_file("{folder}/moving.spite", "func Moving() \{\n}\n")
     write_a_file("{folder}/helper.spite", "func greeting(): String \{\n    return \"hello\"\n}\n")
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var arguments = ["--check"]
     var checking = Process(compiler, arguments)
     checking.working_directory = folder

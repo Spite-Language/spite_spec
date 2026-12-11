@@ -16,8 +16,9 @@ func HotReloadKeepsTheOldCodeAfterACrash() {
     copy_a_text("goodbye.txt", "{child}/goodbye.txt")
     var here = program.working_directory()
     crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
-    var arguments = ["--hot-reload", "--standard-library-path={here}\\..\\spite_standard_library"]
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
+    var arguments = ["--hot-reload", "--standard-library-path={here}/../spite_standard_library"]
     var running = Process(compiler, arguments)
     running.working_directory = child
     running.with_errors = true

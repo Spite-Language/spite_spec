@@ -5,9 +5,8 @@ var folder = ".spite/report_when_asked"
 
 func OptimizationReportIsWrittenOnlyWhenAsked() {
     write_the_program()
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var report_path: Path? = "{folder}/report.md"
     crash report_path
     var report = File(report_path)

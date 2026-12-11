@@ -22,9 +22,8 @@ func ALoadedFileIsJudgedTheSameWhoeverLoadsIt() {
 }
 
 func checked_in(program_folder: String): Integer {
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var arguments = ["--check"]
     var checking = Process(compiler, arguments)
     checking.working_directory = "{folder}/{program_folder}"

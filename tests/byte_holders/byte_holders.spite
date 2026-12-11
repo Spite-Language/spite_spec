@@ -129,7 +129,7 @@ func datagram_text() {
 }
 
 func process_output() {
-    var echoing = Process("cmd", ["/c", "echo", "ok"])
+    var echoing = Process("echo", ["ok"])
     crash echoing.run()
     var text = echoing.read_output_as_string()
     crash text
