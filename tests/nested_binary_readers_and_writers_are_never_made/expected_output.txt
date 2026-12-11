@@ -1,2 +1,2 @@
 tea 425
-allocations: 72 frees: 72
+allocations: 70 frees: 70

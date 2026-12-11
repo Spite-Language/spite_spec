@@ -1,2 +1,2 @@
 2,4
-allocations: 16 frees: 16
+allocations: 15 frees: 15
