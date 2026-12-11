@@ -90,6 +90,18 @@ On the Linux machine alone, with the repositories side by side there and a compi
 counted apart), then runs `.linux_suite` with `run_on_linux.sh`. No Windows machine is needed, so a train can prove
 the Linux suite on the Linux machine while Windows proves the rest.
 
+### The same answers in both builds
+
+A development build may be slower or faster than a release build, never answer differently (D4530,
+[DEVELOPMENT_BUILDS.md](https://github.com/Spite-Language/spite_compiler/blob/master/DEVELOPMENT_BUILDS.md)).
+`runner.exe --both` checks it: each test of `tests/` is built twice in a fresh copy, with its `flags.txt` plus `--build`
+and then plus `--hot-reload --build`, and both executables are run alone as the runner runs any test. It fails when
+the exit codes or what they print differ, or when only one of them compiles; the expected files are not read. Each
+`conformance/` program is compiled both ways and must be refused with the same words. With no `--tests`, it runs the
+list in `runner/same_in_both_builds.txt`: programs that print reflection, `Class.instances`, walks over attributes and
+classes, singletons and the order they are made in, crash reports, and refusals told before a program starts (a
+development build tells the judging proofs' refusals after its start, D4439, so those are not listed).
+
 ### A fixed program is compiled again
 
 A test whose compile prints a `fixed:` line is compiled again in its copy, which now holds the rewritten source. The
