@@ -5,3 +5,4 @@ var tests = ""
 var failed = false
 var documentation = ""
 var linux = false
+var both = false
