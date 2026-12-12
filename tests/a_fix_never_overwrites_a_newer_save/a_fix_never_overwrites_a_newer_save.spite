@@ -16,7 +16,8 @@ func compile_while_an_editor_saves(mode: String) {
     make_the_folder()
     write_the_program("{folder}/saved.spite", "first", "   ")
     write_the_program(".spite/saved_by_an_editor.txt", "second", "")
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var arguments = [mode]
     if mode == "--hot-reload" {
         arguments.append("--build")
@@ -24,7 +25,7 @@ func compile_while_an_editor_saves(mode: String) {
     var compiling = Process(compiler, arguments)
     compiling.working_directory = folder
     compiling.keeps_errors_apart = true
-    compiling.environment_variables["SPITE_EDIT_BEFORE_WRITING"] = "{here}\\.spite\\saved_by_an_editor.txt"
+    compiling.environment_variables["SPITE_EDIT_BEFORE_WRITING"] = "{here}/.spite/saved_by_an_editor.txt"
     var compiled_code = compiling.run()
     crash compiled_code
     var errors = compiling.read_errors_as_string()

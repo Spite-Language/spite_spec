@@ -515,7 +515,7 @@ pass since pinned loads are fetched and the library has its `Reload` singleton (
 | diagnostics/format_setting | covered | conformance/format_setting |  |
 | diagnostics/found_item_borrows | removed (D1707) | - |  |
 | diagnostics/from_conversion | covered | conformance/from_conversion |  |
-| diagnostics/function_owner | covered | tests/function_owner |  |
+| diagnostics/function_owner | covered | tests/function_instance | `.owner` is `.instance` (D1903) |
 | diagnostics/function_reflection | covered | conformance/function_reflection |  |
 | diagnostics/function_shape_default | covered | conformance/function_shape_default |  |
 | diagnostics/function_value_mistakes | covered | conformance/function_value_mistakes |  |

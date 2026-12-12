@@ -118,7 +118,8 @@ func are_mixed_equal(): Boolean {
 func compared_byte_by_byte(): String {
     var path = program.executable_path()
     crash path
-    var low_path = path.replace(".exe", ".low_ir.txt")
+    var stem = path.replace(".exe", "")
+    var low_path = "{stem}.low_ir.txt"
     var text_path: Path? = low_path
     crash text_path
     var text = File(text_path).read_as_string()

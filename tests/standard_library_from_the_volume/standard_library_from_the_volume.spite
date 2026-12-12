@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var build = Build()
 
 var copy = ".spite/library_volume"
 var program_copy = ".spite/library_volume/inside"
@@ -21,11 +22,7 @@ func remove_a_folder(folder: String) {
     crash old_path
     var old = Directory(old_path)
     fallback old.exists()
-    var no_arguments = List<String>()
-    var windows_copy = folder.replace("/", "\\")
-    var removing = Process("rmdir /s /q \"{windows_copy}\"", no_arguments)
-    var code = removing.run()
-    crash code == 0
+    crash old.remove_all()
 }
 
 func make_a_folder(path: String) {
@@ -48,9 +45,8 @@ func write_the_program() {
 }
 
 func compile() {
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var arguments = ["--build"]
     var compiling = Process(compiler, arguments)
     compiling.working_directory = program_copy
@@ -70,7 +66,11 @@ func run_the_program() {
     var here = program.working_directory()
     crash here
     var no_arguments = List<String>()
-    var built = "{here}\\.spite\\library_volume\\inside\\.spite\\build\\inside.exe"
+    var written_path = "{here}\\.spite\\library_volume\\inside\\.spite\\build\\inside{executable_ending()}"
+    var built = written_path
+    if build.target_operating_system != "windows" {
+        built = written_path.replace("\\", "/")
+    }
     var running = Process(built, no_arguments)
     running.working_directory = program_copy
     running.with_errors = true
@@ -86,4 +86,11 @@ func show_a_line(line: String) {
     var trimmed = line.trim()
     fallback not trimmed.is_empty() and not trimmed.starts_with("spite.frame")
     console.print(trimmed)
+}
+
+func executable_ending(): String {
+    if build.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

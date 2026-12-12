@@ -23,7 +23,7 @@ func wrap_public(function: FunctionDeclaration) {
 }
 
 func logged(wrapped: Function, call: Call<Controlled>): wrapped.returns {
-    var target = wrapped.owner
+    var target = wrapped.instance
     var controller = target.controlled_by()
     console.print("before", wrapped.name, "for", controller)
     calls = calls + 1

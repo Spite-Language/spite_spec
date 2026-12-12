@@ -53,9 +53,7 @@ func kept(value: Integer): Integer {
 func function_lines(): List<String> {
     var path = program.executable_path()
     crash path
-    var length = path.length()
-    var stem = path.slice(0, length - 4)
-    crash stem
+    var stem = path.replace(".exe", "")
     var map_path: Path? = "{stem}.functions"
     crash map_path
     var map = File(map_path)

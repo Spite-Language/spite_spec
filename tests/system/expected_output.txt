@@ -4,6 +4,6 @@ true true true
 note.txt 0
 true false
 cannot read
-CC is set
+PATH is set
 0 false
 done

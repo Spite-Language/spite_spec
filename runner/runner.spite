@@ -32,6 +32,7 @@ var waiting = List<String>()
 var started_count = 0
 
 var _refused_mark = "refused for Linux:"
+var _ran_mark = "exit code"
 
 func Runner() {
     load "../spite"
@@ -597,6 +598,7 @@ func run_test(folder: String) {
     }
     var program_arguments = optional_text(folder, "arguments.txt")
     var running = Process("{executable} {program_arguments} {input} 2>&1", no_arguments)
+    running.environment_variables["SPITE_COMPILER"] = compiler_under_test()
     var answered = running.run()
     crash answered
     var answer = answered.to_string()
@@ -641,7 +643,90 @@ func run_in_both_builds(folder: String) {
         )
         return
     }
+    var takes_arguments = file_at("{folder}/arguments.txt")
+    if release.starts_with(_ran_mark) and not takes_arguments.exists() {
+        var started = answer_of_a_start(folder)
+        fallback started
+        if release != started {
+            fail(
+                folder,
+                "a release build and a --hot-reload start answer differently\n  release:    {release}\n  started:    {started}",
+            )
+            return
+        }
+    }
     passed = passed + 1
+}
+
+# ../README.md#the-same-answers-in-both-builds
+func answer_of_a_start(folder: String): String? {
+    var copy = copy_of(folder)
+    fallback copy
+    var project = project_in(copy)
+    var last_build = folder_at("{project}/.spite")
+    if last_build.exists() {
+        crash last_build.remove_all()
+    }
+    var flags = optional_text(folder, "flags.txt")
+    var no_arguments = List<String>()
+    var compiling = compiling_in(copy, flags)
+    var input = "<nul"
+    var input_file = file_at("{folder}/input.txt")
+    if input_file.exists() {
+        var working = absolute_working()
+        var windows_folder = folder.replace("/", "\\")
+        input = "<\"{working}\\{windows_folder}\\input.txt\""
+    }
+    var running = Process("{compiling} {flags} --hot-reload {input} 2>&1", no_arguments)
+    var answered = running.run()
+    crash answered
+    var printed = running.read_output_as_string()
+    crash printed
+    stop_the_compile_server(copy)
+    var moved = in_the_folder(printed, copy, folder)
+    var whole_output = cleaned(moved)
+    var output = without_the_fixes(whole_output, folder)
+    return "{_ran_mark} {answered}, printed:\n{output}"
+}
+
+# ../README.md#the-same-answers-in-both-builds
+func without_the_fixes(printed: String, folder: String): String {
+    var lines = printed.split("\n")
+    var kept = List<String>()
+    var index = 0
+    while index < lines.count() {
+        var line = lines[index]
+        var is_a_fix = line.starts_with(folder) and line.contains(": fixed: ")
+        var is_progress = line.starts_with("spite --hot-reload: ") and line.ends_with(" s)")
+        if not is_a_fix and not is_progress and not line.starts_with("formatted ") {
+            kept.append(line)
+        }
+        index = index + 1
+    }
+    return kept.join("\n")
+}
+
+# ../README.md#the-same-answers-in-both-builds
+func stop_the_compile_server(copy: String) {
+    var directory = folder_at(copy)
+    var name = directory.folder_name
+    var project = project_in(copy)
+    var port_file = file_at("{project}/.spite/build/{name}.compile_server")
+    fallback port_file.exists()
+    var told = port_file.read_as_string()
+    fallback told
+    var parts = told.trim().split(" ")
+    fallback parts.count() == 2
+    var id = parts[1]
+    var stop_file = file_at("{project}/.spite/build/{name}.compile_server_stop_{id}")
+    fallback stop_file.write_string(id)
+    var port_text = parts[0]
+    var port: Integer? = port_text
+    fallback port
+    var socket = Tcp.Client()
+    if socket.connect_locally(port) and socket.write_line("stop") {
+        socket.close()
+    }
 }
 
 # ../README.md#the-same-answers-in-both-builds
@@ -674,7 +759,7 @@ func answer_of_a_build(folder: String, added: String): String? {
     crash printed
     var moved = in_the_folder(printed, copy, folder)
     var output = cleaned(moved)
-    return "exit code {answered}, printed:\n{output}"
+    return "{_ran_mark} {answered}, printed:\n{output}"
 }
 
 # ../README.md#the-same-answers-in-both-builds
@@ -904,6 +989,12 @@ func entry_of(folder: String): String {
         return "{name}.spite"
     }
     return "{name}/{name}.spite"
+}
+
+# ../README.md#a-test-that-compiles-a-program
+func compiler_under_test(): String {
+    var working = absolute_working()
+    return "{working}\\{compiler}"
 }
 
 func absolute_working(): String {
@@ -1188,7 +1279,20 @@ func executable_of(folder: String): String {
     var name = directory.folder_name
     var project = project_in(folder)
     var windows_folder = project.replace("/", "\\")
-    return "{windows_folder}\\.spite\\build\\{name}.exe"
+    var ending = ""
+    if built_for(folder) == "windows" {
+        ending = ".exe"
+    }
+    return "{windows_folder}\\.spite\\build\\{name}{ending}"
+}
+
+# ../README.md#the-suite-on-linux
+func built_for(folder: String): String {
+    var system_file = file_at("{folder}/runs_on.txt")
+    if not system_file.exists() {
+        return build.target_operating_system
+    }
+    return optional_text(folder, "runs_on.txt")
 }
 
 func matches(got: String, wanted: String): Boolean {

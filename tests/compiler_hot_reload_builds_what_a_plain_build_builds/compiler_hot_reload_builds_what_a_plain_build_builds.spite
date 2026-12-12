@@ -5,9 +5,8 @@ var folder = ".spite/hot_reload_keeps"
 
 func CompilerHotReloadBuildsWhatAPlainBuildBuilds() {
     write_the_program()
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var plain = run_with(compiler, "plain")
     console.print("a plain run:", plain)
     var reloading = run_with(compiler, "--hot-reload")
@@ -43,9 +42,7 @@ func write_the_program() {
     lines.append("func HotReloadKeeps() \{")
     lines.append("    var path = program.executable_path()")
     lines.append("    crash path")
-    lines.append("    var length = path.length()")
-    lines.append("    var stem = path.slice(0, length - 4)")
-    lines.append("    crash stem")
+    lines.append("    var stem = path.replace(\".exe\", \"\")")
     lines.append("    var map_path: Path? = \"\{stem}.functions\"")
     lines.append("    crash map_path")
     lines.append("    var map = File(map_path)")

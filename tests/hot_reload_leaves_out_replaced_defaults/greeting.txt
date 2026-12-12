@@ -17,6 +17,10 @@ func Greeting() {
     var counted = Counted()
     var counted_left_out = leaves_its_defaults_out("Counted.Counted")
     console.print("the counted holds {counted.number()}, its constructor leaves its defaults out: {counted_left_out}")
+    var lamp = Lamp()
+    lamp.wick.show()
+    var lamp_left_out = leaves_its_defaults_out("Lamp.Lamp")
+    console.print("the lamp is lit: {lamp.is_lit()}, its constructor leaves its defaults out: {lamp_left_out}")
     var waited = 0
     while not exists("compile_server") and waited < _most_waits {
         program.sleep(fifty_milliseconds)

@@ -14,7 +14,7 @@ func guard_opening(function: FunctionDeclaration) {
 }
 
 func guarded(wrapped: Function, call: Call<Door>): wrapped.returns {
-    var door = wrapped.owner
+    var door = wrapped.instance
     console.print("guard checks", wrapped.name, "at", door.opened)
     var amount = call.arguments["amount"]
     if amount > 5 {

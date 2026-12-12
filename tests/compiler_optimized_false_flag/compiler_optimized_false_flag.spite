@@ -6,9 +6,8 @@ var folder = ".spite/optimized_false/optimized_false"
 
 func CompilerOptimizedFalseFlag() {
     write_the_program()
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var no_arguments = List<String>()
     var from_build_file = run_with(compiler, no_arguments)
     console.print("build.spite says true, no flag:", from_build_file)

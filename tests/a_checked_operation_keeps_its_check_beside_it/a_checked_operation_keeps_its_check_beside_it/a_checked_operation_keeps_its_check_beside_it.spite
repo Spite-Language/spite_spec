@@ -14,7 +14,8 @@ func ACheckedOperationKeepsItsCheckBesideIt() {
     console.print(quotient, rest)
     var path = program.executable_path()
     crash path
-    var low_path = path.replace(".exe", ".low_ir.txt")
+    var stem = path.replace(".exe", "")
+    var low_path = "{stem}.low_ir.txt"
     var text_path: Path? = low_path
     crash text_path
     var text = File(text_path).read_as_string()

@@ -4,6 +4,7 @@ var root = "../spite_compiler/compiler"
 var broken = 0
 var stages = [
     "abstract_syntax_tree"
+    "build_plan"
     "command_line"
     "fixes"
     "high_intermediary_representation"

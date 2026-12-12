@@ -29,7 +29,8 @@ func PlainCountsAlone() {
 func has_a_copy(key: String): Boolean {
     var path = program.executable_path()
     crash path
-    var map_path = path.replace(".exe", ".functions")
+    var stem = path.replace(".exe", "")
+    var map_path = "{stem}.functions"
     var written_path: Path? = map_path
     crash written_path
     var written = File(written_path).read_as_string()
@@ -40,7 +41,8 @@ func has_a_copy(key: String): Boolean {
 func atomic_counts_in(heading: String, mark: String): Integer {
     var path = program.executable_path()
     crash path
-    var low_path = path.replace(".exe", ".low_ir.txt")
+    var stem = path.replace(".exe", "")
+    var low_path = "{stem}.low_ir.txt"
     var written_path: Path? = low_path
     crash written_path
     var written = File(written_path).read_as_string()

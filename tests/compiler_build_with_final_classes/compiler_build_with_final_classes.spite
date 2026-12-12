@@ -1,14 +1,14 @@
 var console = Console()
 var program = Program()
+var compiled_for = Build()
 
 var folder = ".spite/final_with_build"
 
 func CompilerBuildWithFinalClasses() {
     write_the_program()
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
-    var executable_path: Path? = "{folder}/.spite/build/final_with_build.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
+    var executable_path: Path? = "{folder}/.spite/build/final_with_build{executable_ending()}"
     crash executable_path
     var executable = File(executable_path)
     if executable.exists() {
@@ -55,4 +55,11 @@ func write_the_program() {
     crash badge_path_text
     var badge = File(badge_path_text)
     crash badge.write_string("var name = \"gold\"\n")
+}
+
+func executable_ending(): String {
+    if compiled_for.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

@@ -87,16 +87,34 @@ with A equal to F asks only that nothing is left over there, since each system's
 On the Linux machine alone, with the repositories side by side there and a compiler built for Linux,
 `sh runner/suite_on_linux.sh <compiler> [tests/<name> ...]` from `spite_spec` does both halves: it builds each test as
 `runner.exe --linux` does (a fresh copy in `.copies/<name>`, `SPITE_JOBS` at a time, default 4, a Linux refusal
-counted apart), then runs `.linux_suite` with `run_on_linux.sh`. No Windows machine is needed, so a train can prove
-the Linux suite on the Linux machine while Windows proves the rest.
+counted apart), copies each build back into `tests/<name>/.spite/build` as the Windows runner does, and runs them with
+`run_on_linux.sh` from `spite_spec` itself, the copies kept until the run ends. So a test runs as it does on Windows:
+in `spite_spec`, with the repositories beside it, and with its compile's files at `Build.program`. No Windows machine
+is needed, so a train can prove the Linux suite on the Linux machine while Windows proves the rest.
+
+### A test that compiles a program
+
+A test that runs the compiler itself takes it from the `SPITE_COMPILER` environment variable, which the runner sets to
+the compiler under test for every test it runs, as `suite_on_linux.sh` does on Linux:
+
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
+    var checking = Process(compiler, ["--check"])
+
+No test writes where a compiler sits, nor a command of one system's shell: folders and files are made, copied and
+removed with `Directory` and `File`, and a built program is run by the path its build wrote, so the test runs on Windows
+and on Linux alike.
 
 ### The same answers in both builds
 
 A development build may be slower or faster than a release build, never answer differently (D4530,
 [DEVELOPMENT_BUILDS.md](https://github.com/Spite-Language/spite_compiler/blob/master/DEVELOPMENT_BUILDS.md)).
 `runner.exe --both` checks it: each test of `tests/` is built twice in a fresh copy, with its `flags.txt` plus `--build`
-and then plus `--hot-reload --build`, and both executables are run alone as the runner runs any test. It fails when
-the exit codes or what they print differ, or when only one of them compiles; the expected files are not read. Each
+and then plus `--hot-reload --build`, and both executables are run alone as the runner runs any test. A test with no
+`arguments.txt` that compiles is then started a third time as a `--hot-reload` run (no `--build`), whose executable
+compiles each function at its first call through its compile server (spite_compiler#866), and what that run prints
+is compared too (the compiler's `fixed:`, `formatted` and progress lines left out). It fails when the exit codes or what they print differ, or when only one of them compiles; the
+expected files are not read. Each
 `conformance/` program is compiled both ways and must be refused with the same words. With no `--tests`, it runs the
 list in `runner/same_in_both_builds.txt`: programs that print reflection, `Class.instances`, walks over attributes and
 classes, singletons and the order they are made in, crash reports, and refusals told before a program starts (a
