@@ -16,8 +16,9 @@ func ABrokenCacheEntryIsReadAgain() {
         "var console = Console()\n\nfunc CachedProgram() \{\n    var helper = Helper()\n    var greeting = helper.greeting()\n    console.print(greeting)\n}\n",
     )
     write_a_file("{folder}/helper.spite", "func greeting(): String \{\n    return \"hello\"\n}\n")
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
-    var store_path = "{here}\\{store}"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
+    var store_path = "{here}/{store}"
     var first = checked(compiler, store_path)
     var first_entries = entries_in(store)
     var second = checked(compiler, store_path)

@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var compiled_for = Build()
 
 var sources = [
     "jsx_a_brace_takes_back_keyed_rows",
@@ -16,7 +17,8 @@ func FinalClassesOfMarkupProgramsBuildQuietly() {
 func print_and_build(name: String) {
     var here = program.working_directory()
     crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var printed = "{here}/{printed_parent}/{name}"
     var printing_arguments = ["--check", "--final-classes={printed}"]
     var printing = Process(compiler, printing_arguments)
@@ -33,7 +35,7 @@ func print_and_build(name: String) {
     crash built_code
     var said_while_building = building.read_errors_as_string()
     crash said_while_building
-    var executable = "{printed}/.spite/build/{name}.exe"
+    var executable = "{printed}/.spite/build/{name}{executable_ending()}"
     var no_arguments = List<String>()
     var running = Process(executable, no_arguments)
     var ran_code = running.run()
@@ -65,4 +67,11 @@ func folder_at(path: String): Directory {
     var folder_path: Path? = path
     crash folder_path
     return Directory(folder_path)
+}
+
+func executable_ending(): String {
+    if compiled_for.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }
