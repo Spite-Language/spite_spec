@@ -22,11 +22,11 @@ func System() {
     file_exists = file.exists()
     console.print(remove, file_exists)
     report(file)
-    var c_compiler = program.environment("CC")
-    if c_compiler {
-        console.print("CC is set")
+    var search_path = program.environment("PATH")
+    if search_path {
+        console.print("PATH is set")
     } else {
-        console.print("CC is not set")
+        console.print("PATH is not set")
     }
     var never_set = program.environment("SPITE_CONFORMANCE_NEVER_SET")
     if never_set {

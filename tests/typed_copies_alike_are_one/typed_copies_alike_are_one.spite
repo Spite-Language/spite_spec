@@ -18,7 +18,8 @@ func TypedCopiesAlikeAreOne() {
     console.print(first.name, second.name)
     var path = program.executable_path()
     crash path
-    var map_path = path.replace(".exe", ".functions")
+    var stem = path.replace(".exe", "")
+    var map_path = "{stem}.functions"
     var text_path: Path? = map_path
     crash text_path
     var text = File(text_path).read_as_string()

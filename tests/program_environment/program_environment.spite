@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var build = Build()
 
 func ProgramEnvironment() {
     var missing = program.environment("SPITE_NO_SUCH_VARIABLE_ANYWHERE")
@@ -10,6 +11,13 @@ func ProgramEnvironment() {
     }
     var executable = program.executable_path()
     crash executable
-    var named = executable.ends_with("program_environment.exe")
+    var named = executable.ends_with("program_environment{executable_ending()}")
     console.print(missing, has_path, named)
+}
+
+func executable_ending(): String {
+    if build.target_operating_system == "windows" {
+        return ".exe"
+    }
+    return ""
 }

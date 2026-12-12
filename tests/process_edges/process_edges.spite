@@ -1,4 +1,5 @@
 var console = Console()
+var build = Build()
 
 var _short_limit_milliseconds = 1500
 
@@ -15,7 +16,7 @@ func ProcessEdges() {
 }
 
 func reads_before_a_run() {
-    var child = Process("cmd", ["/c", "echo", "x"])
+    var child = Process("echo", ["x"])
     child.keeps_errors_apart = true
     var text = child.read_output_as_string()
     var buffer = child.read_output_as_buffer()
@@ -43,9 +44,8 @@ func buffer_answer(held: Buffer?): String {
 }
 
 func errors_apart() {
-    var script = File(".spite/process_edges/answers_on_both.cmd")
-    crash script.write_string("@echo answer\r\n@echo trouble 1>&2\r\n@exit /b 3\r\n")
-    var apart = Process("cmd", ["/c", ".spite\\process_edges\\answers_on_both.cmd"])
+    write_the_script()
+    var apart = answering_on_both()
     apart.keeps_errors_apart = true
     var code = apart.run()
     crash code
@@ -59,7 +59,7 @@ func errors_apart() {
     var error_size = errors.count()
     var trimmed = error_text.trim()
     console.print("exit code", code, "output bytes", output_size, "error bytes", error_size, "errors", trimmed)
-    var together = Process("cmd", ["/c", "echo", "x"])
+    var together = Process("echo", ["x"])
     var together_code = together.run()
     crash together_code
     var lost = together.read_errors_as_string()
@@ -70,7 +70,7 @@ func errors_apart() {
 }
 
 func both_flags() {
-    var both = Process("cmd", ["/c", ".spite\\process_edges\\answers_on_both.cmd"])
+    var both = answering_on_both()
     both.keeps_errors_apart = true
     both.with_errors = true
     var code = both.run()
@@ -102,7 +102,10 @@ func bytes_as_written() {
     data.append(largest)
     var file = File(".spite/process_edges/bytes.bin")
     crash file.write_buffer(data)
-    var typed = Process("cmd", ["/c", "type", ".spite\\process_edges\\bytes.bin"])
+    var typed = Process("cat", [".spite/process_edges/bytes.bin"])
+    if build.target_operating_system == "windows" {
+        typed = Process("cmd", ["/c", "type", ".spite\\process_edges\\bytes.bin"])
+    }
     var code = typed.run()
     crash code
     var output = typed.read_output_as_buffer()
@@ -128,7 +131,10 @@ func a_command_that_cannot_start() {
 }
 
 func stopped_output() {
-    var slow = Process("cmd", ["/c", "ping", "-n", "60", "127.0.0.1"])
+    var slow = Process("sh", ["-c", "echo 127.0.0.1; sleep 60"])
+    if build.target_operating_system == "windows" {
+        slow = Process("cmd", ["/c", "ping", "-n", "60", "127.0.0.1"])
+    }
     slow.time_limit = Duration(_short_limit_milliseconds, 'milliseconds')
     var code = slow.run()
     var output = slow.read_output_as_string()
@@ -140,8 +146,25 @@ func stopped_output() {
 
 func attached_output() {
     console.print("before the child")
-    var child = Process("cmd", ["/c", "echo", "the child writes here"])
+    var child = Process("echo", ["the child writes here"])
     var code = child.run_attached()
     crash code
     console.print("after the child", code)
+}
+
+func write_the_script() {
+    if build.target_operating_system == "windows" {
+        var windows_script = File(".spite/process_edges/answers_on_both.cmd")
+        crash windows_script.write_string("@echo answer\r\n@echo trouble 1>&2\r\n@exit /b 3\r\n")
+        return
+    }
+    var script = File(".spite/process_edges/answers_on_both.sh")
+    crash script.write_string("echo answer\necho trouble 1>&2\nexit 3\n")
+}
+
+func answering_on_both(): Process {
+    if build.target_operating_system == "windows" {
+        return Process("cmd", ["/c", ".spite\\process_edges\\answers_on_both.cmd"])
+    }
+    return Process("sh", [".spite/process_edges/answers_on_both.sh"])
 }

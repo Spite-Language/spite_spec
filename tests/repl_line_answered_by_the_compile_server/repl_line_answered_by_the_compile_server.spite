@@ -12,22 +12,23 @@ func ReplLineAnsweredByTheCompileServer() {
     copy_a_text("run.txt", "{outside}/run.ps1")
     var here = program.working_directory()
     crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
-    var library = "{here}\\..\\spite_standard_library"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
+    var library = "{here}/../spite_standard_library"
     var script = "{outside}/run.ps1".replace("/", "\\")
     var folder = child.replace("/", "\\")
     var arguments = [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        script,
-        "-compiler",
-        compiler,
-        "-library",
-        library,
-        "-folder",
-        folder,
+        "-NoProfile"
+        "-ExecutionPolicy"
+        "Bypass"
+        "-File"
+        script
+        "-compiler"
+        compiler
+        "-library"
+        library
+        "-folder"
+        folder
     ]
     var running = Process("powershell.exe", arguments)
     var code = running.run()

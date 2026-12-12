@@ -567,6 +567,7 @@ func run_test(folder: String) {
     }
     var program_arguments = optional_text(folder, "arguments.txt")
     var running = Process("{executable} {program_arguments} {input} 2>&1", no_arguments)
+    running.environment_variables["SPITE_COMPILER"] = compiler_under_test()
     var answered = running.run()
     crash answered
     var answer = answered.to_string()
@@ -785,6 +786,12 @@ func entry_of(folder: String): String {
         return "{name}.spite"
     }
     return "{name}/{name}.spite"
+}
+
+# ../README.md#a-test-that-compiles-a-program
+func compiler_under_test(): String {
+    var working = absolute_working()
+    return "{working}\\{compiler}"
 }
 
 func absolute_working(): String {
@@ -1069,7 +1076,20 @@ func executable_of(folder: String): String {
     var name = directory.folder_name
     var project = project_in(folder)
     var windows_folder = project.replace("/", "\\")
-    return "{windows_folder}\\.spite\\build\\{name}.exe"
+    var ending = ""
+    if built_for(folder) == "windows" {
+        ending = ".exe"
+    }
+    return "{windows_folder}\\.spite\\build\\{name}{ending}"
+}
+
+# ../README.md#the-suite-on-linux
+func built_for(folder: String): String {
+    var system_file = file_at("{folder}/runs_on.txt")
+    if not system_file.exists() {
+        return build.target_operating_system
+    }
+    return optional_text(folder, "runs_on.txt")
 }
 
 func matches(got: String, wanted: String): Boolean {

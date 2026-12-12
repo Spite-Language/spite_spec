@@ -20,7 +20,8 @@ func HighIrShowsWhatAProofDid() {
 func print_the_operations() {
     var path = program.executable_path()
     crash path
-    var high_path = path.replace(".exe", ".high_ir.txt")
+    var stem = path.replace(".exe", "")
+    var high_path = "{stem}.high_ir.txt"
     var text_path: Path? = high_path
     crash text_path
     var text = File(text_path).read_as_string()

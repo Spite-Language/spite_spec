@@ -53,7 +53,8 @@ func proved_after_the_start(): String {
 func log_text(): String {
     var executable = program.executable_path()
     crash executable
-    var file_path: Path? = executable.replace(".exe", ".compile_server.log")
+    var stem = executable.replace(".exe", "")
+    var file_path: Path? = "{stem}.compile_server.log"
     crash file_path
     var file = File(file_path)
     fallback file.exists()

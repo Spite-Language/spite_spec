@@ -9,10 +9,12 @@ func AProgramFolderNamedSpiteIsRefused() {
     make_a_folder(".spite")
     make_a_folder(".spite/reserved")
     make_a_folder(folder)
-    write_a_file("{folder}/spite.spite", "var console = Console()\n\nfunc Spite() \{\n    console.print(\"spite\")\n}\n")
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    write_a_file(
+        "{folder}/spite.spite",
+        "var console = Console()\n\nfunc Spite() \{\n    console.print(\"spite\")\n}\n",
+    )
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var arguments = ["--check"]
     var checking = Process(compiler, arguments)
     checking.working_directory = folder

@@ -1,8 +1,7 @@
 var console = Console()
 
 func ProcessAttachedCode() {
-    var arguments = ["/c", "exit", "3"]
-    var exiting = Process("cmd", arguments)
+    var exiting = Process("exit", ["3"])
     var code = exiting.run_attached()
     crash code
     console.print(code)

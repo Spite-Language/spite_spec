@@ -1,5 +1,6 @@
 var console = Console()
 var program = Program()
+var build = Build()
 
 var root = ".spite/a_programs_literals_are_proven_the_same_in_any_folder"
 var heavy = "var _length = 0\nvar _rounds = 250000\n\nfunc Heavy(from: String): Heavy? \{\n    var made = Heavy()\n    var index = 0\n    while index < _rounds \{\n        made._length = made._length + from.length()\n        index = index + 1\n    }\n    return made\n}\n"
@@ -54,9 +55,8 @@ func write_twin(folder: String, own_path: String) {
 }
 
 func compile(folder: String): String {
-    var here = program.working_directory()
-    crash here
-    var compiler = "{here}\\..\\spite_compiler\\.spite\\spite.exe"
+    var compiler = program.environment("SPITE_COMPILER")
+    crash compiler
     var process = Process(compiler, ["--build"])
     process.working_directory = folder
     process.keeps_errors_apart = true
@@ -70,7 +70,11 @@ func compile(folder: String): String {
 
 func run_twin(folder: String): String {
     var no_arguments = List<String>()
-    var process = Process(".\\twin.exe", no_arguments)
+    var twin = ".\\twin.exe"
+    if build.target_operating_system != "windows" {
+        twin = "./twin"
+    }
+    var process = Process(twin, no_arguments)
     process.working_directory = "{folder}/.spite/build"
     var code = process.run()
     if not code {
@@ -83,9 +87,12 @@ func run_twin(folder: String): String {
 }
 
 func reset() {
-    var windows_root = root.replace("/", "\\")
-    var clean = Process("cmd", ["/c", "if exist {windows_root} rmdir /s /q {windows_root}"])
-    crash clean.run()
+    var root_path: Path? = root
+    crash root_path
+    var last = Directory(root_path)
+    if last.exists() {
+        crash last.remove_all()
+    }
     make_directories(root)
 }
 
