@@ -110,8 +110,11 @@ and on Linux alike.
 A development build may be slower or faster than a release build, never answer differently (D4530,
 [DEVELOPMENT_BUILDS.md](https://github.com/Spite-Language/spite_compiler/blob/master/DEVELOPMENT_BUILDS.md)).
 `runner.exe --both` checks it: each test of `tests/` is built twice in a fresh copy, with its `flags.txt` plus `--build`
-and then plus `--hot-reload --build`, and both executables are run alone as the runner runs any test. It fails when
-the exit codes or what they print differ, or when only one of them compiles; the expected files are not read. Each
+and then plus `--hot-reload --build`, and both executables are run alone as the runner runs any test. A test with no
+`arguments.txt` that compiles is then started a third time as a `--hot-reload` run (no `--build`), whose executable
+compiles each function at its first call through its compile server (spite_compiler#866), and what that run prints
+is compared too (the compiler's `fixed:`, `formatted` and progress lines left out). It fails when the exit codes or what they print differ, or when only one of them compiles; the
+expected files are not read. Each
 `conformance/` program is compiled both ways and must be refused with the same words. With no `--tests`, it runs the
 list in `runner/same_in_both_builds.txt`: programs that print reflection, `Class.instances`, walks over attributes and
 classes, singletons and the order they are made in, crash reports, and refusals told before a program starts (a
